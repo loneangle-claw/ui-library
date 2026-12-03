@@ -443,6 +443,7 @@ function previewHTML(e){
   if (e.preview === 'cd-02') return ceHTML(esc(e.name));
   if (e.preview === 'dt-01') return dtHTML(esc(e.name));
   if (e.preview === 'bt-01') return btHTML(esc(e.name));
+  if (e.preview === 'ln-02') return lmHTML(esc(e.name));
   const fk = /^mo-(\d\d)$/.exec(e.preview || '');
   if (fk && +fk[1] >= 2 && +fk[1] <= 15) return cdFxHTML(+fk[1] - 2);
   const nk = /^nt-0([1-6])$/.exec(e.preview || '');
@@ -661,7 +662,7 @@ function render(){
   const e = route && entries.find(x => x.id === route);
   document.body.classList.toggle('in-detail', !!e);
   if (e) renderDetail(e); else renderGrid();
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts();
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms();
 }
 function copyCmd(e){
   const text = `用 UI 靈感庫的 ${e.code} ${e.name} 樣式來做`;
@@ -696,6 +697,7 @@ $('main').addEventListener('click', ev => {
   if (ev.target.closest('.uix') && uiTap(ev)) return;              /* UI-01 到 UI-12 的控制項（ui12.js） */
   if (ev.target.closest('.sdx') && sdTap(ev)) return;
   if (ev.target.closest('.sgx') && sgTap(ev)) return;              /* SD-02 的選單、收合與工具鈕（sd02.js） */
+  if (ev.target.closest('.lmx') && lmTap(ev)) return;              /* LN-02 的進度點與換章（ln02.js） */
   if (ev.target.closest('.lnx') && lnTap(ev)) return;              /* LN-01 的步驟按鈕與時間軸（ln01.js） */              /* SD-01 的收合按鈕（sd01.js） */
   const bgx = ev.target.closest('.bgx');
   if (bgx) { bgTap(bgx, ev); return; }
