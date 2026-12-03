@@ -1861,3 +1861,96 @@ footer{padding:28px var(--gut) calc(var(--bot) + 36px)}
 .chx .chtk.on u{background:#fff}
 .chx .chwin{position:absolute;top:.15em;bottom:.15em;width:25%;border-radius:.45em;background:var(--ink);cursor:grab;transition:left .3s cubic-bezier(.2,.8,.3,1)}
 .chx.drag .chwin{cursor:grabbing;transition:none}
+
+/* CD-02 十種卡片版面 */
+.cex{--pa:#f0efe9;--cd:#fff;--ink:#17171a;--dim:#8b8b90;--ln:#e4e3dd;display:flex;flex-direction:column;gap:.7em;padding:1.05em;font-size:9px;border-radius:10px;background:var(--pa);color:var(--ink);font-family:var(--font-body);line-height:1.35;-webkit-user-select:none;user-select:none}
+.pv.big .cex{font-size:14px;max-width:560px;margin:0 auto;border-radius:14px;box-shadow:0 26px 50px -14px hsl(var(--h) 55% 28% / .5)}
+.cex .ceh{display:flex;flex-direction:column;gap:.1em}
+.cex .ceh small{font:500 .82em/1.3 var(--font-mono);letter-spacing:.05em;color:var(--dim)}
+.cex .ceh b{font:700 1.5em/1.2 var(--font-display)}
+.cex .cep{position:relative;padding:.9em;border-radius:1em;background:#e9e8e1}
+.cex .cet{display:block;margin-bottom:.7em;font:700 1.25em/1.2 var(--font-display)}
+.cex .cew{height:20em;overflow:hidden}
+.cex .cew.in .cec{animation:ceIn .36s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes ceIn{from{opacity:0;translate:0 9px}}
+.cex .cec{position:relative;display:flex;flex-direction:column;gap:.3em;padding:.45em;border-radius:.9em;background:var(--cd);box-shadow:0 2px 10px rgba(0,0,0,.06);min-width:0;overflow:hidden}
+.cex .cec b{font:700 .95em/1.25 var(--font-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cex .cen{display:block;height:.42em;border-radius:1em;background:#e8e8e4}
+.cex .cen:nth-of-type(2){width:66%}
+.cex .cea{position:relative;display:block;align-self:stretch;width:100%;border-radius:.6em;aspect-ratio:4/3;background:linear-gradient(160deg,hsl(var(--c) 85% 62%),hsl(calc(var(--c) + 16) 72% 46%));overflow:hidden}
+.cex .cea u{position:absolute;right:16%;top:14%;width:26%;aspect-ratio:1;border-radius:50%;background:#fff;opacity:.26}
+.cex .cea.sq{flex:none;width:3.4em;aspect-ratio:1;border-radius:.5em}
+.cex .cea.tall{aspect-ratio:1/1}
+.cex .cec.fill{padding:0;justify-content:flex-end}
+.cex .cec.fill .cea.full{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.cex .cec.fill b{position:relative;margin:.5em .6em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+/* 01 均等網格 */
+.cex .cew.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;align-content:start}
+/* 02 Bento */
+.cex .cew.bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.15fr 1fr 1fr .9fr;gap:.5em}
+.cex .cew.bento .b0{grid-column:1/-1}
+.cex .cew.bento .b1{grid-row:2/4}
+.cex .cew.bento .b4{grid-column:1/-1}
+/* 03 清單卡 */
+.cex .cew.list{display:flex;flex-direction:column;gap:.45em}
+.cex .cec.row{flex-direction:row;align-items:center;gap:.6em;padding:.45em .6em}
+.cex .cetx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.25em}
+.cex .cearr{flex:none;font-style:normal;font-weight:700;color:hsl(var(--c) 70% 50%)}
+/* 04 瀑布流 */
+.cex .cew.mason{display:grid;grid-template-columns:1fr 1fr;gap:.5em;align-content:start}
+.cex .cecol{display:flex;flex-direction:column;gap:.5em;min-width:0}
+.cex .cew.mason .cec{padding:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.cex .cew.mason .cea{border-radius:.7em}
+.cex .cew.mason .h1 .cea{aspect-ratio:4/3}.cex .cew.mason .h2 .cea{aspect-ratio:1}.cex .cew.mason .h3 .cea{aspect-ratio:3/4}
+/* 05 滑卡 */
+.cex .cew.swipe{display:grid;place-items:center}
+.cex .cedeck{position:relative;width:72%;max-width:16em}
+.cex .cesh{position:absolute;left:4%;right:4%;bottom:-.5em;height:1.6em;border-radius:.9em;background:#fdfdfc;box-shadow:0 3px 8px rgba(0,0,0,.09)}
+.cex .cesh.s2{left:8%;right:8%;bottom:-1.05em;background:#f6f5f1}
+.cex .cec.top{gap:.2em;transition:translate .34s cubic-bezier(.4,0,.2,1),rotate .34s,opacity .34s}
+.cex .cec.top small{font-size:.82em;color:var(--dim)}
+.cex .cec.top.go{translate:120% 0;rotate:9deg;opacity:0}
+.cex .cec.top.back{animation:ceBack .34s cubic-bezier(.2,.9,.3,1)}
+@keyframes ceBack{from{translate:0 -.6em;scale:.94;opacity:0}}
+/* 06 主打 */
+.cex .cew.feat{display:flex;flex-direction:column;gap:.5em}
+.cex .cew.feat .hero{flex:.75;min-height:5.5em}
+.cex .cebadge{position:relative;align-self:flex-start;margin:.6em 0 auto .6em;padding:.1em .6em;border-radius:1em;background:#fff;color:var(--ink);font:700 .72em/1.6 var(--font-body);font-style:normal}
+.cex .cesub{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.5em}
+.cex .cesub .cea{flex:1;min-height:0;aspect-ratio:auto}
+/* 07 玻璃卡 */
+.cex .cew.glass{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.55em;padding:.7em;border-radius:.9em;background:linear-gradient(150deg,#161033,#2a1b55 55%,#1a1140);isolation:isolate}
+.cex .cew.glass::before,.cex .cew.glass::after{content:"";position:absolute;width:9em;height:9em;border-radius:50%;filter:blur(2.4em);z-index:-1}
+.cex .cew.glass::before{left:-2em;top:1em;background:#7b4bff;opacity:.6}
+.cex .cew.glass::after{right:-2em;bottom:0;background:#19c6e0;opacity:.5}
+.cex .cec.gl{justify-content:flex-start;gap:.35em;padding:.6em;border-radius:.8em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:none;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cex .cec.gl .cen{background:rgba(255,255,255,.22)}
+.cex .cec.gl em{margin-top:auto;font:700 1.35em/1.1 var(--font-display);font-style:normal}
+.cex .ceic{display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:.55em;background:rgba(255,255,255,.14)}
+.cex .ceic svg{width:1.3em;height:1.3em;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cex .ceic.sq{background:hsl(var(--c) 72% 54%)}
+/* 08 展開卡 */
+.cex .cew.expand{position:relative}
+.cex .cec.ex{position:absolute;width:calc(50% - .28em);height:calc(50% - .28em);cursor:pointer;transition:left .36s cubic-bezier(.2,.8,.3,1),top .36s,width .36s,height .36s,opacity .28s}
+.cex .cec.ex .cea{flex:1;aspect-ratio:auto;min-height:0}
+.cex .cec.ex[data-ex="0"]{left:0;top:0}.cex .cec.ex[data-ex="1"]{left:calc(50% + .28em);top:0}
+.cex .cec.ex[data-ex="2"]{left:0;top:calc(50% + .28em)}.cex .cec.ex[data-ex="3"]{left:calc(50% + .28em);top:calc(50% + .28em)}
+.cex .cew.expand.open .cec.ex{opacity:0;pointer-events:none}
+.cex .cew.expand.open .cec.ex.on{left:0!important;top:0!important;width:100%;height:100%;opacity:1;pointer-events:auto}
+/* 09 圖示卡 */
+.cex .cew.icon{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.5em}
+.cex .cemore{font:700 .82em/1.4 var(--font-body);font-style:normal;color:hsl(var(--c) 68% 46%)}
+/* 10 窺視輪播 */
+.cex .cew.peek{display:grid;place-items:center;overflow:visible}
+.cex .cetrack{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.cex .cec.pk{position:absolute;width:56%;max-width:12em;cursor:pointer;transition:translate .4s cubic-bezier(.2,.8,.3,1),scale .4s,opacity .4s}
+/* 版面切換列 */
+.cex .cel{display:grid;grid-template-columns:repeat(5,1fr);gap:.3em}
+.cex .ceb{display:flex;flex-direction:column;align-items:center;gap:.05em;padding:.4em .15em;border:0;border-radius:.55em;background:#e4e3dc;color:var(--dim);font-family:inherit;cursor:pointer;min-width:0;transition:background .2s,color .2s}
+.cex .ceb i{font:600 .7em/1.2 var(--font-mono);font-style:normal;opacity:.8}
+.cex .ceb span{font:600 .78em/1.25 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cex .ceb[aria-selected="true"]{background:var(--ink);color:#fff}
+
+.cex .cew.feat .cesub .cec{min-height:0;gap:.2em}
+.cex .cew.icon .cec{min-height:0}
+.cex .cew.peek{overflow:hidden}
