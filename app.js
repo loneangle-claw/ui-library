@@ -441,6 +441,8 @@ function previewHTML(e){
   if (e.preview === 'ln-01') return lnHTML(esc(e.name));
   if (e.preview === 'ch-01') return chHTML(esc(e.name));
   if (e.preview === 'cd-02') return ceHTML(esc(e.name));
+  if (e.preview === 'dt-01') return dtHTML(esc(e.name));
+  if (e.preview === 'bt-01') return btHTML(esc(e.name));
   const fk = /^mo-(\d\d)$/.exec(e.preview || '');
   if (fk && +fk[1] >= 2 && +fk[1] <= 15) return cdFxHTML(+fk[1] - 2);
   const nk = /^nt-0([1-6])$/.exec(e.preview || '');
@@ -659,7 +661,7 @@ function render(){
   const e = route && entries.find(x => x.id === route);
   document.body.classList.toggle('in-detail', !!e);
   if (e) renderDetail(e); else renderGrid();
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes();
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts();
 }
 function copyCmd(e){
   const text = `用 UI 靈感庫的 ${e.code} ${e.name} 樣式來做`;

@@ -1885,44 +1885,44 @@ footer{padding:28px var(--gut) calc(var(--bot) + 36px)}
 .cex .cec.fill .cea.full{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 .cex .cec.fill b{position:relative;margin:.5em .6em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 /* 01 均等網格 */
-.cex .cew.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;align-content:start}
+.cex .cew.k-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;align-content:start}
 /* 02 Bento */
-.cex .cew.bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.15fr 1fr 1fr .9fr;gap:.5em}
-.cex .cew.bento .b0{grid-column:1/-1}
-.cex .cew.bento .b1{grid-row:2/4}
-.cex .cew.bento .b4{grid-column:1/-1}
+.cex .cew.k-bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.15fr 1fr 1fr .9fr;gap:.5em}
+.cex .cew.k-bento .b0{grid-column:1/-1}
+.cex .cew.k-bento .b1{grid-row:2/4}
+.cex .cew.k-bento .b4{grid-column:1/-1}
 /* 03 清單卡 */
-.cex .cew.list{display:flex;flex-direction:column;gap:.45em}
+.cex .cew.k-list{display:flex;flex-direction:column;gap:.45em}
 .cex .cec.row{flex-direction:row;align-items:center;gap:.6em;padding:.45em .6em}
 .cex .cetx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.25em}
 .cex .cearr{flex:none;font-style:normal;font-weight:700;color:hsl(var(--c) 70% 50%)}
 /* 04 瀑布流 */
-.cex .cew.mason{display:grid;grid-template-columns:1fr 1fr;gap:.5em;align-content:start}
+.cex .cew.k-mason{display:grid;grid-template-columns:1fr 1fr;gap:.5em;align-content:start}
 .cex .cecol{display:flex;flex-direction:column;gap:.5em;min-width:0}
-.cex .cew.mason .cec{padding:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.cex .cew.mason .cea{border-radius:.7em}
-.cex .cew.mason .h1 .cea{aspect-ratio:4/3}.cex .cew.mason .h2 .cea{aspect-ratio:1}.cex .cew.mason .h3 .cea{aspect-ratio:3/4}
+.cex .cew.k-mason .cec{padding:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.cex .cew.k-mason .cea{border-radius:.7em}
+.cex .cew.k-mason .h1 .cea{aspect-ratio:4/3}.cex .cew.k-mason .h2 .cea{aspect-ratio:1}.cex .cew.k-mason .h3 .cea{aspect-ratio:3/4}
 /* 05 滑卡 */
-.cex .cew.swipe{display:grid;place-items:center}
+.cex .cew.k-swipe{display:grid;place-items:center}
 .cex .cedeck{position:relative;width:72%;max-width:16em}
 .cex .cesh{position:absolute;left:4%;right:4%;bottom:-.5em;height:1.6em;border-radius:.9em;background:#fdfdfc;box-shadow:0 3px 8px rgba(0,0,0,.09)}
 .cex .cesh.s2{left:8%;right:8%;bottom:-1.05em;background:#f6f5f1}
-.cex .cec.top{gap:.2em;transition:translate .34s cubic-bezier(.4,0,.2,1),rotate .34s,opacity .34s}
-.cex .cec.top small{font-size:.82em;color:var(--dim)}
-.cex .cec.top.go{translate:120% 0;rotate:9deg;opacity:0}
-.cex .cec.top.back{animation:ceBack .34s cubic-bezier(.2,.9,.3,1)}
+.cex .cec.tp{gap:.2em;transition:translate .34s cubic-bezier(.4,0,.2,1),rotate .34s,opacity .34s}
+.cex .cec.tp small{font-size:.82em;color:var(--dim)}
+.cex .cec.tp.go{translate:120% 0;rotate:9deg;opacity:0}
+.cex .cec.tp.back{animation:ceBack .34s cubic-bezier(.2,.9,.3,1)}
 @keyframes ceBack{from{translate:0 -.6em;scale:.94;opacity:0}}
 /* 06 主打 */
-.cex .cew.feat{display:flex;flex-direction:column;gap:.5em}
-.cex .cew.feat .hero{flex:.75;min-height:5.5em}
+.cex .cew.k-feat{display:flex;flex-direction:column;gap:.5em}
+.cex .cew.k-feat .hero{flex:.75;min-height:5.5em}
 .cex .cebadge{position:relative;align-self:flex-start;margin:.6em 0 auto .6em;padding:.1em .6em;border-radius:1em;background:#fff;color:var(--ink);font:700 .72em/1.6 var(--font-body);font-style:normal}
 .cex .cesub{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.5em}
 .cex .cesub .cea{flex:1;min-height:0;aspect-ratio:auto}
 /* 07 玻璃卡 */
-.cex .cew.glass{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.55em;padding:.7em;border-radius:.9em;background:linear-gradient(150deg,#161033,#2a1b55 55%,#1a1140);isolation:isolate}
-.cex .cew.glass::before,.cex .cew.glass::after{content:"";position:absolute;width:9em;height:9em;border-radius:50%;filter:blur(2.4em);z-index:-1}
-.cex .cew.glass::before{left:-2em;top:1em;background:#7b4bff;opacity:.6}
-.cex .cew.glass::after{right:-2em;bottom:0;background:#19c6e0;opacity:.5}
+.cex .cew.k-glass{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.55em;padding:.7em;border-radius:.9em;background:linear-gradient(150deg,#161033,#2a1b55 55%,#1a1140);isolation:isolate}
+.cex .cew.k-glass::before,.cex .cew.k-glass::after{content:"";position:absolute;width:9em;height:9em;border-radius:50%;filter:blur(2.4em);z-index:-1}
+.cex .cew.k-glass::before{left:-2em;top:1em;background:#7b4bff;opacity:.6}
+.cex .cew.k-glass::after{right:-2em;bottom:0;background:#19c6e0;opacity:.5}
 .cex .cec.gl{justify-content:flex-start;gap:.35em;padding:.6em;border-radius:.8em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:none;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .cex .cec.gl .cen{background:rgba(255,255,255,.22)}
 .cex .cec.gl em{margin-top:auto;font:700 1.35em/1.1 var(--font-display);font-style:normal}
@@ -1930,18 +1930,18 @@ footer{padding:28px var(--gut) calc(var(--bot) + 36px)}
 .cex .ceic svg{width:1.3em;height:1.3em;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .cex .ceic.sq{background:hsl(var(--c) 72% 54%)}
 /* 08 展開卡 */
-.cex .cew.expand{position:relative}
+.cex .cew.k-expand{position:relative}
 .cex .cec.ex{position:absolute;width:calc(50% - .28em);height:calc(50% - .28em);cursor:pointer;transition:left .36s cubic-bezier(.2,.8,.3,1),top .36s,width .36s,height .36s,opacity .28s}
 .cex .cec.ex .cea{flex:1;aspect-ratio:auto;min-height:0}
 .cex .cec.ex[data-ex="0"]{left:0;top:0}.cex .cec.ex[data-ex="1"]{left:calc(50% + .28em);top:0}
 .cex .cec.ex[data-ex="2"]{left:0;top:calc(50% + .28em)}.cex .cec.ex[data-ex="3"]{left:calc(50% + .28em);top:calc(50% + .28em)}
-.cex .cew.expand.open .cec.ex{opacity:0;pointer-events:none}
-.cex .cew.expand.open .cec.ex.on{left:0!important;top:0!important;width:100%;height:100%;opacity:1;pointer-events:auto}
+.cex .cew.k-expand.open .cec.ex{opacity:0;pointer-events:none}
+.cex .cew.k-expand.open .cec.ex.on{left:0!important;top:0!important;width:100%;height:100%;opacity:1;pointer-events:auto}
 /* 09 圖示卡 */
-.cex .cew.icon{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.5em}
+.cex .cew.k-icon{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.5em}
 .cex .cemore{font:700 .82em/1.4 var(--font-body);font-style:normal;color:hsl(var(--c) 68% 46%)}
 /* 10 窺視輪播 */
-.cex .cew.peek{display:grid;place-items:center;overflow:visible}
+.cex .cew.k-peek{display:grid;place-items:center;overflow:visible}
 .cex .cetrack{position:relative;width:100%;height:100%;display:grid;place-items:center}
 .cex .cec.pk{position:absolute;width:56%;max-width:12em;cursor:pointer;transition:translate .4s cubic-bezier(.2,.8,.3,1),scale .4s,opacity .4s}
 /* 版面切換列 */
@@ -1951,6 +1951,179 @@ footer{padding:28px var(--gut) calc(var(--bot) + 36px)}
 .cex .ceb span{font:600 .78em/1.25 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cex .ceb[aria-selected="true"]{background:var(--ink);color:#fff}
 
-.cex .cew.feat .cesub .cec{min-height:0;gap:.2em}
-.cex .cew.icon .cec{min-height:0}
-.cex .cew.peek{overflow:hidden}
+.cex .cew.k-feat .cesub .cec{min-height:0;gap:.2em}
+.cex .cew.k-icon .cec{min-height:0}
+.cex .cew.k-peek{overflow:hidden}
+
+/* DT-01 十種資料表格 */
+.dtx{--a:hsl(var(--h) 72% 60%);--al:hsl(var(--h) 80% 95%);--pa:#f0efe9;--ink:#17171a;--dim:#8b8b93;--ln:#eeeef2;display:flex;flex-direction:column;gap:.7em;padding:1.05em;font-size:9px;border-radius:10px;background:var(--pa);color:var(--ink);font-family:var(--font-body);line-height:1.35;-webkit-user-select:none;user-select:none}
+.pv.big .dtx{font-size:14px;max-width:560px;margin:0 auto;border-radius:14px;box-shadow:0 26px 50px -14px hsl(var(--h) 55% 28% / .5)}
+.dtx .dthd{display:flex;flex-direction:column;gap:.1em}
+.dtx .dthd small{font:500 .82em/1.3 var(--font-mono);letter-spacing:.05em;color:var(--dim)}
+.dtx .dthd b{font:700 1.5em/1.2 var(--font-display)}
+.dtx .dtp{padding:.9em;border-radius:1em;background:#ecebf2;transition:background .3s,color .3s}
+.dtx .dtp.dark{background:#17171f;color:#fff}
+.dtx .dtt{display:block;margin-bottom:.6em;font:700 1.25em/1.2 var(--font-display)}
+.dtx .dtw{position:relative;height:20em;overflow:hidden;padding:.25em .75em;border-radius:.9em;background:#fff}
+.dtx .dtp.dark .dtw{background:#1f1f29}
+.dtx .dtw.in .dtr,.dtx .dtw.in .dtcard,.dtx .dtw.in .dthm{animation:ceIn .34s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0) * 32ms)}
+.dtx .dtr{display:flex;align-items:center;gap:.55em;height:2.25em;border-bottom:1px solid var(--ln);min-width:0;transition:background .2s,height .2s,font-size .2s}
+.dtx .dtr b{font:700 .95em/1.2 var(--font-body);white-space:nowrap}
+.dtx .dtv{margin-left:auto;font:500 .88em/1 var(--font-mono);font-variant-numeric:tabular-nums;color:#55555c}
+.dtx .dtdot{flex:none;width:.95em;height:.95em;border-radius:50%;background:hsl(var(--c) 75% 68%)}
+.dtx .dtpill{flex:none;padding:.08em .5em;border-radius:1em;font:700 .7em/1.6 var(--font-body);font-style:normal}
+.dtx .dtpill.on{background:#dff4e6;color:#1f8a4c}.dtx .dtpill.trial{background:#fbefcf;color:#9a6c0c}.dtx .dtpill.off{background:#fbdcdc;color:#b53a3a}
+.dtx .dth{display:flex;align-items:center;gap:.55em;height:1.9em;font:600 .7em/1 var(--font-mono);letter-spacing:.06em;color:var(--dim)}
+.dtx .dtbr{flex:1;height:.4em;border-radius:1em;background:#ececf0;overflow:hidden;min-width:0}
+.dtx .dtbr i{display:block;height:100%;border-radius:1em;background:#2ea160}
+.dtx .dtbr.mid i{background:#d2921b}.dtx .dtbr.bad i{background:#d24a4a}
+.dtx .dtfoot{position:absolute;left:.75em;right:.75em;bottom:.45em;display:flex;align-items:center;justify-content:space-between;font:500 .76em/1 var(--font-mono);color:var(--dim)}
+/* 01 批次勾選 */
+.dtx .dtw.k-bulk .dtr{margin:0 -.75em;padding:0 .75em;cursor:pointer}
+.dtx .dtw.k-bulk .dtr.sel{background:var(--al)}
+.dtx .dtcb{flex:none;width:1.05em;height:1.05em;border-radius:.3em;border:1.5px solid #c9c9d2;background:#fff;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.dtx .dtr.sel .dtcb{background:var(--a);border-color:var(--a)}
+.dtx .dtr.sel .dtcb::after{content:"";width:.5em;height:.26em;border:solid #fff;border-width:0 0 1.5px 1.5px;rotate:-45deg;translate:0 -.06em}
+.dtx .dtbar{position:absolute;left:.6em;right:.6em;bottom:.55em;display:flex;align-items:center;gap:1em;padding:.6em .9em;border-radius:.8em;background:#17171f;color:#fff;font-size:.85em;translate:0 160%;transition:translate .32s cubic-bezier(.2,1.2,.4,1)}
+.dtx .dtbar.on{translate:0 0}
+.dtx .dtbar b{margin-right:auto;font-weight:700}
+.dtx .dtbar .del{color:#ff7b7b}
+/* 02 展開列 */
+.dtx .dtw.k-expand .dtr{cursor:pointer}
+.dtx .dtch{flex:none;width:1em;text-align:center;font:700 1.1em/1 var(--font-mono);font-style:normal;color:var(--dim);transition:rotate .22s}
+.dtx .dtr.open .dtch{rotate:90deg}
+.dtx .dtdet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s cubic-bezier(.2,.8,.3,1)}
+.dtx .dtdet.open{grid-template-rows:1fr}
+.dtx .dtdet>div{overflow:hidden;display:flex;flex-direction:column;gap:.3em;padding:0 .8em;border-radius:.6em;background:#f5f5f8}
+.dtx .dtdet.open>div{padding:.6em .8em;margin:.35em 0}
+.dtx .dtdet small{font-size:.7em;color:var(--dim)}
+.dtx .dtdet b{font-size:.85em}
+.dtx .dtdet .dtbr{flex:none}
+.dtx .dtdet em{align-self:flex-start;margin-top:.2em;padding:.2em 1em;border-radius:.5em;background:var(--a);color:#fff;font:700 .8em/1.6 var(--font-body);font-style:normal}
+/* 03 行內編輯 */
+.dtx .dtw.k-inline .dth,.dtx .dtr.c3{display:grid;grid-template-columns:1.2fr 1fr auto;gap:.55em}
+.dtx .dtw.k-inline .dth span:last-child{min-width:3.6em}
+.dtx .dtr.c3 .dtpill{min-width:5.1em;text-align:center}
+.dtx .dtcell{justify-self:start;min-width:4.6em;padding:.25em .45em;border-radius:.4em;font:500 .88em/1.2 var(--font-mono);font-variant-numeric:tabular-nums;color:#55555c;outline:2px solid transparent;cursor:text;transition:outline-color .15s,background .5s}
+.dtx .dtcell.ed{outline-color:var(--a);background:#fff}
+.dtx .dtcell.ed::after{content:"";display:inline-block;width:1px;height:1em;margin-left:1px;background:var(--ink);vertical-align:-.15em;animation:dtBlink .8s steps(1) infinite}
+.dtx .dtcell.ok{background:#dff4e6}
+@keyframes dtBlink{50%{opacity:0}}
+/* 04 固定表頭 */
+.dtx .dtw.k-sticky{padding:0}
+.dtx .dtsc{height:100%;overflow-y:auto;padding:0 .75em;scrollbar-width:none}
+.dtx .dtsc::-webkit-scrollbar{display:none}
+.dtx .dth.stk{position:sticky;top:0;z-index:2;margin:0 -.75em;padding:0 .75em;background:#f7f7fa;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.dtx .dth.stk span:first-child{flex:0 0 5.4em}
+.dtx .dtr.c2 b{flex:0 0 3.6em}
+.dtx .dtr.c2 small{flex:none;width:2.6em;text-align:right;font:500 .76em/1 var(--font-mono);color:var(--dim)}
+/* 05 迷你走勢 */
+.dtx .dtr.dk{border-color:rgba(255,255,255,.07)}
+.dtx .dtr.dk .dtv{color:#fff;font-weight:700}
+.dtx .dtnm{display:flex;flex-direction:column;flex:0 0 4.4em;min-width:0}
+.dtx .dtnm small{font-size:.66em;color:#7c7c8a}
+.dtx .dtsp{flex:1;height:1.5em;min-width:0}
+.dtx .dtsp path{fill:none;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.dtx .dtsp.up path{stroke:#35c9c0}.dtx .dtsp.dn path{stroke:#ef6fa5}
+/* 06 排序動畫 */
+.dtx .dtw.k-sort .dth{justify-content:space-between;padding-right:1.6em}
+.dtx .dtsb{border:0;background:none;padding:.3em 0;font:inherit;letter-spacing:inherit;color:var(--a);cursor:pointer}
+.dtx .dtsb i{font-style:normal}
+.dtx .dtab{position:relative}
+.dtx .dtr.abs{position:absolute;left:0;right:0;transition:top .42s cubic-bezier(.2,.8,.3,1)}
+.dtx .dtr.abs .dtv{margin-left:auto}
+/* 07 手機卡片 */
+.dtx .dtw.k-cards{display:flex;flex-direction:column;gap:.5em;padding:0;background:none}
+.dtx .dtcard{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.35em;padding:.5em .8em;border-radius:.8em;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05);min-height:0}
+.dtx .dtct{display:flex;align-items:center;gap:.5em}
+.dtx .dtct b{font:700 1em/1.2 var(--font-body);margin-right:auto}
+.dtx .dtcf{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em}
+.dtx .dtcf span{display:flex;flex-direction:column}
+.dtx .dtcf small{font-size:.62em;color:var(--dim)}
+.dtx .dtcf b{font:700 .85em/1.3 var(--font-body)}
+/* 08 搜尋標示 */
+.dtx .dtq{display:flex;align-items:center;gap:.45em;width:100%;margin:.35em 0 .2em;padding:.45em .6em;border:1.5px solid var(--a);border-radius:.6em;background:#fff;font:600 .9em/1.2 var(--font-body);color:var(--ink);cursor:pointer;text-align:left}
+.dtx .dtq svg{flex:none;width:1.1em;height:1.1em;fill:none;stroke:var(--dim);stroke-width:1.5;stroke-linecap:round}
+.dtx .dtq i{font-style:normal;font-weight:400;color:var(--dim)}
+.dtx .dtq u{width:1px;height:1.1em;margin-left:-.3em;background:var(--ink);animation:dtBlink .8s steps(1) infinite}
+.dtx mark{background:#ffd98a;color:inherit;border-radius:.2em;padding:0 .08em}
+/* 09 熱度圖 */
+.dtx .dtw.k-heat{display:flex;flex-direction:column;justify-content:space-between;padding:.6em .75em}
+.dtx .dthm{display:grid;grid-template-columns:3em repeat(7,1fr);gap:.3em;align-items:center}
+.dtx .dthm b{font:700 .85em/1 var(--font-body)}
+.dtx .dthm.hd i{font:600 .68em/1 var(--font-body);font-style:normal;color:var(--dim);text-align:center}
+.dtx .dthm u{height:1.7em;border-radius:.35em;background:hsl(var(--h) 75% 58% / var(--o))}
+/* 10 密度切換 */
+.dtx .dttg{position:absolute;right:0;top:-2.35em;display:flex;padding:.15em;border-radius:.5em;background:#dddce6}
+.dtx .dtw.k-dense{overflow:visible}
+.dtx .dttg button{border:0;padding:.25em .7em;border-radius:.4em;background:none;font:600 .74em/1.4 var(--font-body);color:var(--dim);cursor:pointer}
+.dtx .dttg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.dtx .dtdn .dtr{height:2.05em}
+.dtx .dtdn.tight .dtr{height:1.55em;font-size:.88em}
+/* 做法切換列 */
+.dtx .dtl{display:grid;grid-template-columns:repeat(5,1fr);gap:.3em}
+.dtx .dtb{display:flex;flex-direction:column;align-items:center;gap:.05em;padding:.4em .15em;border:0;border-radius:.55em;background:#e4e3dc;color:var(--dim);font-family:inherit;cursor:pointer;min-width:0;transition:background .2s,color .2s}
+.dtx .dtb i{font:600 .7em/1.2 var(--font-mono);font-style:normal;opacity:.8}
+.dtx .dtb span{font:600 .76em/1.25 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dtx .dtb[aria-selected="true"]{background:var(--ink);color:#fff}
+
+/* BT-01 拖放上傳按鈕 */
+.btx{--g:#1e8e44;--gl:#e2f3e4;--pa:#f1eff0;--pill:#e9e8e3;--ink:#1c1c1f;--dim:#8b8b90;display:flex;flex-direction:column;gap:.5em;padding:1.05em;font-size:9px;border-radius:10px;background:var(--pa);color:var(--ink);font-family:var(--font-body);line-height:1.35;-webkit-user-select:none;user-select:none}
+.pv.big .btx{font-size:15px;max-width:520px;margin:0 auto;border-radius:14px;box-shadow:0 26px 50px -14px hsl(var(--h) 50% 25% / .5)}
+.btx .bthd{display:flex;flex-direction:column;gap:.1em}
+.btx .bthd small{font:500 .82em/1.3 var(--font-mono);letter-spacing:.05em;color:var(--dim)}
+.btx .bthd b{font:700 1.5em/1.2 var(--font-display)}
+.btx .btnote{align-self:center;font:500 .76em/1.3 var(--font-mono);color:var(--dim)}
+.btx .btst{--p:0;position:relative;display:grid;place-items:center;width:100%;height:14em;padding:4.5em 0 0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;overflow:hidden}
+.btx .btpill{position:relative;display:flex;align-items:center;width:16em;height:3.1em;border-radius:1.6em;background:var(--pill);border:2px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.08);transition:width .45s cubic-bezier(.2,1.3,.4,1),background .25s,border-color .25s}
+.btx .btin{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.btx .btfill{position:absolute;inset:0;background:var(--g);transform-origin:right center;scale:0 1;transition:scale .38s cubic-bezier(.3,0,.2,1)}
+.btx .btic{position:relative;flex:none;display:grid;place-items:center;width:3.1em;height:100%;border-right:2px solid #fff;transition:opacity .2s,border-color .25s}
+.btx .btic svg{width:1.35em;height:1.35em;fill:none;stroke:#55555c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.btx .bttx{position:relative;flex:1;text-align:center;font:600 1em/1 var(--font-body);white-space:nowrap;transition:opacity .2s}
+.btx .btend{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.3em;color:#fff;pointer-events:none}
+.btx .btend svg{position:absolute;width:1.7em;height:1.7em;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;scale:.6;transition:opacity .2s,scale .3s cubic-bezier(.2,1.5,.4,1)}
+.btx .btend b{font:700 1em/1 var(--font-body);opacity:0;white-space:nowrap}
+/* 檔案卡 */
+.btx .btfile{position:absolute;left:50%;top:58%;z-index:3;width:2.7em;height:3.4em;margin:-1.7em 0 0 -1.35em;padding:.5em .4em;border-radius:.4em;background:#fff;box-shadow:0 8px 18px rgba(0,0,0,.16);display:flex;flex-direction:column;gap:.28em;translate:-11em -7em;rotate:-14deg;opacity:0;transition:translate .8s cubic-bezier(.2,.8,.3,1),rotate .5s,scale .4s,opacity .3s}
+.btx .btfile i{height:.22em;border-radius:1em;background:#d9d9de}
+.btx .btfile i:nth-child(2){width:80%}.btx .btfile i:nth-child(3){width:55%}
+.btx .btfile em{margin-top:auto;align-self:flex-start;padding:.05em .3em;border-radius:.25em;background:#c8232c;color:#fff;font:700 .5em/1.5 var(--font-mono);font-style:normal}
+.btx [data-s="in"] .btfile{translate:-6.6em -4.6em;rotate:-8deg;opacity:1}
+.btx [data-s="over"] .btfile{translate:-6.2em -2.3em;rotate:-4deg;opacity:1}
+.btx [data-s="up"] .btfile{translate:-6.3em 0;rotate:0deg;scale:.3;opacity:0;transition-duration:.35s}
+/* 靠近：淡綠＋虛線 */
+.btx [data-s="over"] .btpill{background:var(--gl);border:2px dashed #3aa55b}
+.btx [data-s="over"] .btic{border-right-color:#bfe2c5}
+/* 上傳中：小包帶著檔案走 */
+.btx .btlump{position:absolute;left:calc(1.9em + var(--p) * (100% - 3.8em));top:0;width:0;height:100%;opacity:0;transition:opacity .2s}
+.btx .btlump .cap{position:absolute;left:-1.6em;top:-.8em;width:3.2em;height:2.1em;border-radius:50%;background:var(--pill);border:2px solid #fff;clip-path:inset(-3px -3px 60% -3px)}
+.btx .btlump .gap{position:absolute;left:-1.42em;top:-2px;width:2.84em;height:.42em;background:var(--pill)}
+.btx .btlump .doc{position:absolute;left:-.55em;top:-.42em;width:1.1em;height:1.4em;border-radius:.2em .5em .2em .2em;background:#fbfbfa;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.btx .btpc{position:absolute;left:0;top:-2.7em;translate:-50% 0;font:700 .9em/1 var(--font-mono);font-variant-numeric:tabular-nums;color:#77777d;transition:color .25s}
+.btx .btpc[data-t="mid"]{color:#b1791a}.btx .btpc[data-t="ok"]{color:var(--g)}
+.btx [data-s="up"] .btlump{opacity:1}
+.btx [data-s="up"] .btic{opacity:0}
+.btx [data-s="up"] .bttx{translate:-1.5em 0}
+.btx [data-s="fill"] .btlump{opacity:1}
+.btx [data-s="fill"] .btlump .cap,.btx [data-s="fill"] .btlump .gap,.btx [data-s="fill"] .btlump .doc{opacity:0}
+/* 完成 */
+.btx :is([data-s="fill"],[data-s="cloud"],[data-s="check"],[data-s="done"]) .btfill{scale:1 1}
+.btx :is([data-s="fill"],[data-s="cloud"],[data-s="check"],[data-s="done"]) :is(.btic,.bttx){opacity:0}
+.btx [data-s="cloud"] .btend .cl{opacity:1;scale:1}
+.btx [data-s="check"] .btend .ck{opacity:1;scale:1}
+.btx [data-s="done"] .btpill{width:7.6em}
+.btx [data-s="done"] .btend .ck{position:static;width:1.2em;height:1.2em;opacity:1;scale:1}
+.btx [data-s="done"] .btend b{opacity:1;transition:opacity .25s .15s}
+.btx .btbub{position:absolute;left:calc(50% + 3.4em);top:calc(50% + .6em);width:0;height:0}
+.btx .btbub i{position:absolute;width:.5em;height:.5em;border-radius:50%;border:1.5px solid #5fae76;background:#cfe9d5;opacity:0}
+.btx .btbub i:nth-child(2){left:.6em;top:.5em;width:.36em;height:.36em}
+.btx .btbub i:nth-child(3){left:-.3em;top:.8em;width:.3em;height:.3em}
+.btx [data-s="done"] .btbub i{animation:btBub 1.1s ease-out .25s both}
+.btx [data-s="done"] .btbub i:nth-child(2){animation-delay:.4s}.btx [data-s="done"] .btbub i:nth-child(3){animation-delay:.55s}
+@keyframes btBub{0%{opacity:0;translate:0 .6em;scale:.4}25%{opacity:1}100%{opacity:0;translate:.5em -2.2em;scale:1.15}}
+
+.dtx .dtpg{display:flex;gap:.25em}
+.dtx .dtpg i{min-width:1.7em;padding:.25em 0;text-align:center;border-radius:.35em;background:#f1f1f5;font-style:normal}
+.dtx .dtpg i.on{background:var(--a);color:#fff}
+.btx .bttx{z-index:2}

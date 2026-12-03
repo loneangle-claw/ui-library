@@ -25,7 +25,7 @@ const CE_BUILD = {
   list: () => CE_ITEMS.map((t, i) => `<div class="cec row" style="--i:${i}">${ceArt(i, 'sq')}<span class="cetx"><b>${t[0]}</b>${ceLn(2)}</span><i class="cearr" style="--c:${t[1]}">→</i></div>`).join(''),
   mason: () => [[[0, 1], [2, 2], [4, 1]], [[1, 3], [3, 1], [5, 2]]].map(col => `<div class="cecol">${col.map(([i, h]) => `<div class="cec art h${h}" style="--i:${i}">${ceArt(i)}</div>`).join('')}</div>`).join(''),
   swipe: () => `<div class="cedeck"><span class="cesh s2"></span><span class="cesh s1"></span>
-    <div class="cec top" data-top>${ceArt(0, 'tall')}<b>${CE_ITEMS[0][0]}</b><small>往右滑收藏</small></div></div>`,
+    <div class="cec tp" data-top>${ceArt(0, 'tall')}<b>${CE_ITEMS[0][0]}</b><small>往右滑收藏</small></div></div>`,
   feat: () => `<div class="cec fill hero" style="--i:0">${ceArt(1, 'full')}<em class="cebadge">主打</em><b>${CE_ITEMS[1][0]}改版</b></div>
     <div class="cesub">${[2, 3, 4, 5].map((i, k) => `<div class="cec" style="--i:${k + 1}">${ceArt(i)}<b>${CE_ITEMS[i][0]}</b>${ceLn(1)}</div>`).join('')}</div>`,
   glass: () => CE_FN.slice(0, 4).map((f, i) => `<div class="cec gl" style="--i:${i}"><span class="ceic" style="--c:${f[1]}"><svg viewBox="0 0 20 20"><path d="${f[2]}"/></svg></span><b>${f[0]}</b>${ceLn(2)}<em>${['$48k', '12', '28', '開'][i]}</em></div>`).join(''),
@@ -68,7 +68,7 @@ function ceShow(el, n){
   el._n = (n + CE_LAYS.length) % CE_LAYS.length;
   const [k, label] = CE_LAYS[el._n], w = el.querySelector('.cew');
   el.querySelector('.cet').textContent = label;
-  w.className = 'cew ' + k;
+  w.className = 'cew k-' + k;
   w.innerHTML = CE_BUILD[k]();
   void w.offsetWidth; w.classList.add('in');
   el.querySelectorAll('.ceb').forEach((b, i) => b.setAttribute('aria-selected', i === el._n));
