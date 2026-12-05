@@ -146,6 +146,7 @@
       "code": "GL"
     }
   ],
+  "folders": [],
   "entries": [
     {
       "id": "bn-01",
@@ -159,6 +160,10 @@
         "白底",
         "圓點"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -179,6 +184,10 @@
         "模糊",
         "半透明"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -199,6 +208,10 @@
         "陰影",
         "中央按鈕"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -218,6 +231,10 @@
         "同色",
         "雙向陰影"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -238,6 +255,10 @@
         "底塊",
         "滑動"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -257,6 +278,10 @@
         "FAB",
         "主要動作"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -276,6 +301,10 @@
         "漸層",
         "品牌感"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -296,6 +325,10 @@
         "細線",
         "底線"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -316,6 +349,10 @@
         "指示條",
         "滑動"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -335,6 +372,10 @@
         "色塊",
         "大圓角"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -355,6 +396,10 @@
         "半透明",
         "iOS"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -376,6 +421,12 @@
         "財務",
         "分頁膠囊",
         "模糊轉場"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "懸停"
       ],
       "status": "收藏",
       "star": false,
@@ -400,6 +451,10 @@
         "圖層切換",
         "營運總覽"
       ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -421,6 +476,13 @@
         "柔光",
         "漂移",
         "深色"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -444,6 +506,13 @@
         "搖曳",
         "深色"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -465,6 +534,13 @@
         "底片",
         "光暈",
         "質感"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -488,6 +564,13 @@
         "網格",
         "科技感"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -509,6 +592,14 @@
         "格線",
         "跟隨",
         "深色"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "懸停",
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -532,6 +623,13 @@
         "旋轉",
         "換色"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -554,6 +652,12 @@
         "頂部通知",
         "SVG 濾鏡"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -574,6 +678,12 @@
         "3D 翻轉",
         "頂部通知",
         "perspective"
+      ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -597,6 +707,12 @@
         "未讀點",
         "殘影"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -618,6 +734,13 @@
         "FAB",
         "底部提示",
         "推擠"
+      ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [
+        "捲動",
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -641,6 +764,12 @@
         "徽章",
         "聊天"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -662,6 +791,12 @@
         "合併",
         "計數",
         "防洗版"
+      ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -685,6 +820,10 @@
         "選中指示",
         "分頁"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -706,6 +845,11 @@
         "對照表",
         "提示詞"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -727,6 +871,11 @@
         "阻斷操作",
         "確認"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -747,6 +896,13 @@
         "說明",
         "懸停",
         "ⓘ"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "懸停"
       ],
       "status": "收藏",
       "star": false,
@@ -769,6 +925,11 @@
         "篩選",
         "不擋頁面"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -790,6 +951,11 @@
         "更多",
         "收納"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -811,6 +977,11 @@
         "單選",
         "欄位"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -832,6 +1003,11 @@
         "typeahead",
         "選項很多"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -853,6 +1029,11 @@
         "滑入",
         "選單"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -873,6 +1054,14 @@
         "手機",
         "滑上來",
         "拖曳把手"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "捲動"
       ],
       "status": "收藏",
       "star": false,
@@ -895,6 +1084,11 @@
         "底線",
         "同頁"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -915,6 +1109,13 @@
         "頁碼",
         "列表",
         "大量資料"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "捲動"
       ],
       "status": "收藏",
       "star": false,
@@ -937,6 +1138,11 @@
         "收合",
         "FAQ"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -958,6 +1164,11 @@
         "導覽",
         "回上層"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -979,6 +1190,11 @@
         "自動消失",
         "復原"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1000,6 +1216,11 @@
         "常駐",
         "狀態色"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1021,6 +1242,11 @@
         "數字",
         "角標"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1042,6 +1268,11 @@
         "分類",
         "膠囊"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1063,6 +1294,11 @@
         "即時生效",
         "設定"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1084,6 +1320,11 @@
         "勾選",
         "表單"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1105,6 +1346,11 @@
         "互斥",
         "表單"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1125,6 +1371,13 @@
         "數值",
         "拖曳",
         "範圍"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "拖曳"
       ],
       "status": "收藏",
       "star": false,
@@ -1147,6 +1400,11 @@
         "轉圈",
         "載入"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1168,6 +1426,11 @@
         "百分比",
         "上傳"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1189,6 +1452,11 @@
         "載入",
         "不跳動"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1210,6 +1478,11 @@
         "引導",
         "下一步"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1231,6 +1504,11 @@
         "步驟",
         "精靈"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1252,6 +1530,11 @@
         "圓形",
         "在線"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1273,6 +1556,11 @@
         "主要按鈕",
         "送出"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1294,6 +1582,11 @@
         "一組",
         "切換"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1315,6 +1608,11 @@
         "一筆資料",
         "圖文"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1335,6 +1633,14 @@
         "幻燈片",
         "左右滑",
         "公告"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "捲動",
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -1357,6 +1663,11 @@
         "色票",
         "設定"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1378,6 +1689,11 @@
         "打字",
         "表單"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1399,6 +1715,11 @@
         "月曆",
         "浮出"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1420,6 +1741,11 @@
         "分組",
         "legend"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1441,6 +1767,11 @@
         "下載",
         "PDF"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1461,6 +1792,13 @@
         "上傳",
         "拖曳",
         "附件"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "拖曳"
       ],
       "status": "收藏",
       "star": false,
@@ -1483,6 +1821,11 @@
         "版權",
         "連結"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1504,6 +1847,11 @@
         "送出",
         "欄位"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1525,6 +1873,11 @@
         "Logo",
         "主選單"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1546,6 +1899,11 @@
         "層級",
         "H1"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1567,6 +1925,11 @@
         "大標",
         "橫幅"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1588,6 +1951,11 @@
         "符號",
         "一致"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1609,6 +1977,11 @@
         "圖說",
         "比例"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1630,6 +2003,11 @@
         "欄位名",
         "必填"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1651,6 +2029,11 @@
         "跳頁",
         "底線"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1672,6 +2055,11 @@
         "步驟",
         "項目"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1693,6 +2081,11 @@
         "側邊欄",
         "目前位置"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1714,6 +2107,11 @@
         "強調",
         "出處"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1735,6 +2133,11 @@
         "評核",
         "分數"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1756,6 +2159,11 @@
         "格式",
         "工具列"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1777,6 +2185,11 @@
         "關鍵字",
         "篩選"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1798,6 +2211,11 @@
         "單選",
         "檢視"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1819,6 +2237,11 @@
         "細線",
         "分組"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1840,6 +2263,11 @@
         "鍵盤",
         "Tab"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1861,6 +2289,11 @@
         "排版",
         "一致"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1882,6 +2315,11 @@
         "加減",
         "表單"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1902,6 +2340,13 @@
         "資料",
         "排序",
         "欄位"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "捲動"
       ],
       "status": "收藏",
       "star": false,
@@ -1924,6 +2369,11 @@
         "單行",
         "聚焦"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1945,6 +2395,11 @@
         "備註",
         "字數"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1966,6 +2421,11 @@
         "資料夾",
         "展開"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -1986,6 +2446,13 @@
         "影片",
         "播放",
         "訓練"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2008,6 +2475,11 @@
         "報讀",
         "圖示按鈕"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2030,6 +2502,13 @@
         "錨點",
         "下拉選單"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2050,6 +2529,13 @@
         "3D 翻轉",
         "正反面",
         "下拉選單"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2073,6 +2559,13 @@
         "交錯",
         "下拉選單"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2094,6 +2587,13 @@
         "滾筒",
         "交錯",
         "下拉選單"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2117,6 +2617,13 @@
         "刷入",
         "下拉選單"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2138,6 +2645,13 @@
         "波浪",
         "拼裝",
         "下拉選單"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2163,6 +2677,14 @@
         "共用元素轉場",
         "動效清單"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "捲動",
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2184,6 +2706,13 @@
         "彈跳",
         "回彈曲線",
         "列表進場"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2207,6 +2736,13 @@
         "過衝",
         "物理動效"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2228,6 +2764,13 @@
         "爆發",
         "重力",
         "慶祝"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2251,6 +2794,13 @@
         "線條",
         "背景"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2272,6 +2822,13 @@
         "重力",
         "彈跳",
         "碰撞"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2295,6 +2852,13 @@
         "交錯",
         "圖表"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2316,6 +2880,13 @@
         "洋蔥皮",
         "殘影",
         "時間軸"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2339,6 +2910,13 @@
         "流動箭頭",
         "前後對照"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2360,6 +2938,13 @@
         "成形",
         "三葉結",
         "光澤"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2383,6 +2968,13 @@
         "播放頭",
         "生成中"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2404,6 +2996,13 @@
         "眨眼",
         "前後對照",
         "角色動畫"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2427,6 +3026,13 @@
         "進度",
         "倍率"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2449,6 +3055,13 @@
         "音訊",
         "進度"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2470,6 +3083,13 @@
         "節拍",
         "格狀",
         "播放頭"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2494,6 +3114,13 @@
         "SVG",
         "CSS"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2516,6 +3143,13 @@
         "裝飾",
         "SVG",
         "CSS"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2540,6 +3174,13 @@
         "SVG",
         "CSS"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2562,6 +3203,13 @@
         "完成",
         "SVG",
         "CSS"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2586,6 +3234,13 @@
         "SVG",
         "CSS"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2608,6 +3263,13 @@
         "小助理",
         "SVG",
         "CSS"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2632,6 +3294,14 @@
         "日夜換場",
         "清單介紹"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "捲動",
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2654,6 +3324,14 @@
         "開始選單",
         "入口頁",
         "像素圖示"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "捲動",
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -2678,6 +3356,13 @@
         "高光",
         "半透明"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "懸停"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2701,6 +3386,11 @@
         "柔和",
         "智慧家庭"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2724,6 +3414,11 @@
         "大寫粗字",
         "蓋章按鈕"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2747,6 +3442,11 @@
         "壓扁回彈",
         "笑臉"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2769,6 +3469,13 @@
         "輝光",
         "AI 主控台",
         "漸層"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "長按"
       ],
       "status": "收藏",
       "star": false,
@@ -2793,6 +3500,13 @@
         "VU 表",
         "合成器面板"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "拖曳"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2816,6 +3530,11 @@
         "黑白",
         "懷舊"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2839,6 +3558,11 @@
         "便利貼",
         "描線動畫"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2862,6 +3586,11 @@
         "圓方三角",
         "無陰影"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2885,6 +3614,11 @@
         "線框",
         "開機動畫"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2908,6 +3642,11 @@
         "留白",
         "單一強調色"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2930,6 +3669,13 @@
         "半色調",
         "疊印",
         "小誌"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "懸停"
       ],
       "status": "收藏",
       "star": false,
@@ -2954,6 +3700,14 @@
         "圓角一致",
         "驗收清單"
       ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "懸停",
+        "捲動",
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -2976,6 +3730,13 @@
         "可收合",
         "內凹圓角",
         "Dock 放大"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "懸停",
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -3000,6 +3761,15 @@
         "拋物線",
         "趣味互動"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "長按",
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3022,6 +3792,13 @@
         "等角圖",
         "數字卡",
         "SOP 訓練"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -3046,6 +3823,10 @@
         "縱向紀錄",
         "交錯進場"
       ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3068,6 +3849,13 @@
         "事件節點",
         "區間導覽",
         "縱向紀錄"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "捲動"
       ],
       "status": "收藏",
       "star": false,
@@ -3092,6 +3880,12 @@
         "瀑布流",
         "版面選擇"
       ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "捲動"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3114,6 +3908,12 @@
         "行內編輯",
         "排序動畫",
         "熱度圖"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "捲動"
       ],
       "status": "收藏",
       "star": false,
@@ -3138,6 +3938,12 @@
         "狀態轉場",
         "膠囊按鈕"
       ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [
+        "拖曳"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3160,6 +3966,12 @@
         "低多邊形 3D",
         "字幕",
         "SOP 訓練"
+      ],
+      "platform": [
+        "手機"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -3184,6 +3996,16 @@
         "交錯展開",
         "快捷動作"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "懸停",
+        "長按",
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3207,6 +4029,17 @@
         "逾期提醒",
         "復原提示"
       ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "長按",
+        "捲動",
+        "自動播放"
+      ],
+      "flow": "招募管理系統",
+      "step": 1,
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3230,6 +4063,14 @@
         "決策",
         "草稿送出"
       ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
+      "flow": "招募管理系統",
+      "step": 2,
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3253,6 +4094,16 @@
         "衝突偵測",
         "自動排程"
       ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "長按",
+        "自動播放"
+      ],
+      "flow": "招募管理系統",
+      "step": 3,
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3276,6 +4127,16 @@
         "核准紀錄",
         "狀態按鈕"
       ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "捲動",
+        "自動播放"
+      ],
+      "flow": "招募管理系統",
+      "step": 4,
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3298,6 +4159,13 @@
         "浮動標籤",
         "自助註冊",
         "管理者同意"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "捲動",
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -3322,6 +4190,14 @@
         "色碼",
         "可複製"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "捲動",
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3344,6 +4220,13 @@
         "玻璃磚",
         "長虹玻璃",
         "抖色"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -3368,6 +4251,14 @@
         "深淺主題",
         "互動背景"
       ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "長按",
+        "自動播放"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3390,6 +4281,14 @@
         "脈衝",
         "線條網格",
         "canvas"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "懸停",
+        "自動播放"
       ],
       "status": "收藏",
       "star": false,
@@ -3414,6 +4313,15 @@
         "分段選擇",
         "小卡"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "長按",
+        "捲動"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3437,6 +4345,13 @@
         "粒子",
         "主要行動"
       ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "懸停"
+      ],
       "status": "收藏",
       "star": false,
       "note": "",
@@ -3459,6 +4374,13 @@
         "進度填滿",
         "防誤觸",
         "脈衝"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "長按"
       ],
       "status": "收藏",
       "star": false,

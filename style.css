@@ -474,6 +474,64 @@ footer{padding:28px var(--gut) calc(var(--bot) + 36px)}
 .stile{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr);border-radius:inherit;overflow:hidden}
 .stile i{background:#2b2442;box-shadow:inset 0 0 0 .5px rgba(190,170,255,.07);transform:scale(0)}
 
+/* 篩選列（UIBOWL 式多重篩選）：手機橫向捲動，電腦換行 */
+.fbar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 var(--gut) 16px}
+.fbar::-webkit-scrollbar{display:none}
+.fh{flex:none;margin:0 2px 0 10px;font-size:11px;color:#5c5c62}
+.fc{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:none;color:var(--ink);font:500 13px var(--font-body);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.fc b{font:500 11px var(--font-mono);color:var(--muted)}
+.fc:active{transform:scale(.95)}
+.fc[aria-pressed="true"]{background:var(--hot);border-color:var(--hot);color:#fff}
+.fc[aria-pressed="true"] b{color:#ffe1d8}
+.fc:disabled{color:#4a4a50;cursor:default}
+.fc.sort{padding:0 4px 0 12px;gap:4px;cursor:default}
+.fc.sort .mono{font-size:11px}
+.fc.sort select{-webkit-appearance:none;appearance:none;border:0;background:transparent;color:var(--ink);font:500 16px var(--font-body);padding:4px 26px 4px 4px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#cfcfcc 50%),linear-gradient(135deg,#cfcfcc 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.fc.sort select option{background:#141416;color:#f2f2f0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.facts .danger{color:#ff8080}
+.flowtag{display:block;padding:0 14px 14px;margin-top:-8px;font-size:11px}
+.facets{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 0}
+.facets i{margin:0 .4em}
+
+/* 資料夾按鈕與對話框 */
+.fbtn{flex:none;width:44px;height:44px;margin:-6px -4px 0 0;display:grid;place-items:center;border:0;background:none;color:#3c3c42;cursor:pointer;border-radius:6px;transition:color .2s}
+.fbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.fbtn[aria-pressed="true"]{color:var(--hot)}
+.btn.fbtn{width:auto;height:auto;margin:0;padding:0 14px;border:1px solid var(--line);background:var(--panel);min-height:44px;align-items:center;display:inline-flex;gap:8px;color:var(--ink);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.btn.fbtn[aria-pressed="true"] svg{color:var(--hot)}
+.sc.fd span{display:flex;align-items:center;gap:8px;min-width:0}
+.sc.fd svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;opacity:.8}
+.sc.add{color:var(--muted);border-style:dashed}
+.fd-list{display:flex;flex-direction:column;gap:2px;margin:14px 0;max-height:46dvh;overflow-y:auto}
+.fopt{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 10px;border-radius:6px;cursor:pointer}
+.fopt:hover{background:var(--bg)}
+.fopt input{width:20px;height:20px;accent-color:var(--hot);flex:none}
+.fd-new{display:flex;gap:8px}
+.fd-new input{flex:1;min-width:0;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:400 16px var(--font-body)}
+#fd-title{margin:-6px 0 0}
+
+/* 流程檢視：多頁 App 照順序橫排 */
+.flow{border-top:1px solid var(--line);padding:22px 0 26px}
+.flow header{padding:0 var(--gut) 14px}
+.flow h2{margin:6px 0 0;font:800 26px/1.2 var(--font-display)}
+.frow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 6px;scroll-padding:0 var(--gut);scrollbar-width:thin}
+.fstep{flex:none;width:min(84vw,340px);scroll-snap-align:start;display:flex;flex-direction:column}
+.fstep>p{margin:0 0 8px;font-size:13px;color:var(--ink)}
+.fstep>p i{color:var(--hot);margin-left:10px}
+.fstep .card{flex:1}
+.fstrip{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.fstrip li a{display:flex;align-items:baseline;gap:12px;padding:10px 14px;min-height:44px;position:relative}
+.fstrip li[aria-current] a{background:var(--panel)}
+.fstrip li[aria-current] a::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:3px;background:var(--accent-ink)}
+.fstrip b{font:800 16px var(--font-display)}
+@media (min-width:900px){
+  .fbar{flex-wrap:wrap;overflow:visible;padding-bottom:22px}
+  .fh:first-of-type{margin-left:14px}
+  .fc:not(:disabled):not([aria-pressed="true"]):hover{background:var(--panel)}
+  .frow{gap:18px}
+  .fstep{width:360px}
+}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 
 /* GL 元件詞典：一個名詞一個示範（點一下切換 .off） */

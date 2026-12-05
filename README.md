@@ -5,15 +5,18 @@
 - 範例庫式版面：範例卡片牆 + 單款示範頁（網址用 `#bn-02` 這種錨點），每款有自己的色相（條目可加 `hue` 0–359 指定，否則由 id 推算）
 - 手機：單欄卡片，分類是橫向捲動列；900px 以上：左側固定分類欄、卡片多欄、示範頁左右兩欄（右側預覽固定）
 - 頂部：狀態篩選（全部／星號／想用／已用）、搜尋、同步狀態（點了開同步設定）
+- 卡片牆上方是 UIBOWL 式篩選列（`fbarHTML`）：排序（代號／最新加入／星號優先／名稱，記在 localStorage `uilib.sort`）、平台（`platform`）、互動方式（`interact`）、只看可操作（有 `preview`）、流程檢視（`flow`／`step`）。同一組內是「或」、不同組之間是「且」，每顆的數字是加上它之後會有幾款（`match(e, skip)`）。手機橫向捲動，電腦換行
+- 流程檢視（`flowsHTML`）把同一個 `flow` 的頁面照 `step` 排成一列可左右滑；示範頁裡有 `flow` 的條目會列出整組頁面（`flowStripHTML`）
+- 資料夾：分類欄最上面「我的資料夾」，可新增、改名、刪除（刪資料夾不刪條目）；卡片和示範頁的資料夾按鈕可把一款放進多個資料夾。資料夾清單存在資料檔最上層的 `folders`，每筆條目的 `folders` 記它在哪些資料夾，跟星號一樣是裝置端標記，同步時保留本機的
 - 有預覽的樣式可直接操作；卡片上示範以外的地方點了進示範頁
 - 條目與分類表由 Claude 直接寫進資料 repo，網頁上沒有新增功能，只能標星號、改狀態、寫備註、編輯、刪除
 - 分類兩層：大類（導覽／頁面／內容／輸入／回饋／風格）› 類別（底部選單、儀表板…），定義在資料檔的 `categories`
-- 同步採合併：分類表與條目內容以遠端為準，裝置端改過的星號、狀態、備註會保留，不會蓋掉 Claude 新加的條目
+- 同步採合併：分類表與條目內容以遠端為準，裝置端改過的星號、狀態、備註、資料夾會保留，不會蓋掉 Claude 新加的條目
 - 可加到手機主畫面（manifest ＋ apple-touch-icon）；沒有 service worker，不會有舊版快取問題
 - 儲存：localStorage ＋ GitHub Contents API 同步（「同步設定」填 owner / repo / 分支 / 路徑 / token）
 - Token：Fine-grained PAT，只勾 private repo `ui-library-data`、Contents: Read and write；只存在裝置瀏覽器，不進 repo
 - 沒設定同步的裝置，每次開啟都會把 `entries.default.json`（內建資料）合進來：補上新條目與分類，保留這台改過的星號、狀態、備註。這個檔是資料 repo `entries.json` 去掉星號、狀態、備註後的公開副本，新增條目後要一起更新
-- 資料格式：`{ "categories": [ { group, name, code } ], "entries": [ { id, code, category, name, en, desc, spec, tags[], status, star, note, source, preview, hue, addedAt } ] }`
+- 資料格式：`{ "categories": [ { group, name, code } ], "folders": [ { id, name } ], "entries": [ { id, code, category, name, en, desc, spec, tags[], platform[], interact[], flow, step, status, star, note, folders[], source, preview, hue, addedAt } ] }`（欄位說明見資料 repo 的 README；`entries.default.json` 不含 `folders`）
 - `preview` 對應 `app.js` 的 `PREVIEWS`（bn-01 到 bn-11）或 `previewHTML` 裡的專屬示範（db-01；bg-01 到 bg-06 的背景效果由 `bgHTML`／`bgTap` 處理；nt-01 到 nt-06 的通知動效由 `ntHTML`／`NT_PLAY` 處理，看得到時自動播；mo-01 由 `moHTML` 處理；sw-01 到 sw-06 的下拉選單展開由 `swHTML`／`SW_FX` 處理，看得到時自動示範；cd-01 的三檢視卡片展示獨立在 `cd01.js`（`cdHTML`／`initCds`，自己處理點擊與拖曳，14 張卡片的小動效畫在 canvas 上，沒人操作時自動輪播）；mo-02 到 mo-15 是同一批小動效各自獨立的示範（`cdFxHTML`／`initCdFx`，點一下切換疏密））
 - lp-01 的捷運路線導覽獨立在 `lp01.js`（`lpHTML`／`initLps`）：地圖、路線、三節列車用 canvas 自己做透視投影，頂部列、到站卡片、總結卡是 DOM（720×900 圖層整層縮放）；時間表 `LP_SCHED` 循環播放，看得到時才畫，點一下跳到下一段
 - ic-01 到 ic-06 的會動小圖示（每款 6 個，共 36 個）由 `icHTML` 加 style.css 的 `k-*` 動畫處理，純 SVG＋CSS，點一下重播

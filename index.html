@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;800&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=VT323&family=Anton&family=Inter+Tight:wght@400;500;600;700&family=Manrope:wght@300;500;600;700;800&family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -92,25 +92,42 @@
     </div>
   </form>
 </dialog>
+<dialog id="fdlg">
+  <form method="dialog" class="fdf">
+    <h3>放進資料夾</h3>
+    <p class="mono" id="fd-title"></p>
+    <div id="fd-list" class="fd-list"></div>
+    <div class="fd-new"><input id="fd-new" placeholder="新資料夾名稱，例如 ERP 用" maxlength="30" autocomplete="off" aria-label="新資料夾名稱"><button type="button" class="btn" id="fd-add">建立並放入</button></div>
+    <div class="dlg-actions"><button type="button" class="btn pri" id="fd-done">完成</button></div>
+  </form>
+</dialog>
+
+<dialog id="ndlg">
+  <form id="nform" method="dialog">
+    <h3 id="nm-title">新資料夾</h3>
+    <div class="form"><label class="wide">名稱<input id="nm-in" maxlength="30" autocomplete="off" required></label></div>
+    <div class="dlg-actions"><button type="button" class="btn" id="nm-cancel">取消</button><button type="submit" class="btn pri">儲存</button></div>
+  </form>
+</dialog>
 <div id="toast" role="status"></div>
-<script src="cd01.js?v=31"></script>
-<script src="lp01.js?v=31"></script>
-<script src="ui12.js?v=31"></script>
-<script src="sd01.js?v=31"></script>
-<script src="sd02.js?v=31"></script>
-<script src="fm01.js?v=31"></script>
-<script src="ln01.js?v=31"></script>
-<script src="lp02.js?v=31"></script>
-<script src="ch01.js?v=31"></script>
-<script src="cd02.js?v=31"></script>
-<script src="dt01.js?v=31"></script>
-<script src="bt01.js?v=31"></script>
-<script src="ln02.js?v=31"></script>
-<script src="sw07.js?v=31"></script>
-<script src="db04.js?v=31"></script>
-<script src="au01.js?v=31"></script>
-<script src="cl01.js?v=31"></script>
-<script src="lp03.js?v=31"></script>
-<script src="app.js?v=31"></script>
+<script src="cd01.js?v=32"></script>
+<script src="lp01.js?v=32"></script>
+<script src="ui12.js?v=32"></script>
+<script src="sd01.js?v=32"></script>
+<script src="sd02.js?v=32"></script>
+<script src="fm01.js?v=32"></script>
+<script src="ln01.js?v=32"></script>
+<script src="lp02.js?v=32"></script>
+<script src="ch01.js?v=32"></script>
+<script src="cd02.js?v=32"></script>
+<script src="dt01.js?v=32"></script>
+<script src="bt01.js?v=32"></script>
+<script src="ln02.js?v=32"></script>
+<script src="sw07.js?v=32"></script>
+<script src="db04.js?v=32"></script>
+<script src="au01.js?v=32"></script>
+<script src="cl01.js?v=32"></script>
+<script src="lp03.js?v=32"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>

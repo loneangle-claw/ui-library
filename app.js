@@ -25,8 +25,12 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const icon = k => `<svg aria-hidden="true"><use href="#i-${I[k] || k}"/></svg>`;
 const byCode = (a, b) => String(a.code || '').localeCompare(String(b.code || ''), 'en', {numeric: true});
 
-let entries = [], cats = [], loaded = false, editing = null, route = '', gridY = 0, animateNext = true;
-const view = {cat:'全部', status:'全部', star:false, q:''};
+let entries = [], cats = [], folders = [], loaded = false, editing = null, route = '', gridY = 0, animateNext = true;
+/* 瀏覽狀態：類別或資料夾（二選一）、狀態、星號、搜尋，加上 UIBOWL 式的多重篩選（平台、互動方式可疊加）、只看可操作、流程檢視、排序 */
+const SORTS = [['code', '代號'], ['new', '最新加入'], ['star', '星號優先'], ['name', '名稱']];
+const PLATFORMS = ['手機', '桌面'], INTERACTS = ['拖曳', '懸停', '長按', '捲動', '自動播放'];
+const view = {cat:'全部', folder:'', status:'全部', star:false, q:'', plat:[], inter:[], live:false, flow:false, sort:'code'};
+try { const v = JSON.parse(localStorage.getItem('uilib.sort')); if (SORTS.some(s => s[0] === v)) view.sort = v; } catch (_) {}
 
 function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
 function hueOf(e){
@@ -35,16 +39,29 @@ function hueOf(e){
   let h = 0; for (const c of String(e.id || e.code || '')) h = (h * 31 + c.charCodeAt(0)) % 360; return h;
 }
 const groupOf = name => (cats.find(c => c.name === name) || {}).group || '';
-const filtersOn = () => view.cat !== '全部' || view.status !== '全部' || view.star || view.q.trim();
-function filtered(){
+const filtersOn = () => view.cat !== '全部' || view.folder || view.status !== '全部' || view.star || view.q.trim() || view.plat.length || view.inter.length || view.live || view.flow;
+const platOf = e => Array.isArray(e.platform) && e.platform.length ? e.platform : PLATFORMS;
+/* skip：算某一組篩選的件數時，先不套用那一組本身（同組是「或」，不同組是「且」） */
+function match(e, skip){
   const q = view.q.trim().toLowerCase();
-  return entries.filter(e =>
-    (view.cat === '全部' || e.category === view.cat) &&
+  return (view.cat === '全部' || e.category === view.cat) &&
+    (!view.folder || (e.folders || []).includes(view.folder)) &&
     (view.status === '全部' || (e.status || '收藏') === view.status) &&
     (!view.star || e.star) &&
-    (!q || [e.code, e.name, e.en, e.desc, e.category, (e.tags || []).join(' ')].join(' ').toLowerCase().includes(q))).sort(byCode);
+    (skip === 'plat' || !view.plat.length || view.plat.some(p => platOf(e).includes(p))) &&
+    (skip === 'inter' || !view.inter.length || view.inter.some(k => (e.interact || []).includes(k))) &&
+    (skip === 'live' || !view.live || !!e.preview) &&
+    (!q || [e.code, e.name, e.en, e.desc, e.category, (e.tags || []).join(' '), (e.interact || []).join(' '), e.flow || ''].join(' ').toLowerCase().includes(q));
 }
-function clearFilters(){ view.cat = '全部'; view.status = '全部'; view.star = false; view.q = ''; $('q').value = ''; }
+const SORT_FN = {
+  code: byCode,
+  new: (a, b) => String(b.addedAt || '').localeCompare(String(a.addedAt || '')) || byCode(a, b),
+  star: (a, b) => (b.star ? 1 : 0) - (a.star ? 1 : 0) || byCode(a, b),
+  name: (a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hant') || byCode(a, b)
+};
+function filtered(){ return entries.filter(e => match(e)).sort(SORT_FN[view.sort] || byCode); }
+function clearFilters(){ Object.assign(view, {cat:'全部', folder:'', status:'全部', star:false, q:'', plat:[], inter:[], live:false, flow:false}); $('q').value = ''; }
+const folderName = id => (folders.find(f => f.id === id) || {}).name || '';
 
 /* BG 系列：背景效果示範，點一下會互動 */
 const BG_FX = {
@@ -486,7 +503,7 @@ const ghHeaders = () => ({ Authorization: `Bearer ${gh.token}`, Accept: 'applica
 const b64enc = s => { const b = new TextEncoder().encode(s); let o = ''; for (let i = 0; i < b.length; i += 0x8000) o += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(o); };
 const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
 function setSync(t){ $('sync').textContent = t; $('sdot').dataset.s = /失敗/.test(t) ? 'bad' : /已同步/.test(t) ? 'ok' : 'wait'; }
-const saveLocal = () => jset(LS_DATA, { categories: cats, entries });
+const saveLocal = () => jset(LS_DATA, { categories: cats, folders, entries });
 async function ghFetchRemote(){
   const r = await fetch(ghUrl() + '?ref=' + encodeURIComponent(gh.branch), { headers: ghHeaders(), cache: 'no-store' });
   if (r.status === 404) return { data: null, sha: null };
@@ -499,16 +516,17 @@ async function ghFetchRemote(){
 function mergeRemote(data, keepLocalMarks){
   if (!data) return;
   if (Array.isArray(data.categories)) cats = data.categories;
+  if (!keepLocalMarks) folders = Array.isArray(data.folders) ? data.folders : [];     /* 資料夾是裝置端改的，跟星號一樣處理 */
   if (!Array.isArray(data.entries)) return;
   if (!keepLocalMarks) { entries = data.entries; return; }
   const del = new Set(jget(LS_DEL, [])), local = new Map(entries.map(e => [e.id, e]));
   entries = data.entries.filter(e => !del.has(e.id)).map(e => {
     const l = local.get(e.id); local.delete(e.id);
-    return l ? { ...e, star: l.star, status: l.status, note: l.note } : e;
+    return l ? { ...e, star: l.star, status: l.status, note: l.note, folders: l.folders || [] } : e;
   }).concat([...local.values()]);
 }
 async function ghPut(){
-  const body = { message: '更新靈感庫條目', content: b64enc(JSON.stringify({ categories: cats, entries }, null, 2) + '\n'), branch: gh.branch };
+  const body = { message: '更新靈感庫條目', content: b64enc(JSON.stringify({ categories: cats, folders, entries }, null, 2) + '\n'), branch: gh.branch };
   if (ghSha) body.sha = ghSha;
   const r = await fetch(ghUrl(), { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(body) });
   if (r.status === 409 || r.status === 422) { const e = new Error('sha'); e.conflict = true; throw e; }
@@ -601,9 +619,11 @@ function renderNav(){
   const known = new Set(cats.map(c => c.name));
   const extra = [...new Set(entries.map(e => e.category).filter(n => n && !known.has(n)))].map(n => ({name: n, group: '其他'}));
   const all = cats.concat(extra), groups = [...new Set(all.map(c => c.group))];
-  $('side').innerHTML = `<button type="button" class="sc" data-cat="全部" aria-pressed="${view.cat === '全部'}"><span>全部類別</span><b>${entries.length}</b></button>` +
+  const fcount = id => entries.filter(e => (e.folders || []).includes(id)).length;
+  $('side').innerHTML = `<button type="button" class="sc" data-cat="全部" aria-pressed="${view.cat === '全部' && !view.folder}"><span>全部類別</span><b>${entries.length}</b></button>` +
+    `<div class="sg fg"><h4>我的資料夾</h4>${folders.map(f => `<button type="button" class="sc fd" data-folder="${esc(f.id)}" aria-pressed="${view.folder === f.id}"><span>${icon('folder')}${esc(f.name)}</span><b>${fcount(f.id) || ''}</b></button>`).join('')}<button type="button" class="sc add" data-act="newfolder"><span>＋ 新資料夾</span></button></div>` +
     groups.map(g => `<div class="sg${all.some(c => c.group === g && count(c.name)) ? '' : ' none'}"><h4>${esc(g)}</h4>${all.filter(c => c.group === g).map(c => { const n = count(c.name);
-      return `<button type="button" class="sc${n ? '' : ' none'}" data-cat="${esc(c.name)}" aria-pressed="${view.cat === c.name}"${n ? '' : ' disabled'}><span>${esc(c.name)}</span><b>${n || ''}</b></button>`; }).join('')}</div>`).join('');
+      return `<button type="button" class="sc${n ? '' : ' none'}" data-cat="${esc(c.name)}" aria-pressed="${!view.folder && view.cat === c.name}"${n ? '' : ' disabled'}><span>${esc(c.name)}</span><b>${n || ''}</b></button>`; }).join('')}</div>`).join('');
 }
 
 /* 卡片牆 */
@@ -612,25 +632,61 @@ function cardHTML(e, i){
     <div class="pv">${previewHTML(e)}</div>
     <div class="info">
       <a href="#${encodeURIComponent(e.id)}"><span class="mono">${esc(e.code)}<i>/</i>${esc(e.category)}</span><b>${esc(e.name)}</b><em>${esc(e.en)}</em></a>
+      <button type="button" class="fbtn" data-act="folder" aria-pressed="${!!(e.folders || []).length}" aria-label="加入資料夾">${icon('folder')}</button>
       <button type="button" class="star" data-act="star" aria-pressed="${!!e.star}" aria-label="星號">★</button>
     </div>
+    ${(e.flow && !view.flow) ? `<span class="mono flowtag">${esc(e.flow)}<i>/</i>第 ${e.step} 頁</span>` : ''}
   </article>`;
 }
+/* 篩選列：排序、平台、互動方式、只看可操作、流程檢視。每顆的數字是「加上這一顆會有幾款」 */
+function fbarHTML(){
+  const chip = (k, v, label, on, n) => `<button type="button" class="fc" data-f="${k}" data-v="${esc(v)}" aria-pressed="${!!on}"${n || on ? '' : ' disabled'}>${label}${n != null ? `<b>${n}</b>` : ''}</button>`;
+  const cnt = (skip, fn) => entries.filter(e => match(e, skip) && fn(e)).length;
+  const flows = new Set(entries.filter(e => e.flow).map(e => e.flow)).size;
+  return `<div class="fbar" role="toolbar" aria-label="篩選與排序">
+    <label class="fc sort"><span class="mono">排序</span><select data-f="sort" aria-label="排序">${SORTS.map(([k, l]) => `<option value="${k}"${k === view.sort ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+    <span class="fh mono">平台</span>${PLATFORMS.map(p => chip('plat', p, p, view.plat.includes(p), cnt('plat', e => platOf(e).includes(p)))).join('')}
+    <span class="fh mono">互動</span>${INTERACTS.map(k => chip('inter', k, k, view.inter.includes(k), cnt('inter', e => (e.interact || []).includes(k)))).join('')}
+    <span class="fh mono">檢視</span>${chip('live', '', '只看可操作', view.live, cnt('live', e => !!e.preview))}${chip('flow', '', '流程', view.flow, flows)}
+  </div>`;
+}
+/* 流程檢視：同一個 App 的多頁照順序排成一列，可左右滑 */
+function flowsHTML(list){
+  const names = [...new Set(list.filter(e => e.flow).map(e => e.flow))];
+  if (!names.length) return `<p class="empty">目前的篩選條件下沒有多頁流程。多頁 App 加進來時會自動排在這裡。</p>`;
+  return names.map(n => {
+    const steps = entries.filter(e => e.flow === n).sort((a, b) => (a.step || 0) - (b.step || 0));
+    return `<section class="flow">
+      <header><p class="mono">流程<i>/</i>${steps.length} 頁</p><h2>${esc(n)}</h2></header>
+      <div class="frow">${steps.map((e, i) => `<div class="fstep"><p class="mono">${String(e.step || i + 1).padStart(2, '0')}${i < steps.length - 1 ? '<i>→</i>' : ''}</p>${cardHTML(e, i)}</div>`).join('')}</div>
+    </section>`;
+  }).join('');
+}
 function renderGrid(){
-  const list = filtered(), stars = entries.filter(e => e.star).length, used = new Set(entries.map(e => e.category)).size;
-  const crumb = view.cat === '全部' ? ['全部'] : [groupOf(view.cat), view.cat].filter(Boolean);
-  const title = view.q.trim() ? `「${esc(view.q.trim())}」` : view.cat === '全部' ? '介面樣式範例' : esc(view.cat);
+  const all = filtered(), list = view.flow ? all.filter(e => e.flow) : all, stars = entries.filter(e => e.star).length, used = new Set(entries.map(e => e.category)).size;
+  const fname = view.folder && folderName(view.folder);
+  const crumb = fname ? ['資料夾', fname] : view.cat === '全部' ? ['全部'] : [groupOf(view.cat), view.cat].filter(Boolean);
+  const title = view.q.trim() ? `「${esc(view.q.trim())}」` : fname ? esc(fname) : view.cat === '全部' ? (view.flow ? '多頁流程' : '介面樣式範例') : esc(view.cat);
+  const facts = [...view.plat, ...view.inter, view.live && '只看可操作'].filter(Boolean);
   $('main').innerHTML = `<section class="hero">
       <p class="mono crumb">${crumb.map(c => `<i>/</i>${esc(c)}`).join(' ')}</p>
       <h1>${title}</h1>
-      <p class="mono stats"><span><b>${list.length}</b> 款${filtersOn() ? `（共 ${entries.length}）` : ''}</span><span><b>${used}</b> 個類別</span><span><b>${stars}</b> 個星號</span>${filtersOn() ? '<button type="button" class="link" data-act="clear">清除篩選</button>' : ''}</p>
+      <p class="mono stats"><span><b>${list.length}</b> 款${filtersOn() ? `（共 ${entries.length}）` : ''}</span><span><b>${used}</b> 個類別</span><span><b>${stars}</b> 個星號</span>${facts.length ? `<span>${facts.map(esc).join(' + ')}</span>` : ''}${filtersOn() ? '<button type="button" class="link" data-act="clear">清除篩選</button>' : ''}</p>
+      ${fname ? `<p class="facts"><button type="button" class="btn" data-act="renamefolder">改名</button><button type="button" class="btn danger" data-act="delfolder">刪除資料夾</button></p>` : ''}
     </section>
-    ${list.length ? `<div class="grid${animateNext ? ' enter' : ''}">${list.map(cardHTML).join('')}</div>`
-      : `<p class="empty">${entries.length ? '目前的篩選條件下沒有東西。' : loaded ? '還沒有任何條目。把截圖或影片傳給 Claude 說「加入靈感庫」，就會出現在這裡。' : ''}</p>`}`;
+    ${fbarHTML()}
+    ${view.flow ? flowsHTML(list)
+      : list.length ? `<div class="grid${animateNext ? ' enter' : ''}">${list.map(cardHTML).join('')}</div>`
+      : `<p class="empty">${fname && !entries.some(e => (e.folders || []).includes(view.folder)) ? '這個資料夾還是空的。在任何一款的卡片或示範頁按資料夾圖示，就能放進來。' : entries.length ? '目前的篩選條件下沒有東西。' : loaded ? '還沒有任何條目。把截圖或影片傳給 Claude 說「加入靈感庫」，就會出現在這裡。' : ''}</p>`}`;
   if (list.length) animateNext = false;
 }
 
 /* 單款示範頁 */
+function flowStripHTML(e){
+  const steps = entries.filter(x => x.flow === e.flow).sort((a, b) => (a.step || 0) - (b.step || 0));
+  return `<h2 class="mono">流程<i>/</i>${esc(e.flow)}</h2>
+    <ol class="fstrip">${steps.map((x, i) => `<li${x.id === e.id ? ' aria-current="step"' : ''}><a href="#${encodeURIComponent(x.id)}"><span class="mono">${String(x.step || i + 1).padStart(2, '0')}</span><b>${esc(x.name)}</b></a></li>`).join('')}</ol>`;
+}
 function renderDetail(e){
   const list = filtered().some(x => x.id === e.id) ? filtered() : entries.slice().sort(byCode);
   const i = list.findIndex(x => x.id === e.id), prev = list[i - 1], next = list[i + 1];
@@ -653,9 +709,12 @@ function renderDetail(e){
         <button type="button" class="btn star" data-act="star" aria-pressed="${!!e.star}" aria-label="星號">★</button>
         <select class="btn" id="status-${esc(e.id)}" data-act="status" aria-label="狀態">${STATUSES.map(s => `<option${s === (e.status || '收藏') ? ' selected' : ''}>${s}</option>`).join('')}</select>
         <button type="button" class="btn pri" data-act="copy">複製指令</button>
+        <button type="button" class="btn fbtn" data-act="folder" aria-pressed="${!!(e.folders || []).length}">${icon('folder')}${(e.folders || []).length ? esc((e.folders || []).map(folderName).filter(Boolean).join('、')) : '資料夾'}</button>
         <button type="button" class="btn" data-act="edit">備註與編輯</button>
       </div>
       ${(e.tags || []).length ? `<div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+      <p class="mono facets"><span>平台<i>/</i>${platOf(e).map(esc).join('、')}</span>${(e.interact || []).length ? `<span>互動<i>/</i>${e.interact.map(esc).join('、')}</span>` : ''}</p>
+      ${e.flow ? flowStripHTML(e) : ''}
       <h2 class="mono">規格</h2>
       ${lines.length ? `<ol class="spec">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : '<p class="empty">還沒寫規格。</p>'}
       ${e.note ? `<h2 class="mono">備註</h2><p class="note">${esc(e.note)}</p>` : ''}
@@ -722,18 +781,35 @@ $('main').addEventListener('click', ev => {
   if (mid) { mid.classList.remove('spin'); void mid.offsetWidth; mid.classList.add('spin'); return; }
   const b = ev.target.closest('[data-act]');
   if (b && b.dataset.act === 'clear') { clearFilters(); animateNext = true; render(); return; }
+  if (b && b.dataset.act === 'renamefolder') { openName(view.folder); return; }
+  if (b && b.dataset.act === 'delfolder') {
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '再按一次確認（條目不會被刪）'; return; }
+    const id = view.folder; folders = folders.filter(f => f.id !== id);
+    entries.forEach(x => { if ((x.folders || []).includes(id)) x.folders = x.folders.filter(f => f !== id); });
+    view.folder = ''; toast('已刪除資料夾'); commit(); return;
+  }
+  const fc = ev.target.closest('button.fc');
+  if (fc) {
+    const k = fc.dataset.f, v = fc.dataset.v;
+    if (k === 'plat' || k === 'inter') view[k] = view[k].includes(v) ? view[k].filter(x => x !== v) : view[k].concat(v);
+    else view[k] = !view[k];
+    animateNext = true; const y = window.scrollY; render(); window.scrollTo(0, y); return;
+  }
   const host = ev.target.closest('[data-id]'), e = host && entries.find(x => x.id === host.dataset.id);
   if (!e) return;
   if (b) {
     if (b.dataset.act === 'star') { patch(e.id, {star: !e.star}); b.setAttribute('aria-pressed', !!e.star); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
     if (b.dataset.act === 'copy') copyCmd(e);
     if (b.dataset.act === 'edit') openDlg(e);
+    if (b.dataset.act === 'folder') openFolders(e);
     return;
   }
   /* 卡片上除了示範本身以外的地方，點了都進示範頁 */
   if (host.classList.contains('card') && !ev.target.closest('a,.stage button')) location.hash = encodeURIComponent(e.id);
 });
 $('main').addEventListener('change', ev => {
+  const so = ev.target.closest('select[data-f="sort"]');
+  if (so) { view.sort = so.value; try { localStorage.setItem('uilib.sort', JSON.stringify(view.sort)); } catch (_) {} animateNext = true; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
   const s = ev.target.closest('select[data-act="status"]'); if (!s) return;
   patch(s.closest('[data-id]').dataset.id, {status: s.value});
 });
@@ -748,7 +824,10 @@ $('tnav').addEventListener('click', ev => {
 });
 $('side').addEventListener('click', ev => {
   const b = ev.target.closest('.sc'); if (!b || b.disabled) return;
-  view.cat = b.dataset.cat; toGrid(); if (!route) window.scrollTo(0, 0);
+  if (b.dataset.act === 'newfolder') { openName(''); return; }
+  if (b.dataset.folder) { view.folder = view.folder === b.dataset.folder ? '' : b.dataset.folder; view.cat = '全部'; }
+  else { view.cat = b.dataset.cat; view.folder = ''; }
+  toGrid(); if (!route) window.scrollTo(0, 0);
 });
 let qt; $('q').addEventListener('input', ev => { clearTimeout(qt); qt = setTimeout(() => { view.q = ev.target.value; toGrid(); }, 180); });
 $('brand').addEventListener('click', ev => { ev.preventDefault(); clearFilters(); animateNext = true; if (route) location.hash = ''; else { render(); window.scrollTo(0, 0); } });
@@ -782,6 +861,49 @@ $('form').addEventListener('submit', ev => {
   commit(); $('dlg').close(); toast('已儲存');
 });
 
+/* 資料夾：放進哪些資料夾（可複選）、新增、改名。跟星號一樣只改裝置端的標記，會一起同步 */
+let foldering = null;
+const newId = () => 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+function folderListHTML(){
+  return folders.length ? folders.map(f => `<label class="fopt"><input type="checkbox" value="${esc(f.id)}"${(foldering.folders || []).includes(f.id) ? ' checked' : ''}><span>${esc(f.name)}</span></label>`).join('')
+    : '<p class="small">還沒有資料夾，在下面取個名字就能建立。</p>';
+}
+function openFolders(e){
+  foldering = e; $('fd-title').textContent = `${e.code} ${e.name}`;
+  $('fd-list').innerHTML = folderListHTML(); $('fd-new').value = ''; $('fdlg').showModal();
+}
+$('fd-list').addEventListener('change', ev => {
+  const c = ev.target.closest('input[type="checkbox"]'); if (!c || !foldering) return;
+  const set = new Set(foldering.folders || []); c.checked ? set.add(c.value) : set.delete(c.value);
+  foldering.folders = folders.map(f => f.id).filter(id => set.has(id)); commit(false);
+});
+function addFolder(name){
+  name = name.trim().slice(0, 30); if (!name) return null;
+  const hit = folders.find(f => f.name === name); if (hit) return hit;
+  const f = {id: newId(), name}; folders.push(f); return f;
+}
+$('fd-add').addEventListener('click', () => {
+  const f = addFolder($('fd-new').value); if (!f) { $('fd-new').focus(); return; }
+  foldering.folders = [...new Set([...(foldering.folders || []), f.id])];
+  commit(false); $('fd-list').innerHTML = folderListHTML(); $('fd-new').value = ''; toast('已放進「' + f.name + '」');
+});
+$('fd-new').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); $('fd-add').click(); } });
+$('fdlg').addEventListener('close', () => { foldering = null; render(); });
+$('fd-done').addEventListener('click', () => $('fdlg').close());
+
+let naming = '';
+function openName(id){
+  naming = id; $('nm-title').textContent = id ? '資料夾改名' : '新資料夾';
+  $('nm-in').value = id ? folderName(id) : ''; $('ndlg').showModal();
+}
+$('nm-cancel').addEventListener('click', () => $('ndlg').close());
+$('nform').addEventListener('submit', ev => {
+  ev.preventDefault(); const name = $('nm-in').value.trim(); if (!name) { $('nm-in').focus(); return; }
+  if (naming) { const f = folders.find(x => x.id === naming); if (f) f.name = name.slice(0, 30); }
+  else { const f = addFolder(name); if (f) { view.folder = f.id; view.cat = '全部'; } }
+  $('ndlg').close(); commit(); if (route) location.hash = '';
+});
+
 /* 同步設定 */
 const G = ['owner','repo','branch','path','token'];
 $('cfg').addEventListener('click', () => { G.forEach(k => $('gh-' + k).value = gh[k] || ''); $('gh-msg').textContent = ''; $('cfgdlg').showModal(); });
@@ -802,7 +924,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeAll);
 (async () => {
   route = readRoute();
   const local = jget(LS_DATA, null);
-  if (local && Array.isArray(local.entries)) { entries = local.entries; cats = Array.isArray(local.categories) ? local.categories : []; loaded = true; }
+  if (local && Array.isArray(local.entries)) { entries = local.entries; cats = Array.isArray(local.categories) ? local.categories : []; folders = Array.isArray(local.folders) ? local.folders : []; loaded = true; }
   render();
   let def = null;
   if (!loaded || !cats.length || !ghReady()) { try { const r = await fetch('entries.default.json', { cache: 'no-cache' }); if (r.ok) def = await r.json(); } catch (_) {} }
@@ -810,9 +932,9 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeAll);
   if (ghReady()) { await pull(); if (!loaded) { loaded = true; render(); } return; }
   setSync('只存在這台裝置');
   /* 沒設定同步的裝置：每次開啟都把內建資料合進來——補上新條目與分類，保留這台改過的星號、狀態、備註，刪掉的不會回來 */
-  const was = JSON.stringify([cats, entries]);
+  const was = JSON.stringify([cats, folders, entries]);
   if (def) mergeRemote(def, loaded);
-  const changed = JSON.stringify([cats, entries]) !== was;
+  const changed = JSON.stringify([cats, folders, entries]) !== was;
   if (changed) saveLocal();
   if (!loaded || changed) { loaded = true; render(); }
 })();
