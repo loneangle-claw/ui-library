@@ -445,6 +445,7 @@ function previewHTML(e){
   if (e.preview === 'bt-01') return btHTML(esc(e.name));
   if (e.preview === 'ln-02') return lmHTML(esc(e.name));
   if (e.preview === 'sw-07') return rmHTML(esc(e.name));
+  if (e.preview === 'au-01') return auHTML(esc(e.name));
   const hk = {'db-04': 'pipe', 'db-05': 'deb', 'db-06': 'int', 'db-07': 'off'}[e.preview];
   if (hk) return hkHTML(hk, esc(e.name));
   const fk = /^mo-(\d\d)$/.exec(e.preview || '');
@@ -665,7 +666,7 @@ function render(){
   const e = route && entries.find(x => x.id === route);
   document.body.classList.toggle('in-detail', !!e);
   if (e) renderDetail(e); else renderGrid();
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks();
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus();
 }
 function copyCmd(e){
   const text = `用 UI 靈感庫的 ${e.code} ${e.name} 樣式來做`;
@@ -681,7 +682,7 @@ window.addEventListener('hashchange', () => {
 
 /* 事件：內容區 */
 $('main').addEventListener('click', ev => {
-  if (ev.target.closest('.cdx, .lpx, .fmx, .lqx, .hkx')) return;               /* CD-01、LP-01、FM-01 自己處理點擊 */
+  if (ev.target.closest('.cdx, .lpx, .fmx, .lqx, .hkx, .aux')) return;               /* CD-01、LP-01、FM-01 自己處理點擊 */
   const tab = ev.target.closest('button.tab');
   if (tab) {
     const nav = tab.closest('.bn'), idx = [...nav.querySelectorAll('.tab')].indexOf(tab);

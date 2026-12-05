@@ -2539,3 +2539,97 @@ html.hk-lock,html.hk-lock body{overflow:hidden}
 .hkx.thumb .hkcur.dn::after{width:50px;height:50px;left:-22px;top:-22px;border-width:4px}
 @keyframes hkPing{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.5);opacity:0}}
 @media (prefers-reduced-motion: reduce){.hkx *{animation:none!important;transition:none!important}}
+
+/* ===== AU-01 斜切布幕登入註冊（au01.js）。.aua 裡面的尺寸是設計稿的 px，整層用 --s 縮放 ===== */
+.aux{--al:#f8f7f4;--po:#fdfcf9;--e9:#022c22;--e8:#064e3b;--e7:#065f46;--e6:#047857;--g1:#f6e6b4;--g2:#d4af37;--g3:#a87f24;--ik:#0f2922;--mu:#526861;--ez:cubic-bezier(.77,0,.175,1);--s:.4;--fs:"Playfair Display","Noto Serif TC",Georgia,serif;--fb:"Plus Jakarta Sans","Noto Sans TC",system-ui,sans-serif;display:block;position:relative;color:var(--ik);text-align:left;font-family:var(--fb)}
+.aux button{font-family:inherit;cursor:pointer}
+.aux .aubar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;background:var(--e9);color:#b9c9c2;border-radius:10px 10px 0 0;font:500 12px/1.3 var(--font-mono)}
+.aux .aubar b{font-weight:500;color:var(--g1)}
+.aux .aumode{margin-right:auto}
+.aux .aubar button{min-height:36px;padding:0 12px;border:0;border-radius:7px;background:#0b4033;color:#e7efe9;font:500 12px/1 var(--font-mono)}
+.aux .aubar button.pri{background:var(--g1);color:var(--e9)}
+@media (max-width:560px){.aux .aubar{gap:6px;padding:6px 8px}.aux .aubar button{padding:0 9px}.aux .aubar b{display:none}}
+.aux .auv{position:relative;display:flex;overflow:hidden;background:radial-gradient(circle at 18% 20%,rgba(212,175,55,.1),transparent 48%),radial-gradient(circle at 82% 80%,rgba(6,78,59,.09),transparent 48%),var(--al)}
+.aux .aus{flex:none;width:calc(880px * var(--s));height:calc(553px * var(--s));margin:auto}
+.aux .aua{width:880px;height:553px;padding:20px;transform:scale(var(--s));transform-origin:0 0}
+.aux.sm .auv{cursor:pointer}
+.aux .aush{padding:1.5px;border-radius:22px;background:linear-gradient(135deg,rgba(246,230,180,.85) 0%,rgba(168,127,36,.55) 36%,rgba(6,78,59,.28) 68%,rgba(246,230,180,.78) 100%);box-shadow:0 28px 64px -20px rgba(2,44,34,.28),0 10px 28px -12px rgba(168,127,36,.16)}
+.aux .auc{position:relative;height:510px;overflow:hidden;isolation:isolate;border-radius:20.5px;background:var(--po);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+/* 兩片布幕：延遲在兩個方向對調，所以永遠是先蓋住、再揭開 */
+.aux .auk1{position:absolute;right:-10px;top:-10px;z-index:2;width:920px;height:640px;pointer-events:none;background:radial-gradient(circle at 30% 25%,rgba(246,230,180,.08),transparent 60%),linear-gradient(135deg,var(--e9) 0%,var(--e8) 56%,var(--e7) 100%);border-bottom:1.5px solid var(--g1);box-shadow:0 4px 18px rgba(168,127,36,.32);transform-origin:100% 100%;transform:rotate(10deg) skewY(40deg);transition:transform .95s var(--ez) .52s}
+.aux .auc.on .auk1{transform:rotate(0deg) skewY(0deg);transition-delay:.16s}
+.aux .auk2{position:absolute;left:205px;top:100%;z-index:3;width:920px;height:700px;pointer-events:none;background:var(--po);border-top:1.5px solid transparent;box-shadow:0 -4px 18px transparent;transform-origin:0 100%;transform:rotate(0deg) skewY(0deg);transition:transform .95s var(--ez) .14s,border-color .35s ease .14s,box-shadow .35s ease .14s}
+.aux .auc.on .auk2{border-top-color:var(--g1);box-shadow:0 -4px 18px rgba(168,127,36,.28);transform:rotate(-11deg) skewY(-41deg);transition-delay:.5s}
+.aux .auf{position:absolute;top:0;z-index:5;display:flex;flex-direction:column;justify-content:center;width:50%;height:100%}
+.aux .auf.in{left:0;padding:0 54px 0 46px}
+.aux .auf.up{right:0;padding:0 46px 0 58px}
+.aux .auc.on .auf.in,.aux .auc:not(.on) .auf.up{pointer-events:none}
+.aux .aui{position:absolute;top:0;z-index:4;display:flex;flex-direction:column;justify-content:center;width:45%;height:100%;pointer-events:none}
+.aux .aui.in{right:0;align-items:flex-end;text-align:right;padding:0 42px 92px 88px}
+.aux .aui.up{left:0;align-items:flex-start;padding:0 88px 92px 42px}
+/* 內容逐項進出：離開的快（0.045 秒一項、馬上開始），進來的慢（0.055 秒一項、等布幕掃過，從第 17 拍起算） */
+.aux .an{transform:translateX(0);opacity:1;filter:blur(0);transition:transform .58s var(--ez),opacity .58s ease,filter .58s ease;transition-delay:calc(.055s * (17 + var(--k)))}
+.aux .auc.on .auf.in .an,.aux .auc:not(.on) .aui.up .an{transform:translateX(-115%);opacity:0;filter:blur(8px);transition-delay:calc(.045s * var(--k))}
+.aux .auc:not(.on) .auf.up .an,.aux .auc.on .aui.in .an{transform:translateX(115%);opacity:0;filter:blur(8px);transition-delay:calc(.045s * var(--k))}
+.aux .auey{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--e6);margin-bottom:6px}
+.aux .auti{margin:0 0 22px;font:700 31px/1.15 var(--fs);letter-spacing:-.01em;color:var(--e9)}
+.aux form{margin:0}
+.aux .aub{position:relative;height:50px;margin-top:18px}
+/* 輸入框宣告 16px 再縮回 14.5px：iOS 聚焦時不會自動放大 */
+.aux .aub input{display:block;width:calc(100% / .90625);height:calc(100% / .90625);padding:15.5px 40px 4.4px 0;border:0;border-bottom:1.66px solid rgba(6,78,59,.24);border-radius:0;outline:0;background:none;color:var(--ik);font:500 16px var(--fb);transform:scale(.90625);transform-origin:0 0;transition:border-color .35s ease;-webkit-appearance:none;appearance:none}
+.aux .aub input:focus,.aux .aub input:not(:placeholder-shown),.aux .aub.fc input{border-bottom-color:var(--e6)}
+.aux .aub label{position:absolute;left:0;top:54%;transform:translateY(-50%);font-size:14px;font-weight:500;color:var(--mu);pointer-events:none;transition:top .3s ease,font-size .3s ease,color .3s ease}
+.aux .aub input:focus~label,.aux .aub input:not(:placeholder-shown)~label,.aux .aub.fc label{top:4px;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--e6)}
+.aux .auic,.aux .aueye{position:absolute;right:0;top:56%;transform:translateY(-50%);display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:6px;background:none;color:var(--mu);transition:color .25s ease}
+.aux .auic{pointer-events:none}
+.aux .auic svg,.aux .aueye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.aux .aub input:focus~.auic,.aux .aub input:not(:placeholder-shown)~.auic,.aux .aub.fc .auic,.aux .aueye:hover{color:var(--e6)}
+.aux .aueye:focus-visible,.aux .ausw button:focus-visible,.aux .augo:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+.aux .augo{position:relative;display:block;width:100%;height:46px;margin-top:26px;overflow:hidden;border:1px solid rgba(212,175,55,.55);border-radius:12px;background:linear-gradient(135deg,var(--e9) 0%,var(--e8) 58%,var(--e7) 100%);color:var(--g1);font-size:14.5px;font-weight:600;letter-spacing:.06em;box-shadow:0 10px 24px -10px rgba(2,44,34,.55)}
+.aux .augo::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(246,230,180,.24) 50%,transparent 80%);transform:translateX(-100%);transition:transform .65s ease}
+.aux .augo:hover,.aux .augo.dn{border-color:var(--g1);box-shadow:0 14px 28px -10px rgba(2,44,34,.65),0 0 16px rgba(212,175,55,.28)}
+.aux .augo:hover::before,.aux .augo.dn::before{transform:translateX(100%)}
+.aux .ausw{margin:18px 0 0;text-align:center;font-size:13.5px;line-height:1.5;color:var(--mu)}
+.aux .ausw button{margin-left:4px;padding:2px 4px;border:0;border-bottom:1.5px solid transparent;background:none;color:var(--e6);font-size:13.5px;font-weight:700;transition:color .25s ease,border-color .25s ease}
+.aux .ausw button:hover{color:var(--g3);border-bottom-color:var(--g2)}
+.aux .aubd{display:inline-block;margin-bottom:14px;padding:4px 12px;border-radius:999px;border:1px solid rgba(246,230,180,.38);background:rgba(246,230,180,.08);color:var(--g1);font-size:10.5px;font-weight:600;letter-spacing:.18em}
+.aux .augh{margin:0 0 14px;font:700 36px/1.16 var(--fs);background:linear-gradient(135deg,#fbf0ce 0%,#e1bd5c 45%,#f7e6b2 72%,#b98e2c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.aux .aucp{margin:0;max-width:215px;font-size:13.5px;line-height:1.65;color:rgba(248,247,244,.88)}
+/* 提示膠囊放在縮放層外面，字不會跟著變小 */
+.aux .aut{position:absolute;left:50%;bottom:12px;z-index:8;display:flex;align-items:center;gap:9px;width:max-content;max-width:calc(100% - 20px);padding:9px 16px;border-radius:999px;border:1px solid rgba(212,175,55,.55);background:linear-gradient(135deg,var(--e9),var(--e8));color:var(--al);font-size:13px;font-weight:500;line-height:1.35;box-shadow:0 16px 36px -12px rgba(2,44,34,.55);opacity:0;pointer-events:none;transform:translateX(-50%) translateY(20px);transition:opacity .35s ease,transform .35s var(--ez)}
+.aux .aut.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.aux .aut i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--g1);box-shadow:0 0 10px var(--g2)}
+/* 延伸：管理者的待同意名單（一般字級，不跟著縮放） */
+.aux .auadm{padding:10px 12px 12px;border-top:1.5px solid var(--g1);border-radius:0 0 10px 10px;background:var(--po);font-size:13px;line-height:1.4}
+.aux .auah{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.aux .auah b{font:700 15px/1.3 var(--fs);color:var(--e9)}
+.aux .auah small{font:500 11px/1.3 var(--font-mono);color:var(--mu)}
+.aux .aucnt{margin-left:auto;padding:2px 9px;border-radius:99px;background:#ece9e0;color:var(--mu);font-size:11.5px;font-weight:600}
+.aux .aucnt.hot{background:var(--g1);color:#6b4e0d}
+.aux .aul{list-style:none;margin:6px 0 0;padding:0}
+.aux .aul li{display:flex;align-items:center;gap:9px;min-height:48px;padding:5px 0;border-top:1px solid rgba(6,78,59,.12)}
+.aux .aul li.new{animation:auIn .5s cubic-bezier(.2,.8,.2,1)}
+.aux .aul li i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--e8);color:var(--g1);font:700 13px/1 var(--fb);font-style:normal}
+.aux .aul li span{flex:1;min-width:0;display:flex;flex-direction:column}
+.aux .aul li b{font-weight:600}
+.aux .aul li small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:var(--mu)}
+.aux .aul button{flex:none;min-height:36px;padding:0 12px;border:1px solid rgba(6,78,59,.28);border-radius:9px;background:none;color:var(--ik);font-size:13px;font-weight:600;transition:transform .2s,background .2s,box-shadow .2s}
+.aux .aul button.ok{border-color:rgba(212,175,55,.55);background:linear-gradient(135deg,var(--e9),var(--e7));color:var(--g1)}
+.aux .aul button.dn{transform:scale(.92);box-shadow:0 0 0 4px rgba(212,175,55,.35)}
+.aux .aul em{flex:none;padding:3px 10px;border-radius:99px;background:#ece9e0;color:var(--mu);font-size:11.5px;font-weight:600;font-style:normal}
+.aux .aul li.ok em{background:#dcefe5;color:var(--e7)}
+.aux .auem{margin:6px 0 0;font-size:12px;color:var(--mu)}
+.aux .auem:empty{display:none}
+@keyframes auIn{from{opacity:0;transform:translateY(-8px);background:rgba(246,230,180,.6)}to{opacity:1;transform:none;background:transparent}}
+.aux.thumb .aubar,.aux.thumb .auadm,.aux.thumb .aut{display:none}
+.aux.thumb .auv{border-radius:8px}
+.aux.full{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;background:var(--al);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.aux.full .aubar{flex:none;border-radius:0}
+.aux.full .auv{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.aux.full .auadm{flex:none;max-height:38%;overflow:auto;border-radius:0}
+.aux.full .aut{position:fixed;top:calc(env(safe-area-inset-top) + 62px);bottom:auto;transform:translateX(-50%) translateY(-20px)}
+.aux.full .aut.on{transform:translateX(-50%) translateY(0)}
+html.au-lock,html.au-lock body{overflow:hidden}
+.pv.big:has(.aux){padding:14px 10px 12px}
+.card .pv:has(.aux){padding:14px 12px}
+@media (prefers-reduced-motion: reduce){.aux *,.aux *::before{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}}
