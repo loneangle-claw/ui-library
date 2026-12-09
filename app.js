@@ -440,6 +440,7 @@ function icHTML(n){
 }
 function icReplay(t){ const svg = t.querySelector('svg'); const c = svg.cloneNode(true); svg.replaceWith(c); t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); }
 function previewHTML(e){
+  if (e.preview === 'ui-13') return gqHTML(esc(e.name));
   const uk = /^ui-(\d\d)$/.exec(e.preview || '');
   if (uk && UI_C[uk[1]]) return uiHTML(uk[1], esc(e.name));
   const ik = /^ic-0([1-6])$/.exec(e.preview || '');
@@ -729,7 +730,7 @@ function render(){
   const e = route && entries.find(x => x.id === route);
   document.body.classList.toggle('in-detail', !!e);
   if (e) renderDetail(e); else renderGrid();
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks();
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs();
 }
 function copyCmd(e){
   const text = `用 UI 靈感庫的 ${e.code} ${e.name} 樣式來做`;

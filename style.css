@@ -2863,3 +2863,72 @@ html.au-lock,html.au-lock body{overflow:hidden}
 @keyframes fkDn{0%{transform:translateY(-90%);opacity:0}100%{transform:none;opacity:1}}
 @keyframes fkDone{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.fkx *{animation:none!important;transition:none!important}}
+
+/* ───────── UI-13 光學折射玻璃（ui13.js）：360×620 設計稿用 --s 縮放；玻璃本體由 WebGL 畫在 .gqc，這裡只排字與控制項 ───────── */
+.gqx{--s:.8;display:block;position:relative;text-align:left;font-family:var(--font-body)}
+.gqx button{font:inherit;color:inherit;border:0;padding:0;margin:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.gqx .gqbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:10px 10px 0 0;background:#17181d;color:#cfd0d6;font:500 12px/1.3 var(--font-mono)}
+.gqx .gqbar b{font-weight:500;color:#fff;margin-right:auto}
+.gqx .gqbar>button{min-height:36px;padding:0 12px;border-radius:7px;background:#2a2c35;color:#8b8c93}
+.gqx .gqbar>button.on{background:#f1f0ec;color:#17181d}
+.gqx .gqseg{display:flex;padding:3px;border-radius:9px;background:#2a2c35}
+.gqx .gqseg button{min-height:32px;padding:0 10px;border-radius:6px;color:#9a9ba3}
+.gqx .gqseg button.on{background:#f1f0ec;color:#17181d}
+.gqx .gqior{display:flex;align-items:center;gap:6px;min-height:36px}
+.gqx .gqior input{width:90px;accent-color:#f1f0ec}
+.gqx .gqior em{font-style:normal;color:#fff;min-width:2.6em}
+.gqx.thumb .gqbar{display:none}
+.gqx .gqv{overflow:hidden;border-radius:0 0 10px 10px;background:#0c0c0e}
+.gqx.thumb .gqv{border-radius:8px;aspect-ratio:360/330}
+.gqx .gqs{width:calc(360px * var(--s));height:calc(620px * var(--s));margin:0 auto;overflow:hidden}
+.gqx .gqa{position:relative;width:360px;height:620px;transform:scale(var(--s));transform-origin:0 0;display:flex;flex-direction:column;gap:14px;padding:58px 14px 0;box-sizing:border-box;color:#fff;font-size:14px;line-height:1.3;text-shadow:0 1px 2px rgba(0,0,0,.28);-webkit-user-select:none;user-select:none}
+.gqx.thumb .gqa{pointer-events:none}
+.gqx .gqc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gqx .gqa>*:not(.gqc){position:relative}
+.gqx .gqtag{position:absolute!important;top:18px;padding:4px 9px;border-radius:99px;background:rgba(10,10,14,.72);font:500 10px/1.2 var(--font-mono);letter-spacing:.06em;text-shadow:none;transition:opacity .25s;z-index:2}
+.gqx .gqtag.l{left:16px}.gqx .gqtag.r{right:16px}
+.gqx .gqnav{display:flex;align-items:center;gap:12px;height:50px;padding:0 6px 0 16px}
+.gqx .gqlogo{display:flex;align-items:center;gap:6px;font-weight:700;margin-right:auto}
+.gqx .gqlogo i{width:14px;height:14px;border:2px solid #fff;border-radius:50%;box-sizing:border-box}
+.gqx .gqlk{font-size:12.5px;font-weight:500;opacity:.92}
+.gqx .gqgo{height:38px;padding:0 14px;font-size:13px;font-weight:600;border-radius:99px}
+.gqx .gqrow{display:flex;gap:10px;align-items:center}
+.gqx .gqb{flex:1;height:50px;font-size:15px;font-weight:600}
+.gqx .gqb.heart{flex:0 0 50px;display:grid;place-items:center}
+.gqx .gqb.heart svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;transition:fill .2s,transform .2s}
+.gqx .gqb.heart[aria-pressed="true"] svg{fill:#fff;transform:scale(1.1)}
+.gqx .gqb:active,.gqx .gqgo:active{transform:scale(.97)}
+.gqx .gqsg{--i:0;flex:1;display:flex;height:46px;padding:4px;box-sizing:border-box}
+.gqx .gqpill{position:absolute!important;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);transform:translateX(calc(var(--i) * 100%));transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.gqx .gqsg button{position:relative;flex:1;font-size:13px;font-weight:600;opacity:.78;transition:opacity .2s}
+.gqx .gqsg button.on{opacity:1}
+.gqx .gqsw{flex:0 0 76px;height:46px;position:relative}
+.gqx .gqsw i{position:absolute;top:5px;left:5px;width:36px;height:36px;border-radius:50%;transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.gqx .gqsw.on i{transform:translateX(30px)}
+.gqx .gqcard{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.gqx .gqcard header{display:flex;align-items:center;justify-content:space-between;font:500 10px/1.2 var(--font-mono);letter-spacing:.08em}
+.gqx .gqcard header span{display:flex;align-items:center;gap:6px}
+.gqx .gqcard header span i{width:6px;height:6px;border-radius:50%;background:#5df59a;box-shadow:0 0 6px #5df59a}
+.gqx .gqcard header em{font-style:normal;padding:4px 8px}
+.gqx .gqcard header em b{font-weight:500}
+.gqx .gqhd{display:flex;gap:12px;align-items:center}
+.gqx .gqic{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#1b1f3f,#ff6a3d);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.25)}
+.gqx .gqic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.gqx .gqhd h4{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.gqx .gqhd p{margin:2px 0 0;font-size:12px;opacity:.85}
+.gqx .gqcard dl{display:flex;margin:0;gap:8px}
+.gqx .gqcard dl div{flex:1}
+.gqx .gqcard dt{font:500 9px/1.2 var(--font-mono);letter-spacing:.08em;opacity:.7}
+.gqx .gqcard dd{margin:3px 0 0;font-size:13px;font-weight:600}
+.gqx .gqtab{position:absolute!important;left:14px;right:14px;bottom:18px;height:62px;display:flex;padding:6px;box-sizing:border-box}
+.gqx .gqtab button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:500;opacity:.75;border-radius:99px;transition:opacity .2s}
+.gqx .gqtab button.on{opacity:1}
+.gqx .gqtab svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.gqx .gqline{position:absolute!important;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;z-index:3;outline:none}
+.gqx .gqline i{position:absolute;left:21px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.9);box-shadow:0 0 6px rgba(0,0,0,.3)}
+.gqx .gqline b{position:absolute;left:4px;top:330px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#16171c;border:1.5px solid rgba(255,255,255,.85);font:600 12px/1 var(--font-mono);letter-spacing:-.1em;text-shadow:none;transition:transform .15s}
+.gqx .gqline.drag b,.gqx .gqline:focus-visible b{transform:scale(1.12)}
+.gqx.nosplit .gqline{display:none}
+.gqx .gqno{position:absolute!important;left:20px;right:20px;top:46%;margin:0;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.75);font-size:13px;text-align:center}
+.pv.big .gqx{max-width:520px;margin:0 auto;border-radius:12px;box-shadow:0 26px 50px -14px hsl(var(--h) 70% 30% / .5)}
+.pv .gqx.thumb{margin:-8px -4px}
