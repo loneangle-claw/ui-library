@@ -2932,3 +2932,62 @@ html.au-lock,html.au-lock body{overflow:hidden}
 .gqx .gqno{position:absolute!important;left:20px;right:20px;top:46%;margin:0;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.75);font-size:13px;text-align:center}
 .pv.big .gqx{max-width:520px;margin:0 auto;border-radius:12px;box-shadow:0 26px 50px -14px hsl(var(--h) 70% 30% / .5)}
 .pv .gqx.thumb{margin:-8px -4px}
+
+/* ───────── AU-02 極光登入頁（au02.js）：400×620 設計稿用 --s 縮放；場景畫在 .a2c，卡片是真的表單 ───────── */
+.a2x{--s:.8;display:block;position:relative;text-align:left;font-family:var(--font-body)}
+.a2x button{font:inherit;color:inherit;border:0;padding:0;margin:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.a2x .a2bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:10px 10px 0 0;background:#17181d;color:#cfd0d6;font:500 12px/1.3 var(--font-mono)}
+.a2x .a2bar b{font-weight:500;color:#fff;margin-right:auto}
+.a2x .a2bar button{min-height:36px;padding:0 12px;border-radius:7px;background:#2a2c35;color:#e6e7ec}
+.a2x.thumb .a2bar{display:none}
+.a2x .a2v{overflow:hidden;border-radius:0 0 10px 10px;background:#04060e}
+.a2x.thumb .a2v{border-radius:8px;aspect-ratio:400/360}
+.a2x .a2s{width:calc(400px * var(--s));height:calc(620px * var(--s));margin:0 auto;overflow:hidden}
+.a2x.thumb .a2s{height:calc(530px * var(--s));margin-top:calc(-34px * var(--s))}
+.a2x .a2a{position:relative;width:400px;height:620px;transform:scale(var(--s));transform-origin:0 0;color:#eef4f7;-webkit-user-select:none;user-select:none}
+.a2x.thumb .a2a{pointer-events:none}
+.a2x .a2c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.a2x .a2card{position:absolute;left:56px;top:62px;width:288px;box-sizing:border-box;padding:22px 22px 16px;display:flex;flex-direction:column;gap:10px;border-radius:18px;background:linear-gradient(170deg,rgba(18,40,52,.62),rgba(10,18,32,.7));border:1px solid rgba(120,240,220,.22);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 0 32px rgba(80,230,200,.12),0 24px 48px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);opacity:0;transform:scale(.97);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .6s,border-color .3s,box-shadow .3s}
+.a2x .a2card.in{opacity:1;transform:none}
+.a2x .a2card.gone{opacity:0;transform:scale(1.04);filter:blur(6px);transition-duration:.5s}
+.a2x .a2card.bad{border-color:rgba(255,110,90,.55);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 0 32px rgba(255,90,60,.2),0 24px 48px rgba(0,0,0,.45)}
+.a2x .a2card.shake{animation:a2shake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes a2shake{15%,85%{translate:-2px 0}30%,70%{translate:5px 0}45%{translate:-7px 0}60%{translate:7px 0}}
+.a2x .a2logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#5ef0c8,#4a8cff);box-shadow:0 4px 14px rgba(80,200,255,.35)}
+.a2x .a2logo svg{width:20px;height:20px;fill:none;stroke:#0b1626;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.a2x .a2card h4,.a2x .a2w h4{margin:4px 0 0;font-size:21px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.a2x .a2sub{margin:-6px 0 4px;font-size:12px;color:rgba(220,235,240,.6)}
+.a2x .a2f{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:rgba(220,235,240,.75)}
+.a2x .a2f input,.a2x .a2pw{width:100%;box-sizing:border-box}
+.a2x .a2f input{height:42px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.38);color:#fff;font:400 16px/1 var(--font-body);outline:none;-webkit-user-select:text;user-select:text;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.a2x .a2f input::placeholder{color:rgba(220,235,240,.35)}
+.a2x .a2f input:focus{border-color:rgba(110,245,210,.7);box-shadow:0 0 0 3px rgba(90,240,200,.18),0 0 18px rgba(90,240,200,.18)}
+.a2x .a2pw{position:relative;display:block}
+.a2x .a2pw input{padding-right:44px;letter-spacing:.04em}
+.a2x .a2eye{position:absolute;right:2px;top:1px;width:40px;height:40px;display:grid;place-items:center;color:rgba(220,235,240,.6)}
+.a2x .a2eye[aria-pressed="true"]{color:#6ff5d2}
+.a2x .a2eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.a2x .a2card.bad .a2pw input{border-color:rgba(255,110,90,.8);box-shadow:0 0 0 3px rgba(255,90,60,.18)}
+.a2x .a2err{margin:-4px 0 0;min-height:15px;font-size:11.5px;line-height:1.3;color:#ff9a86}
+.a2x .a2card:not(.bad) .a2err{color:#8fe9d2}
+.a2x .a2opt{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(220,235,240,.8)}
+.a2x .a2ck{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:32px}
+.a2x .a2ck input{position:absolute;opacity:0;width:1px;height:1px}
+.a2x .a2ck i{width:15px;height:15px;border-radius:4px;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center}
+.a2x .a2ck input:checked+i{background:#5ef0c8;border-color:#5ef0c8}
+.a2x .a2ck input:checked+i::after{content:"";width:7px;height:4px;border:2px solid #0b1626;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.a2x .a2ck input:focus-visible+i{outline:2px solid #6ff5d2;outline-offset:2px}
+.a2x .a2lk{color:#6ff5d2;font-size:12px;min-height:32px}
+.a2x .a2go{height:44px;border-radius:10px;background:linear-gradient(90deg,#5ef0c8,#6cb8ff);color:#0b1626;font-size:15px;font-weight:700;box-shadow:0 6px 20px rgba(90,220,230,.28);transition:transform .15s,filter .2s,opacity .2s}
+.a2x .a2go:hover{filter:brightness(1.08)}.a2x .a2go:active{transform:scale(.97)}
+.a2x .a2go.wait{opacity:.75;pointer-events:none}
+.a2x .a2demo{font-size:10.5px;color:rgba(220,235,240,.5);text-align:center;min-height:28px}
+.a2x .a2demo code{font:500 10.5px var(--font-mono);color:rgba(220,235,240,.8)}
+.a2x .a2w{position:absolute;left:24px;right:24px;top:96px;text-align:center;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.a2x .a2w.on{opacity:1;transform:none;pointer-events:auto}
+.a2x .a2w h4{font-size:24px}
+.a2x .a2w p{margin:6px 0 16px;font-size:13px;color:rgba(235,240,250,.8)}
+.a2x .a2go.sm{height:38px;padding:0 18px;font-size:13px}
+.a2x .a2hint{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font:500 10px/1 var(--font-mono);color:rgba(220,235,240,.4);pointer-events:none}
+.pv.big .a2x{max-width:520px;margin:0 auto;border-radius:12px;box-shadow:0 26px 50px -14px hsl(var(--h) 70% 25% / .5)}
+.pv .a2x.thumb{margin:-8px -4px}

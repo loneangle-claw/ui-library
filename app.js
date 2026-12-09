@@ -464,6 +464,7 @@ function previewHTML(e){
   if (e.preview === 'ln-02') return lmHTML(esc(e.name));
   if (e.preview === 'sw-07') return rmHTML(esc(e.name));
   if (e.preview === 'au-01') return auHTML(esc(e.name));
+  if (e.preview === 'au-02') return a2HTML(esc(e.name));
   const fkMode = {'lp-03': 'page', 'bg-08': 'field', 'sw-08': 'kit', 'bt-02': 'fire', 'bt-03': 'hold'}[e.preview];
   if (fkMode) return fkHTML(fkMode, esc(e.name));
   if (e.preview === 'cl-01') return gsHTML('pal', esc(e.name));
@@ -730,7 +731,7 @@ function render(){
   const e = route && entries.find(x => x.id === route);
   document.body.classList.toggle('in-detail', !!e);
   if (e) renderDetail(e); else renderGrid();
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs();
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s();
 }
 function copyCmd(e){
   const text = `用 UI 靈感庫的 ${e.code} ${e.name} 樣式來做`;
