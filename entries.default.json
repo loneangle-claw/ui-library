@@ -4451,6 +4451,37 @@
       "preview": "au-02",
       "hue": 168,
       "addedAt": "2026-12-10"
+    },
+    {
+      "id": "mo-16",
+      "code": "MO-16",
+      "category": "動效",
+      "name": "煙燻光學玻璃微互動九款",
+      "en": "Smoked Optical Glass Micro-interactions",
+      "desc": "九個深色煙燻玻璃元件，用 SDF 平滑聯集像液體一樣分裂、伸長、吸合：沙漏計時、篩選融合、黑膠、⌘K 面板、AI 思考、MagSafe 充電、溫度旋鈕、通知堆疊、取色器。",
+      "spec": "這是什麼：九個「煙燻光學玻璃」微互動元件，每個都是深色半透明的玻璃膠囊，點了以後像液體一樣分裂、伸長、吸合，再融回一顆變色的完成狀態。形狀全部用 SDF（有號距離場）加平滑聯集 smin 畫出，所以兩塊玻璃靠近時會像水銀一樣長出頸部黏在一起，而不是硬碰。原作是 60fps 的 canvas／WebGL，編輯器標題寫「60 fps · sdf」，每個元件最後都呼叫 applyGlass(sdf, bounds) 上同一套玻璃材質。\n背景與版面：純黑近黑底（#0b0c10）。原片一次只放一個元件在畫面中央，大約每 1.9 秒換一款，順序：沙漏 → 篩選 → 黑膠 → 指令面板 →（3×3 九宮格總覽，九款同時跑，格子之間是 1px 髮線）→ AI → MagSafe → 旋鈕 → 通知堆疊 → 取色器，然後循環。每款的元件中心放在格子中央略偏下。示範用 290×250 的設計格，中心 CX=145、CY=135（元件約佔格寬 85–90%，跟原片比例一致）。\n玻璃材質（煙燻款）：填色是上淺下深的垂直漸層，上方約 #3a3c46，下方約 #22232a，不透明度約 93%（背景會微微透出來）。邊緣往內約 1.7–1.8px 有一圈細細的亮線，上半部比較亮（像燈光從上方打下來），最外緣有一條更暗的邊線，看起來有厚度。靠近邊緣 12px 內有斜面光：朝上的邊亮一點，朝下的邊暗一點。下方有往下偏約 7px、模糊約 18px 的柔和落影（黑色約 55%）。法線用 SDF 的差分算（往右、往下各取 0.75px）。\n彩色狀態用光滑的漸層玻璃，亮線和落影照舊：橘 (1,.76,.27)→(.9,.5,.1)（由上往下）；藍紫 (.42,.4,.98)→(.24,.6,.98)（由左往右）；綠 (.24,.82,.58)→(.1,.6,.44)（由上往下）；液態球用放射漸層，中心偏左上是青 (.24,.78,.99)，邊緣是靛紫 (.43,.38,.88)。\nsmin（平滑聯集）公式：h=clamp(.5+.5*(d1-d2)/k,0,1)；d=mix(d1,d2,h)-k*h*(1-h)。顏色也用同一個 h 混，所以兩塊不同顏色的玻璃黏在一起時，接縫處的顏色是漸變的。k=0 代表硬聯集（直接取 min）。\n完成時的氣泡：元件變成完成狀態的那一刻，右上角冒出 3–4 顆光滑的小球（半徑 3.5–6.5px，帶白色高光點的放射漸層，顏色跟著完成色），彈出（放大到 1.08 倍）後往上飄 18px 淡出，總長約 1.15 秒，每顆錯開 45ms。\n點擊提示：原片在被點的位置出現一個 30px 的白色半透明圓圈（1.5px 白邊、14% 白底），放大縮小一下再淡出，約 0.6 秒。\n共用緩動：seg(t,a,b)=把 t 從 [a,b] 正規化並夾在 0–1；inOutCubic；inCubic；smoothstep；彈簧（帶過衝，約衝出 4–12% 後回彈）。\n\n① 沙漏專注計時（Hourglass）\n初始：煙燻膠囊（約 184×54，全圓角），內容「⧗ Focus · 25m」，沙漏圖示是琥珀色。\n原作程式（照抄）：sepY=lerp(0,46,ease.inOutCubic(m))；k=lerp(34,15,smoothstep(m))；drain=ease.inOutCubic(seg(t,0.30,1.92))；top=sdRoundBox(px,py,CX,CY-sepY,w,h,r)；bot=sdRoundBox(px,py,CX,CY+sepY,w,h,r)；waist=sdCircle(px,py,CX,CY,11.5)；return smin(smin(top,bot,k),waist,14)。\n動態：點下去後，膠囊收窄成約 92×64 的圓角方塊（圓角 16），同時往上下分成兩個艙，兩艙中心距離從 0 增加到 92（sepY 0→46），兩艙之間用半徑 11.5 的腰部圓以 smin 14 接住，看起來像沙漏的細腰。上艙裝滿橘色液體（液面是水平線，液體下方橘、上方煙燻），下艙是空的。腰部有琥珀色的發光點，一顆小水滴不停從腰部往下掉。上方出現琥珀色文字「Focus · 25:00」（時間是等寬字），時間倒數，同時上艙液面往下降、下艙液面往上升（drain 用 inOutCubic，約 3.7 秒流完）。流完後兩艙合回一顆、變成橘色漸層膠囊，內容「✓ Session done」（白色粗體），右上冒橘色氣泡。停約 1 秒後退回初始。\n② 篩選膠囊融合（Filter）\n初始：三顆煙燻膠囊排一列：「All」（68×46）、「3D」（76×50）、「Shaders」（100×50），字是淺灰。\n原作程式：x1=lerp(CHIPS[1].x,CX+14,fc)；x2=lerp(CHIPS[2].x,CX+82,fc)；k=lerp(0,30,smoothstep(seg(fc,0.08,0.85)))；d0=sdCapsuleH(px,py,x0,CY,68,46)；d1=sdCapsuleH(…x1,CY,76,50)；d2=sdCapsuleH(…x2,CY,100,50)；return Math.min(d0, smin(d1,d2,k))。\n動態：點「3D」，它在約 0.3 秒內從煙燻變成藍紫→天藍的橫向漸層，字變白，字前面長出一顆白色小圓點。再點「Shaders」，同樣變藍。接著兩顆藍色膠囊互相靠攏（約 0.9 秒，inOutCubic），smin 的 k 從 0 長到 30，中間長出液態頸部，最後融成一顆長膠囊「• 3D • Shaders」；All 被往左推一點，跟它們之間是硬聯集（不融合）。上方淡入天藍色小字「2 filters active」，冒藍色氣泡。最後分開、褪回煙燻。\n③ 黑膠唱片（Vinyl）\n初始：煙燻長膠囊（約 212×56），左側一個 ▶ 播放鍵，中間兩行字：「Midnight Glass」（白色粗體）／「02:14 · Paused」（灰色等寬小字）。\n原作程式：disc=clamp(discSpr.step(dt),0,1.12)（彈簧，可以衝過 1）；discX=lerp(cx-66,cx-118,disc)；k=lerp(34,18,smoothstep(seg(disc,0.3,0.9)))；d=sdCapsuleH(cx,CY,W,H)；if(disc>0.02) d=smin(d,sdCircle(dx,CY,r),k)；唱片旋轉角度＝spinT*145（每秒 145 度）。\n動態：點播放鍵，一張直徑約 60px 的藍色磨砂唱片（放射漸層，中心淺藍、外圈深藍，有 4 圈細細的溝紋、一段亮色高光弧、中心淺藍標籤和小孔）從封套左側滑出來，用彈簧帶一點過衝；滑出時跟封套用 smin 黏住（k 從 34 收到 18），之後持續旋轉。文字變成「Playing」，右側出現 5 根紫色等化器小柱上下跳動，上方淡入淡紫色「Now playing · Vinyl」。最後唱片滑回封套。\n④ ⌘K 指令面板（Command）\n初始：一顆小煙燻鍵帽（84×56，圓角 16），寫「⌘K」。\n原作程式：hw 彈簧 42→128、hh 28→88、r 16→22、rowY 彈簧；sdRoundBox(CX,CY,hw,hh,r)；選取框 y=rowY-16；scaleWrap 縮放；選中那一行的字是白色 #FFF。\n動態：點鍵帽，它用彈簧（帶過衝）在 2D 方向同時長大成 256×176 的面板（圓角 22）。面板內容淡入：標頭左邊是青色等寬字「> quartz_action」，右邊是灰色小鍵帽「ESC」；下面三行：「Export 60fps Master ⌘E」「Copy SDF Contour ⌘C」「Deploy to production ⌘↵」（原作第三行是作者自己的網域名稱，這裡換掉），快捷鍵是灰色等寬字。一個高 32px、圓角 10、藍紫→天藍漸層的選取框，用彈簧一行行往下移，被選到的那行字變白。選最後一行並確認後，面板收合成綠色膠囊「✓ Deployed live」，冒綠色氣泡，再縮回鍵帽。\n⑤ AI 思考（Ask AI）\n初始：煙燻膠囊「✦ Ask AI」（約 148×56，星星圖示淡紫）。\n原作程式：o1x=CX+cos(phase)*ampX；o1y=CY+sin(phase*2)*ampY；o2x=CX+cos(phase+2.094)*ampX；o3x=CX+cos(phase+4.188)*ampX（y 同理）；c1 半徑 24、c2 半徑 21、c3 半徑 21；return smin(smin(c1,c2,26),c3,26)。\n動態：點下去，膠囊縮掉，散成三顆液態球（青→靛紫放射漸層），沿 8 字形（lissajous：x 用 cos、y 用 sin 的兩倍頻率，ampX≈46、ampY≈24）互相追逐，靠近時用 smin 26 黏在一起又拉開。上方輪流顯示淡紫色「Reasoning...」「Synthesizing...」「Finalizing...」，各約 1.5 秒。最後三顆球縮回中心，彈出一顆藍紫→天藍的膠囊「✦ Done · 3 steps」，冒藍色氣泡。\n⑥ MagSafe 充電（MagSafe）\n初始：左邊一顆 44px 的煙燻圓片（中間綠色閃電），右邊是電池膠囊（約 208×56）：閃電圖示、「Low battery」、右側「18%」（等寬粗體）；膠囊左邊 18% 填紅色。\n原作程式：puckX=lerp(PUCK_X,leftEdge+26,dock)；dockK=lerp(0,32,smoothstep(dock))；waveX=leftEdge+CELL_W*lvl；d=sdCapsuleH(cellCx,CY,W,H)；if(dock<0.96) d=smin(d,sdCircle(px2,CY,r),k)；return smin(d,sdCircle(waveX,CY,25+bump),24)；電池裁切寬度 battClip width=(W+12)*lvl。\n動態：圓片被吸過去，跟膠囊左端用 smin（k 0→32）融成一體。上方出現綠色「MagSafe connected」，填色從紅轉綠。電量從 18% 往右漲到 100%（約 3 秒），填色前緣有一顆半徑約 25px 的液態圓球用 smin 24 黏著，而且會上下輕微脈動（bump），像浪頭往右推；文字是「Charging 56%」這樣即時更新。到 100% 時文字變「Charged 100%」，浪頭消失，冒綠色氣泡。\n⑦ 液態溫度旋鈕（Dial）\n初始：一顆直徑 132px 的煙燻圓形旋鈕（DIAL_R=66），中間大字「67°」（淺青白），下面小字「COOL」（等寬、字距寬）。旋鈕外圈有一圈 28 根短刻度（-225° 到 45°，共 270°），內圈有一條細弧形軌道，已選到的部分用當前顏色亮起來並微微發光。\n原作程式：rad=lerp(-225,45,v)*PI/180；dist=DIAL_R-4+pull*15；珠子位置 bx=CX+cos(rad)*dist；knob=sdCircle(CX,CY,DIAL_R)；bead=sdCircle(bx,by,12+pull*4.5)；return smin(knob,bead,22)。\n動態：手指拖動時，邊緣的小珠子被往外拉出 15px、半徑從 12 長到 16.5，跟旋鈕用 smin 22 連著一條液態的頸部；珠子中心有一顆用當前顏色發光的小點，拖曳點上有白色的游標圈。溫度範圍 60–90°：67° COOL 是藍 (.38,.6,.98)，75° IDEAL 是紫 (.75,.52,.99)，81° WARM 是橘 (.99,.57,.4)，刻度、弧形、珠子都跟著變色。放手後珠子縮回邊緣。\n⑧ 通知堆疊（Stack）\n初始：煙燻膠囊「● 3 new alerts」（紅點發光）。\n原作程式：ys=[headY, lerp(headY,132,p1), lerp(headY,192,p2)]；k=lerp(34,8.5,smoothstep(seg(p,0.35,0.90)))；cw=lerp(w*0.45,118,clamp(p))；d=sdRoundBox(CX,ys[0],w*0.5,24,21)；for i in 1..2: d=smin(d,sdRoundBox(CX,ys[i],cw,23,20),k)。\n動態：點下去，膠囊往上移，後面兩張卡片（236×46，圓角 20）像手風琴一樣往下掉出來（各自錯開、帶彈簧過衝），一開始 k=34 黏成一大坨，展開過程中 k 收到 8.5，最後三張卡片之間只剩細細的液態連接。卡片內容淡入：「● PR #418 merged 2m」（靛色點）、「● Build passed 5m」（綠點）、「● New comment 9m」（青點），時間是灰色等寬小字。點最上面那張，全部收回成綠色膠囊「✓ All caught up」，冒綠色氣泡。\n⑨ 取色器（Pipette）\n初始：上方一排 4 顆色珠（直徑約 30px，帶白色高光的光滑球，各自裝在 44px 的煙燻圓環裡，排成微微的拱形）：Sky #38BDF8、Indigo #818CF8、Coral #FB7185、Amber #FBBF24。下方是一條帶當前顏色色調的長膠囊（250×56）：左邊發光小圓點、等寬字色碼「#818CF8」、右邊顏色名「Indigo」。\n原作程式：flyX=lerp(sw.ax,CX,inOutCubic(fp))；flyY=lerp(sw.ay,BAR_Y,inCubic(fp))；k=lerp(12,34,smoothstep(seg(fp,0.35,0.85)))；d=sdCapsuleH(CX,BAR_Y,w,h)；濺起的水珠用 smin 10；return smin(d,sdCircle(flyX,flyY,r),k)；漣漪圈半徑 r=wp*175。\n動態：點一顆色珠，珠子變成一顆顏料滴飛向色條中央（x 用 inOutCubic、y 用 inCubic，所以是先水平再加速下墜的弧線），原位置只剩一個虛線空環。滴子接近時跟色條用 smin（k 12→34）長出頸部後被吸收，色條往上濺起 3 顆小水珠（smin 10 黏著再分開），同時盪出一圈顏色漣漪（半徑長到 175 後消失），色條的色調、圓點、色碼和名稱換成新顏色，冒同色氣泡。依序取 Indigo → Sky → Coral → Amber，每次約 2.1 秒。\n總覽：3×3 九宮格，九款各自循環，格子間 1px 髮線，左上角是小字等寬標題。\n適用情境：需要「狀態變化本身就是回饋」的小元件——計時器、篩選條件、播放器、指令面板、AI 生成中、充電／上傳進度、數值旋鈕、通知中心、色彩選擇器；深色介面最好看。\n示範說明：示範用一張 WebGL canvas 蓋住整個舞台，逐格用 scissor 繪製（九格共用一個 context）。每一幀由 JS 算出最多 10 個形狀參數傳進片段著色器，著色器做 SDF、帶顏色的 smin、玻璃材質和落影；字、圖示、刻度、氣泡是疊在上面的 HTML/SVG。單款模式會自動輪播（像原片），上方 9 個按鈕可以直接切到某一款，「總覽」切換 3×3；點元件從點擊那一刻重播，旋鈕可以直接拖。手機上限 30fps、畫面外暫停。",
+      "tags": [
+        "SDF",
+        "液態玻璃",
+        "微互動",
+        "smin",
+        "WebGL"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "自動播放"
+      ],
+      "source": "Instagram Reel：muhammadalim_s〈Smoked Optical Glass III〉",
+      "hue": 230,
+      "addedAt": "2026-12-12",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "mo-16"
     }
   ]
 }

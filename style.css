@@ -2991,3 +2991,94 @@ html.au-lock,html.au-lock body{overflow:hidden}
 .a2x .a2hint{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font:500 10px/1 var(--font-mono);color:rgba(220,235,240,.4);pointer-events:none}
 .pv.big .a2x{max-width:520px;margin:0 auto;border-radius:12px;box-shadow:0 26px 50px -14px hsl(var(--h) 70% 25% / .5)}
 .pv .a2x.thumb{margin:-8px -4px}
+
+/* MO-16 煙燻光學玻璃微互動九款 */
+.ogx{display:block;position:relative;text-align:left;font-family:var(--font-body);background:#0b0c10;border-radius:10px;overflow:hidden;-webkit-user-select:none;user-select:none}
+.ogx button{font:inherit;color:inherit;border:0;padding:0;margin:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.ogx .ogbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;background:#17181d;color:#cfd0d6;font:500 12px/1.3 var(--font-mono)}
+.ogx .ogbar b{font-weight:500;color:#fff;margin-right:auto}
+.ogx .ogtabs{order:3;flex:1 1 100%;display:flex;gap:4px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.ogx .ogtabs::-webkit-scrollbar{display:none}
+.ogx .ogbar button{flex:none;min-height:34px;padding:0 10px;border-radius:7px;background:#2a2c35;color:#c9cad2}
+.ogx .ogbar button.on{background:#e8e9ee;color:#111}
+.ogx .ogv{position:relative;display:grid;grid-template-columns:1fr}
+.ogx[data-view="grid"] .ogv{grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.07)}
+.ogx .ogcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.ogx .ogc{display:none;position:relative;background:#0b0c10;cursor:pointer;touch-action:manipulation}
+.ogx .ogc.on{display:block}
+.ogx .ogc[data-i="6"]{touch-action:none}
+.ogx .ogtitle{position:absolute;left:12px;top:10px;z-index:3;font:500 11px/1 var(--font-mono);color:rgba(220,222,232,.45);letter-spacing:.04em}
+.ogx[data-view="grid"] .ogtitle{display:none}
+.ogx .ogs{position:relative;width:100%;aspect-ratio:290/250;overflow:hidden}
+.ogx[data-view="one"] .ogs{aspect-ratio:290/280}
+.ogx .ogi{position:absolute;left:0;top:0;width:290px;height:250px;transform-origin:0 0;transform:scale(var(--s,1));z-index:2}
+.ogx[data-view="one"] .ogi{top:calc(15px * var(--s,1))}
+.ogx .oghint{margin:0;padding:8px 0 10px;text-align:center;font:500 10px/1 var(--font-mono);color:rgba(220,222,232,.35)}
+.ogx.thumb .oghint,.ogx.thumb .ogbar{display:none}
+.ogx.thumb{pointer-events:none}
+.ogx .ogt{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;display:flex;align-items:center;gap:6px;color:#eef0f6;font:600 15px/1 var(--font-body);pointer-events:none;letter-spacing:-.01em}
+.ogx .ogt svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ogx .ogt svg .f{fill:currentColor;stroke:none}
+.ogx .ogt.pill.dim{color:#d7d9e2}
+.ogx .ogt.big{font-size:16px}
+.ogx .ogt.bold{color:#fff;font-weight:700}
+.ogx .ico-amber svg{color:#f5b13d}.ogx .ico-lav svg{color:#a5b4fc}
+.ogx .ogt.amber{font:600 13px/1 var(--font-body);color:#f5c26b}.ogx .ogt.amber b{font:700 13px/1 var(--font-mono);color:#ffb547;margin-left:2px}
+.ogx .ogt.sky{font-size:12.5px;color:#7dd3fc}.ogx .ogt.lav{font-size:12.5px;color:#c4b5fd}.ogx .ogt.mint{font-size:12.5px;color:#6ee7b7}
+.ogx .ogt.chip{font-size:14.5px;color:#d6d8e1;gap:5px;transform:translate(-50%,-50%)}
+.ogx .ogt.chip .dot{display:inline-block;width:0;height:5px;border-radius:3px;background:#fff;transition:none}
+.ogx .ogglow{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,80,.95),rgba(255,140,30,.35) 40%,transparent 70%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.ogx .ogdrop{position:absolute;width:5px;height:7px;margin:-3px 0 0 -2.5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ffc15a;box-shadow:0 0 6px #ffae34;opacity:0;pointer-events:none}
+.ogx .playbtn{width:28px;height:28px;justify-content:center;border-radius:50%;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.ogx .playbtn svg{width:12px;height:12px;color:#e9ebf2}
+.ogx .ogdisc{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;pointer-events:none;opacity:0}
+.ogx .ogdisc circle{fill:none;stroke:rgba(150,210,255,.45);stroke-width:1}
+.ogx .ogdisc .hl{fill:none;stroke:rgba(230,240,255,.5);stroke-width:1.4;stroke-linecap:round}
+.ogx .ogdisc .lb{fill:#7aa7ff;stroke:none}.ogx .ogdisc .ct{fill:#0d1530;stroke:none}
+.ogx .vtxt{flex-direction:column;align-items:flex-start;gap:4px;transform:translate(0,-50%)}
+.ogx .vtxt b{font:700 14.5px/1 var(--font-body);color:#fff}
+.ogx .vtxt small{font:500 12px/1 var(--font-body);color:#9ea3b4}.ogx .vtxt em{font-style:normal}
+.ogx .ogeq{position:absolute;display:flex;align-items:center;gap:2.5px;height:20px;transform:translate(-50%,-50%);opacity:0}
+.ogx .ogeq i{width:3px;height:6px;border-radius:2px;background:linear-gradient(#c4b5fd,#8b5cf6)}
+.ogx .keycap{font:700 20px/1 var(--font-body);color:#f1f2f6}
+.ogx .ogsheet{position:absolute;left:32px;top:47px;width:256px;height:176px;opacity:0;pointer-events:none;font-family:var(--font-body)}
+.ogx .ogsheet .hd{position:absolute;left:18px;right:18px;top:18px;display:flex;justify-content:space-between;font:600 12px/1 var(--font-mono);color:#67e8f9}
+.ogx .ogsheet .hd em{font-style:normal;color:#8a8fa0;font-size:9px;padding:3px 5px;border-radius:4px;background:rgba(255,255,255,.07)}
+.ogx .ogsheet .sel{position:absolute;left:12px;right:12px;height:32px;border-radius:9px;background:linear-gradient(90deg,rgba(30,64,175,.75),rgba(29,78,216,.55));border:1px solid rgba(147,197,253,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.ogx .ogsheet .row{position:absolute;left:20px;right:20px;height:32px;margin-top:-16px;display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#aeb2c1}
+.ogx .ogsheet .row em{font:500 10px/1 var(--font-mono);font-style:normal;color:#7d8294}
+.ogx .ogsheet .row.on{color:#fff;font-weight:600}.ogx .ogsheet .row.on em{color:#dbeafe}
+.ogx .ogpuck{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;color:#4ade80;pointer-events:none}
+.ogx .ogpuck svg,.ogx .bolt svg{width:16px;height:16px;fill:currentColor}
+.ogx .bolt{color:#fff}
+.ogx .mtxt{transform:translate(0,-50%);font-size:14px;color:#eef0f6}
+.ogx .pct{font:700 14.5px/1 var(--font-mono);color:#fff}
+.ogx .ogdial{position:absolute;inset:0;width:290px;height:250px;pointer-events:none;overflow:visible}
+.ogx .ogdial line{stroke:rgba(255,255,255,.14);stroke-width:2;stroke-linecap:round}
+.ogx .ogdial line.on{stroke:var(--tc)}
+.ogx .ogdial .trk{fill:none;stroke:rgba(255,255,255,.06);stroke-width:3;stroke-linecap:round}
+.ogx .ogdial .arc{fill:none;stroke:var(--tc);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 4px var(--tc))}
+.ogx .dval{font:700 30px/1 var(--font-body);color:#e0f2fe;letter-spacing:-.02em}
+.ogx .dcat{font:700 10px/1 var(--font-mono);color:#a5f3fc;letter-spacing:.18em}
+.ogx .ogbead{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;pointer-events:none}
+.ogx .ogring{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);pointer-events:none;opacity:0}
+.ogx .rdot,.ogx .ogrow i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f43f5e;box-shadow:0 0 8px #f43f5e}
+.ogx .ogrow{position:absolute;width:210px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;pointer-events:none;opacity:0;font-size:14px;color:#eef0f6}
+.ogx .ogrow i{background:var(--d);box-shadow:0 0 8px var(--d)}
+.ogx .ogrow b{font-weight:600;flex:1}.ogx .ogrow em{font:500 10px/1 var(--font-mono);font-style:normal;color:#8a8fa0}
+.ogx .ogsw{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:linear-gradient(170deg,rgba(64,66,78,.9),rgba(28,29,36,.95));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 14px -6px rgba(0,0,0,.7);pointer-events:none}
+.ogx .ogsw i{position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0,color-mix(in srgb,var(--c) 70%,#fff) 14%,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%);box-shadow:0 0 12px -2px var(--c);transition:transform .25s,opacity .25s}
+.ogx .ogsw.ogout i{transform:scale(.55);opacity:0}
+.ogx .ogsw.ogout::after{content:"";position:absolute;inset:15px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:radial-gradient(circle,#ddd 0 2px,transparent 2.5px)}
+.ogx .ogrip{position:absolute;width:250px;height:56px;pointer-events:none;overflow:visible}
+.ogx .ogrip i{position:absolute;left:50%;top:50%;width:100px;height:100px;border-radius:50%;border:1.5px solid #fff;opacity:0}
+.ogx .cdot{width:20px;height:20px;border-radius:50%}
+.ogx .chex{transform:translate(0,-50%);font:600 14px/1 var(--font-mono);color:#fff;letter-spacing:.1em}
+.ogx .cname{font-size:13px;color:#d6d8e1}
+.ogx .ogb{position:absolute;border-radius:50%;margin:-6px 0 0 -6px;pointer-events:none;background:radial-gradient(circle at 32% 30%,#fff 0,color-mix(in srgb,var(--c) 55%,#fff) 22%,var(--c) 60%,color-mix(in srgb,var(--c) 60%,#000));box-shadow:0 0 8px -1px var(--c);opacity:0;animation:ogPop 1.15s cubic-bezier(.2,.8,.3,1) both}
+@keyframes ogPop{0%{opacity:0;transform:scale(.2) translateY(6px)}18%{opacity:1;transform:scale(1.08)}70%{opacity:1;transform:scale(1) translateY(-10px)}100%{opacity:0;transform:scale(.6) translateY(-18px)}}
+.ogx .ogtap{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.14);opacity:0;pointer-events:none}
+.ogx .ogtap.on{animation:ogTap .6s ease-out both}
+@keyframes ogTap{0%{opacity:0;transform:scale(1.5)}25%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(.88)}100%{opacity:0;transform:scale(1.3)}}
+.ogx.nogl .ogc::after{content:"這台裝置不支援 WebGL";position:absolute;left:0;right:0;bottom:8px;text-align:center;font:500 9px var(--font-mono);color:#666}
+.pv.big .ogx{width:560px;max-width:100%;margin:0 auto;border-radius:12px;box-shadow:0 26px 50px -14px hsl(var(--h) 70% 25% / .5)}
+.pv .ogx.thumb{margin:-8px -4px}
