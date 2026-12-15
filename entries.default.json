@@ -4574,6 +4574,128 @@
       "star": false,
       "note": "",
       "preview": "cd-03"
+    },
+    {
+      "id": "db-08",
+      "code": "DB-08",
+      "category": "儀表板",
+      "name": "可換主題與選單的 CRM 後台",
+      "en": "Theme-Switchable CRM with Sidebar / Floating Dock",
+      "desc": "CRM 後台可換 10 種寶石主題、深淺色，並在可展開側邊欄與底部浮動膠囊選單之間切換；換頁時內容模糊淡出淡入、數字與圖表重新長出。",
+      "spec": "這是什麼：一個 CRM 後台，重點是「同一個介面可以換 10 種寶石主題、深淺色，並在側邊欄與底部浮動選單列之間切換」。原片示範換主題、展開／收起側邊欄、改成 Floating dock，以及在 dock 上換頁。\n設計尺寸 600×690，整塊以 --s 等比縮放（手機上整頁縮小、不重排）。字體 Outfit（400–700），數字也用 Outfit；整體是軟圓角、半透明玻璃面板疊在帶主題色光暈的底色上。\n主題（WORKSPACE THEME，10 種，名稱／副標／主色）：Sapphire 深藍 #3b57f5、Emerald 翠綠 #1fc48d、Rubellite 桃紅 #e8357f、Topaz 橘 #f26a28、Amethyst 紫 #8b6cf6、Aquamarine 淺藍 #52c4f2、Peridot 萊姆 #d9f04c、Tourmaline 藍綠 #13777d、Onyx 黑＋象牙、Diamond 黑白＋一點橘色閃光。每個主題由主色色相 h 算出一組 CSS 變數：\n- 淺色：底 hsl(h 22% 92%)、頂部光暈 hsl(h 60% 97% / .9)、面板 rgba(255,255,255,.88)、卡片 #fff、次卡 hsl(h 30% 97%)、文字 #121316、次文字 #6c7078、細框 rgba(15,18,25,.075)、填色 rgba(15,18,25,.055)、陰影 0 12px 30px -16px rgba(20,24,40,.35)、dock 白 90%。\n- 深色：底 hsl(h 52% 7%)、光暈 hsl(h 62% 32% / .5)、面板 hsl(h 44% 12% / .78)、卡片 hsl(h 42% 60% / .055)、文字 #f3f3f6、次文字 hsl(h 25% 86% / .6)、細框白 9%、dock hsl(h 40% 15% / .82)。Onyx／Diamond 不帶色相（純黑灰），Onyx 偏暖（#12110e、象牙 #efe8d6）。Peridot 深色飽和度降到 38。\n- 主色按鈕文字顏色依亮度自動黑／白（Peridot、Aquamarine 用黑字）。換主題時所有顏色 0.4s 過渡，左下出現「<主題名> workspace is active」吐司（黑色勾勾方塊＋文字，1.8 秒後淡出）。\n版面：左邊側邊欄（top/bottom 10、left 8），收起時寬 54、圓角 20、玻璃面板（blur 14）；展開 196（0.34s cubic-bezier(.32,.72,0,1)），右邊內容 left 72↔214 一起推。展開後頂部是工作區名稱（logo＋Diamond／Enterprise plan，可點開下拉的主題清單）、右上角收合鈕；導覽分三段標題 OVERVIEW（Home、Dashboard）、CRM（Conversations 5、Contacts、Companies、Deals 4、Calendar、Reports）、SYSTEM（Settings、Migration、Checkout、Carousel、Wallet、Components、Help），每列 14px 線條圖示＋文字，選中列主色底＋反白字，數字徽章（收起時在圖示右上角小圓、展開時靠右 15px 圓角膠囊）。底部頭像。\n上方工具列：高 46、圓角 16、玻璃面板；左邊麵包屑「Diamond › Deals」、中間搜尋框「Search contacts, companies, pages…」，右邊方鈕：黑色＋、彩虹圓鈕（conic-gradient 八色、白 55% 內框，開著時主色 2px 外圈）、月亮（深淺色）、鈴鐺（主色數字 3）、頭像 HD。\n設定小面板（點彩虹圓鈕）：寬 226、圓角 16、白底（深色時面板色），從鈕下方 0.18s 淡入＋縮放 .97→1。三段小標 8.5px 字距 .13em：WORKSPACE THEME（2 欄 10 張卡：12px 色點＋名稱粗體＋副標小字，選中卡黑框）、APPEARANCE（Dark／Light 分段鈕）、NAVIGATION（Sidebar／Floating dock 分段鈕）。點外面收起。\nFloating dock 模式：側邊欄往左滑出並淡掉，內容 left 變 8 占滿；底部 bottom 12 升起一條膠囊選單（translateY 96→0、0.6s 同曲線、延遲 .12s）：7 項 Home／Dashboard／Conversations／Contacts／Deals／Calendar／Reports（14px 圖示＋10px 文字，高 32、左右 8 內距），背景 dock 色＋blur 18 saturate 1.4＋細框＋0 12px 30px -10px 陰影；右邊另一顆 40px 圓形「≡」更多鈕（點開向上彈出其餘頁面清單）。選中項是一顆主色膠囊（--ac），膠囊上的文字是另一層反白字用 clip-path 只露出膠囊範圍（所以文字在膠囊進出時是被「切」成兩色）。換頁時膠囊左右兩緣是兩個獨立彈簧：前進方向的那一緣 k=420（快）、後緣 k=150（慢），阻尼比 .82，所以膠囊先伸長蓋住兩項、再從後面收回來；可切換成一般滑動（320ms ease-out 等速）。這段單獨收成 BN-12。\n換頁轉場：舊內容 0.2s 模糊 8px＋淡出＋縮 .985 → 空白一瞬 → 新內容從 blur 10px、下移 10px 淡入；同時所有數字從 0 數到目標值（約 0.9s ease-out）、進度條由 0 長出、漏斗與折線用 stroke-dashoffset 畫出（折線下方面積用 clip-path 由左往右跟著揭開）。\n各頁內容（照原片）：\n- Deals：標題「Sales pipeline / Deals」「17 open deals · $900k in the pipeline · weighted forecast $426k」、黑色 New deal；搜尋列＋Owner／Temperature 下拉；4 欄看板 Lead（$179k · 10% chance）、Qualified（$286k · 30%）、Proposal（$267k · 55%）、Negotiation，每張卡：Warm／Hot／Cold 色點＋日期、名稱「Business plan · 40 seats」、公司、黑色進度短條、金額、頭像。\n- Home：Pipeline 漏斗（四層梯形由寬到窄，主色深淺）、AI 指令列（圓形主色頭像＋「Ask anything about your pipeline…」）、快捷膠囊、November goal（$317.5k 已完成＋熱度月曆：每格依金額疊主色透明度，懸停格黑框並在上方顯示那天金額，例如 12 日 $33.8k、17 日 $13.3k）、Waiting for your decision 卡片。\n- Dashboard（Performance）：MRR $149,580 大數字＋折線圖、KPI 小卡、團隊目標進度條。\n- Conversations：左邊 7 則對話（頭像、名字、預覽、時間、未讀點），右邊對話泡泡與輸入列。另有 Contacts、Calendar、Reports 與系統頁骨架。\n自動示範（照原片順序，約 60 秒循環）：在 Deals 點彩虹鈕開面板 → Dark → Amethyst → 展開側邊欄 → 打開工作區下拉 → Aquamarine → 回 Home → 收起側邊欄 → 點 logo 換 Peridot → Light → Tourmaline → Onyx → Diamond → 到 Deals → 切 Floating dock → 在 dock 上點 Dashboard、Conversations、Home → Sapphire＋Dark＋回到 Sidebar → 捲動頁面、懸停月曆 10／12／13／5 日。游標是黑色箭頭、按下縮 .84。使用者一碰就停，閒置 16 秒恢復。\n適用情境：要讓客戶自選品牌色與導覽形式的 SaaS 後台；主題用「單一主色→整組變數」的算法，加新主題只要給一個色碼。",
+      "tags": [
+        "儀表板",
+        "主題切換",
+        "側邊欄",
+        "浮動選單",
+        "深色模式"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "懸停",
+        "捲動",
+        "自動播放"
+      ],
+      "source": "Instagram Reel：2f.glass × TwoFactory〈The menu that adapts〉",
+      "hue": 228,
+      "addedAt": "2026-12-15",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "db-08"
+    },
+    {
+      "id": "bn-12",
+      "code": "BN-12",
+      "category": "底部選單",
+      "name": "彈性膠囊浮動選單",
+      "en": "Floating Dock with Stretchy Pill",
+      "desc": "底部玻璃膠囊選單，選中膠囊換項時前緣先衝、後緣再收（雙彈簧），反白文字用 clip-path 只露在膠囊範圍內。",
+      "spec": "這是什麼：DB-08 那支影片裡的底部浮動選單列，單獨收成元件。一條白色（深色模式為深色玻璃）膠囊，裡面 7 個「圖示＋文字」項目，選中項是一顆實心膠囊；換項時膠囊會先「伸長」蓋到新項，再從後面「收回」，像有彈性的液體。\n結構：外層 flex、gap 6；左邊主膠囊 .dkin（padding 4、圓角 999、背景 rgba(255,255,255,.9)＋backdrop-filter blur(18px) saturate(1.4)、1px 細框 rgba(0,0,0,.07)、陰影 0 12px 30px -10px rgba(0,0,0,.35)）；右邊一顆 40×40 圓形「≡」更多鈕，同樣玻璃質感。整組貼齊底部中央（bottom 12–16）。\n項目：Home、Dashboard、Conversations、Contacts、Deals、Calendar、Reports。每項高 32、左右內距 8、圓角 999、14px 線條圖示（1.6 線寬）＋10px 字重 500 文字、間距 4；未選中透明度 .82。字體 Outfit。\n選中膠囊：絕對定位的 .pill（高 32、主色 #111214，深色模式改 #f3f3f5），陰影 0 6px 14px -6px rgba(0,0,0,.45)。膠囊位置用 left／right 兩個數值描述，各自一個彈簧：往右移時右緣（前緣）k=420、左緣（後緣）k=150；往左移時相反；阻尼 c = 2·√k·0.82。每格 dt 上限 .034s。結果是前緣先衝到新項、膠囊被拉長蓋住中間所有項，後緣再追上收回，略帶一點回彈。\n反白文字：在選單上再疊一層一模一樣的項目（白色文字，深色模式黑字），用 clip-path: inset(0 <W-右緣>px 0 <左緣>px round 999px) 只露出膠囊範圍；所以膠囊經過時，文字被切成「一半黑一半白」，不是整個淡入淡出。兩層都要 pointer-events 正確（上層 none）。\n切換模式：彈性（上述雙彈簧）／一般滑動（左右緣一起 320ms ease-out cubic 移動，對照用）。淺色／深色：深色底 #0b0d18＋頂部藍紫光暈 radial-gradient(#283163)，dock rgba(30,30,36,.86)、文字 #eceef2、細框白 9%。\n示範畫面：600×170，上方淡色骨架卡片代表頁面內容，標題會跟著選中項改字（Deals、Dashboard…）。自動示範用黑色箭頭游標依序點 Dashboard → Conversations → Home → Reports → Contacts → Deals → Calendar → Deals，每 1.5 秒一次；使用者點了就停，12 秒後恢復。\n適用情境：手機或桌面底部的浮動導覽、分段控制、頁籤；項目多（5–7 個）且寬度不一時效果最好，彈簧的拉伸剛好說明「從哪裡移到哪裡」。",
+      "tags": [
+        "底部選單",
+        "浮動",
+        "膠囊",
+        "彈簧",
+        "毛玻璃"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
+      "source": "Instagram Reel：2f.glass × TwoFactory〈The menu that adapts〉（影片後段的 Floating dock）",
+      "hue": 230,
+      "addedAt": "2026-12-15",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "bn-12"
+    },
+    {
+      "id": "db-09",
+      "code": "DB-09",
+      "category": "儀表板",
+      "name": "合約簽署三欄後台",
+      "en": "Contract Signing Workspace (Envelopes · Redlines · Renewals · Chase)",
+      "desc": "深色三欄合約後台：鋼筆寫簽名、金色 guilloche 紋章落下、紅線條款底線刻度與還價、續約甘特時間軸、退信重寄，每個動作都能 Undo。",
+      "spec": "這是什麼：深色的合約簽署後台（信封、紅線修訂、續約、追件），三欄式版面：左側窄欄導覽、中間主要工作區、右邊細節欄。原片同時示範「印章用 guilloche 玫瑰紋即時算出來」的程式碼。這一款四個分頁都能真的操作。\n設計尺寸 1110×700，--s 等比縮放；手機上可按「放大」改成最小 .62 倍、左右拖曳看細節。字體 Inter Tight／Inter 11px 基準；合約紙面用 Newsreader（襯線、斜體小標），簽名用 Great Vibes 手寫體。\n配色：底 #0f1012、面板 #17181b（1px #2a2b2f 內框、圓角 14）、次面板 #1b1c1f、文字 #e8e9ec、次文字 #9a9ca3／#8b8d94、主藍 #2f7cf6、綠 #34c759（深綠 #2d7a46）、紅 #e5484d、橘黃 #f0a020、粉紅 #f06b70。\n左側欄（寬 188）：組織（金色圓章頭像＋Sealwren／Brightmoor Studio）、藍色「＋ New envelope」長鈕、四個分頁 Envelopes／Redlines／Renewals／Chase（14px 線條圖示、選中列 #1f2024 底、右邊藍色或灰色數字徽章）、Folders 小標＋資料夾清單（Oakhaven Foods、Pellerin Freight、Kestrel Cycles…，有待辦的加橘點＋數字）、底部使用者 Theo Marsh／Managing director。\n頁首：21px 粗體大標＋一句「現在發生什麼」的摘要（例：Tomás Ruiz signed for Oakhaven Foods at 10:41. 2 envelopes wait for your signature.），右上「Thursday 3 December / 10:41」與 Journal 按鈕（書本圖示＋藍色數字，每做一個動作 +1）。\nEnvelopes：左欄信封清單（All／To sign／Out 分段、搜尋、每列頭像＋公司＋合約名＋狀態膠囊＋金額）；中欄是白紙合約（米白 #fbfaf6 紙、Newsreader 字、條款粗體編號、底部兩個簽名欄），輪到你簽的欄位是藍色「Sign here」標籤；點下去一支鋼筆沿簽名路徑寫出 Theo Marsh（clip-path 由左往右揭開、筆尖跟著走），最後一個簽名完成時金色紋章從上方落下蓋在紙上、外擴三圈金色光環、左下吐司「Signed and sealed」，標籤改成 Sealed。右欄：簽署人（勾勾＋時間）、細節（金額、期間、到期）、活動紀錄。\n紋章（照原片 lib/guilloche.ts）：rosette(seed, R) 以 hash(seed) 決定參數：p1 從 [16,18,20,22,24,26] 選、p2 從 [5,6,7,8]、p3 從 [9,10,11,12,13]、c1 從 [5,6,7,8]；畫 c1 條曲線 curve(R·0.8, R·0.11, p1, R·0.035, p1·2, j·TAU/c1/2)，曲線是 r(θ)=R0 + a1·sin(n1·θ) + a2·sin(n2·θ+相位) 的極座標線，細金線疊成玫瑰紋；外圈鋸齒金邊、中間信封圖樣。\nRedlines：上方版本時間軸（You 6 Nov → Pellerin 13 Nov → You 18 Nov → Pellerin 2 Dec → Your answer）；中間白紙只列被改的條款：刪除線紅字＋藍色底線插入（Invoices are payable within ~~thirty (30)~~ sixty (60) days），左邊色條：紅＝超出底線、黃＝在備案範圍、綠＝可接受，右上標 Past your line／At your fallback／Fine。右欄上：選中條款的「底線刻度」（綠→黃→紅漸層橫條，三個刻度 Yours／Fallback／Never，黑色小牌子標出對方要求「Asked 1×」），藍色「Counter with 1.5×」、Accept、Reject；按 Counter 會在紙上打字出新的插入文字並把左邊色條變藍勾勾。右欄下：所有條款的進度（6 of 6 open、色塊條、每條狀態）與「Answer 6 more to send version 5」。\nRenewals：三個數字（Costs next 12 months $74,685、Income $301,500、Notice dates within 30 days 2）＋Look ahead 分段（Today／30／90 days／6 months）；甘特式時間軸（Dec→Nov 月份、藍色 Today 直線）：You pay／Pays you 兩組，每列綠色條＝到通知日、灰色條＝通知期、白旗＝通知截止、虛線＝之後自動續約，最急的一列掛橘色「notice by 8 Dec」。右欄是選中合約（A year、Term、This term ends、Notice needed）＋說明＋紅框「Cancel renewal」；取消後列改成紅色禁止圖示「Ends 15 Jan, not renewed」、數字重算、右欄出現米白「Notice of non-renewal」信件由鋼筆簽名、按鈕變「Back on auto-renew」。\nChase：卡住的信封（Email bounced／Declined／Link expired／No answer 彩色標籤＋說明＋提醒時間），右欄顯示退信細節與正確地址輸入框、藍色「Send to this address」；寄出時紙飛機飛走、該列閃一下後移除。\n提示框：每個動作左下角跳出 262×54 吐司（彩色圓形圖示＋標題＋一行說明＋Undo 鈕＋×），可撤銷。\n自動示範（約 30 秒循環）：Envelopes 簽名蓋章 → Redlines 對 9.1 還價、選 4.2 → Renewals 取消 Fieldnote Analytics 續約 → Chase 改地址重寄 → 回 Envelopes。白色箭頭游標，一碰就停、16 秒後恢復。\n適用情境：合約、簽核、採購、法務類桌面後台；重點是「每頁一句狀態摘要」＋三欄資訊密度＋實體感的簽名與蓋章回饋。",
+      "tags": [
+        "儀表板",
+        "合約",
+        "簽名",
+        "深色",
+        "三欄"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
+      "source": "Instagram Reel：buildindex.dev〈Sealwren — Contracts, redlines and signature workflows〉",
+      "hue": 216,
+      "addedAt": "2026-12-15",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "db-09"
+    },
+    {
+      "id": "ui-14",
+      "code": "UI-14",
+      "category": "介面風格",
+      "name": "機械硬體元件組",
+      "en": "Machined Hardware UI (9 components)",
+      "desc": "米白車銑面板＋橘色／炭黑鍵帽＋OLED 的九個實體感元件（伸縮搜尋、翻蓋部署、滾花旋鈕、互鎖分頁、進料上傳、翹板開關、按住刪除、推桿、滾筒複製），附逐行亮起的程式碼視窗。",
+      "spec": "這是什麼：九個「機械硬體感」的 UI 元件，米白色車銑金屬面板配橘色與炭黑鍵帽、黑色 OLED 小螢幕，每個動作都是彈簧驅動的實體回饋。原片逐一展示每個元件與「驅動它的那段程式碼」，最後是 3×3 總覽。這一筆收整組，九個都能操作。\n頁面（手機直式 390×760）：背景 radial-gradient(#f4f2ed → #e5e2db)。頂部 9＋1 段進度短線（14×3、間距 4，目前那段橘色 #e8501a）、左上返回箭頭、置中大標題 25px 字重 700 字距 -.025em（-apple-system／SF Pro）。中段元件舞台（高 344，元件置中、換頁時 0.45s 由下 10px＋縮 .97 淡入）。下段程式碼視窗：left/right 8、高 298、圓角 20、#121315；標題列紅黃綠三點、檔名前 5px 小圓點（作用中橘、完成綠）、檔名 12.5px 等寬、右側「60 fps · svg」暗灰；12 行程式碼 10px 等寬、行高 20.5、行號暗灰。語法色：註解斜體 #5d6168、字串／樣板字串 #8fcf8a、const/this/if #e8785a、數字 #e5b567、函式名 #79a8f2。元件動作中，那段「真正在算動畫」的行（例如 6–9 行）亮起：橘色 10% 底帶＋左邊 3px 橘條；達成狀態時轉綠（綠 7% 底＋綠條），2.2 秒後退掉。\n共通材質：面板 linear-gradient(#f8f6f1 → #ece9e2 55% → #dfdbd3)、圓角 24、inset 0 1.5px 0 #fff 頂部高光、inset 0 -2px 2px 底部暗邊、1px 黑 5% 外框、0 14px 22px -8px 暖棕陰影。炭黑鍵帽 linear-gradient(#2d2e31 → #1c1d1f → #151617)、圓角 12、2px 黑框、下方 4px 厚度＋柔影，按下 translateY 2–3px。淺色鍵帽 #fefdfa→#e9e6df＋2px 黑框。橘鍵 #f36b2d→#e5511a→#cd3f0d＋上緣白光、下緣深橘厚度。OLED #0e0f11、圓角 10、2px 純黑內框＋內陰影＋下緣 1px 白光。狀態燈 8px 圓：熄 #1d1d1d，亮時帶同色 6px 光暈（琥珀 #e9b23c、橘 #e8501a、綠 #20c967、紅 #ff4a24）。所有小標 10px 字重 700 字距 .24em 全大寫。所有動畫是 spring：x += v·dt，a = k(t−x) − c·v。\n1 Rail-Slide Search（search.js）：一開始只有一個 80×84 小面板，中間是 56×52 炭黑鍵「⌘K」。點下去彈簧 e 0→1（k 230、會超衝到 1.08）：⌘K 模組往左移 136、橘色 Enter 鍵模組往右移 136，兩條 3px 不鏽鋼滑桿（#f2f2f2→#9a9a9a）寬度 52→240 撐在中間，中央長出 174 寬的米白托座（e 到 .14 後才開始長）與 OLED 搜尋框：放大鏡圖示、15px 粗體等寬字逐字打出「steel button」（每字 95ms）、後面橘色方塊游標閃爍、下面 9.5px 灰字「search components…」。按 Enter：鍵按下，下行變綠字「3 results · 12ms」。再按 ⌘K 收回。\n2 Flip-Guard Deploy（deploy.js）：340×150 面板。左邊黑框凹槽裡一顆 150×88 橘色 DEPLOY 鍵（白字字距 .22em），上面蓋著一片透明聚碳酸酯護蓋（白色半透明漸層＋斜向反光帶＋白邊＋底部白色把手條），頂端一條金屬鉸鍊。右邊：狀態列（燈＋LOCKED）、OLED（17px 狀態字＋右上同色小點＋等寬小字）、下面兩排點陣喇叭孔。三個狀態：LOCKED 琥珀「Standby / v2.4 · prod」→ 點護蓋，護蓋以鉸鍊為軸翻開 114°（scaleY = cos(角度)，翻過 90° 後變成蓋在面板上方的淡色片），狀態 ARMED 橘「Ready / press to ship」→ 按 DEPLOY，鍵下沉 3px 再彈回，狀態 LIVE 綠「Deployed / 200 ok · 42ms」、檔名點轉綠。護蓋蓋著時按鍵只會讓護蓋輕震。LIVE 時再按回到 LOCKED。\n3 Detent Value Control（stepper.js）：左邊 140px 旋鈕：外圈 31 根刻度（-135°～135°，目前值以下的刻度變橘，三根主刻度黑色較長），48 齒滾花外環（灰色細線，跟著轉），白色凹面鈕面（徑向漸層、內圈淡線），離中心 27 的橘紅凹點（米白外圈）。右邊 OLED「100%」24px 粗體等寬＋右上橘色小字 FIT（不是 100 就變 ZOOM）＋下面 12 段刻度條（已達白色、目前那段橘色）。下面兩顆鍵：淺色「−」、炭黑「＋」，每按 ±25。可直接拖旋鈕（依角度換算 50%–200%），每 5% 一格棘輪。\n4 Interlocking Tab Bar（tabs.js）：350×100 面板裡一條黑色凹槽，三顆米白鍵 Design／Code／Ship（16px）。選中鍵被「鎖下去」：下沉 3px、變暗（棕色 17% 疊色＋內陰影）、字變粗黑、頂端亮一條 22×3 橘色短線。點另一顆時：新鍵 impulse +3.8 鎖下、舊鍵 impulse −6.2 彈起，有一點彈跳。\n5 Slot-Load Upload（upload.js）：面板頂端一道黑色進料槽，槽上方露出一張米白檔案卡（左邊 4px 橘邊、「report.pdf」粗體、「2.4 MB」等寬）。左邊炭黑鍵「↑ UPLOAD」（橘箭頭），右邊 READY＋燈、10 顆 LED、「0% · idle」。按下：卡片被吸進槽裡（往下 66px、卡片在槽口被裁掉）、槽口發橘光、鍵字變 SYNC、狀態 SYNCING 橘燈、LED 依進度逐顆變橘、「39% · report.pdf」，約 1.6 秒到 100% 後全部轉綠：STORED 綠燈、箭頭變綠、鍵字 EJECT。按 EJECT 卡片彈回、歸零。\n6 Rocker Toggle（toggle.js）：上方 OFF／ON 小字＋燈。黑色凹槽裡一片鋁製翹板：左「○」、中間 5 條握紋、右「I」短條。關：左半被灰色陰影罩住（像往左壓下）。開：陰影換到右半、整片右移 2.8px（從 -2.8 到 2.8）、「I」由黑漸變成橘、凹槽左緣露出一條橘色琺瑯細縫（t>.25 才出現）、燈變橘。彈簧 k 380 會略過衝。\n7 Hold-to-Delete（hold.js）：左邊 134×88 炭黑深行程鍵（頂端橘短線、HOLD 18px 粗體、下行「to delete」灰字），中間小燈，右邊米白類比錶頭（0–100，-50°～50°，右端 75–100 是橘色紅區、刻度加粗，中央 50，底部黑色軸心）。按住：鍵下沉 4px、燈變琥珀、指針跟著進度掃過去（1 秒到底）；中途放開指針彈回 0。按滿 1 秒：鍵字變 DELETED / click to reset、燈變紅並發光、指針到底再 impulse 1.65 抖一下。再點一次重置。\n8 Precision Range Slider（slider.js）：上排 14 顆微型 LED（前 8 綠、9–11 琥珀、12 以後橘，依值亮起），右上 OLED 小窗「86%」。下面黑色軌道（7px）內有 2px 橘色填充線，上下各 21 根刻度（每 5 根中刻度、0／50／100 長黑刻度）與 0／50／100 數字。推桿是 30×45 白色凹面推頭（左右漸暗、內有兩條細框線、正中一條 3px 橘線）。拖曳或點軌道，值走彈簧，每 5 一格棘輪。\n9 Copy Key（copy.js）：左邊黑色顯示窗是一個「滾筒」：上格「⧉ Copy link」、下格綠色「✓ Copied」（#27a85c→#1b7f44）。右邊炭黑 COPY 鍵，字上方一顆小燈（橘）。按下：鍵下沉 3px 並縮 .985，滾筒往上滾 52px 換成綠色 Copied，面板上方的燈與鍵上小燈都變綠。再按滾回 Copy link。\n總覽（Machined Hardware UI）：3×3 格（1px 黑 7% 細線分隔），每格放一個縮到約 1/3 的元件，顯示代表狀態（Deploy LIVE、旋鈕 175%、Ship 選中、Sync 69%、Rocker ON、Hold、Slider 86%、Copied、⌘K），下方「Tap any MODULE to open it」。點格子進入該元件。\n觸控指示：灰色 34px 半透明圓＋中央 9px 橘點，按下縮 .82；拖曳時跟著手指。\n自動示範（照原片順序，約 50 秒循環）：Rail（點 ⌘K、打字、Enter）→ Deploy（翻護蓋、按鍵）→ 旋鈕（從 100% 拖到 175%）→ Tabs（Code、Ship）→ Upload → Rocker → Hold（按住 1.25 秒）→ Slider（32%→86%）→ Copy → 總覽 3.6 秒。使用者一碰就停，閒置 16 秒恢復。\n適用情境：想要「實體器材」質感的控制元件——部署、上傳、刪除確認、音量與縮放、複製連結；需要使用者確實感覺到「按下去了」「鎖住了」的地方。",
+      "tags": [
+        "擬物",
+        "硬體",
+        "按鍵",
+        "彈簧動畫",
+        "元件組"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "長按",
+        "自動播放"
+      ],
+      "source": "Instagram Reel：muhammadalim_s〈9 everyday app UI components rebuilt as machined hardware〉",
+      "hue": 18,
+      "addedAt": "2026-12-15",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "ui-14"
     }
   ]
 }
