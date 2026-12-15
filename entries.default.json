@@ -4543,6 +4543,37 @@
       "star": false,
       "note": "",
       "preview": "sd-03"
+    },
+    {
+      "id": "cd-03",
+      "code": "CD-03",
+      "category": "卡片",
+      "name": "轉角打勾卡片",
+      "en": "Selectable Card with Corner Check Notch",
+      "desc": "選中的卡片左上角放打勾圓章，邊框在圓章周圍挖出抱住它的缺口；從 border-radius 一路做到 border-shape 菱形，數值全由 --check 與 --gap 算出。",
+      "spec": "這是什麼：可選取的方案卡片（例：「Extended warranty／Two more years of free repairs／$49」），選中時左上角放一顆藍色打勾圓章，卡片邊框在圓章周圍讓出一圈缺口，圓章和邊框之間留固定的空隙。原片用五個等級示範同一個轉角怎麼越做越精緻，最後一級（Diamond）是成品。\n共用變數（全部從打勾大小和間距算出來，所以字級變大，缺口等比例變大）：--check: 1.5em（圓章直徑）；--gap: 0.25em（圓章到邊框的空隙）；--r: calc(var(--check) / 2 + var(--gap))（＝1em，卡片四角圓角，也是缺口半徑）。\n卡片外觀：16px 字級時 264×136；底色 #1c2235（深海軍藍），2px #3d76f2 藍框；右上「$49」18px 粗體白字（距右 17、基線 35）；左下標題「Extended warranty」16px 字重 600 #f3f4f7（左 16、基線 94），副標「Two more years of free repairs」14px #8e96ad（基線 115）。打勾圓章直徑 --check、#3d7bf5，白色打勾線寬約 .11em、圓頭。\n等級 1 Radius：只用 border-radius: var(--r)，打勾中心放在卡片外框的左上角點 (0,0)，圓角藏在圓章底下。\n等級 2 Scoop：再加一行 corner-top-left-shape: scoop; 左上角變成以 (0,0) 為圓心、半徑 --r 的內凹圓弧，邊框繞著打勾留出 --gap。支援：Chrome 139、Safari 27.3 beta。\n等級 3 Shape：border-shape: shape()，讓缺口用曲線平順接進兩條邊。--s: calc(var(--r) / 5); --a: calc(var(--r) + var(--s) * 2); --b: calc(var(--r) + var(--s) / 2); 路徑：from var(--a) 0, hline to calc(100% - var(--r)), arc to 100% var(--r) of var(--r) cw, vline to calc(100% - var(--r)), arc to calc(100% - var(--r)) 100% of var(--r) cw, hline to var(--r), arc to 0 calc(100% - var(--r)) of var(--r) cw, vline to var(--a), curve to var(--s) var(--r) with 0 var(--b), arc to var(--r) var(--s) of var(--b), curve to var(--a) 0 with var(--b) 0, close。（直線＋圓弧＋二次曲線；中間那段半徑 --b 的逆時針小弧抱著打勾。）支援 Chrome 147。\n等級 4 Round：border-shape: polygon(round var(--r), …)，五個點圍著打勾，round 把每個頂點都變成圓角。--c: calc(var(--r) * tan(15deg)); --e: calc(var(--r) + var(--c)); 點：0 var(--e), calc(var(--c) * 2) var(--e), var(--r) var(--r), var(--e) calc(var(--c) * 2), var(--e) 0, 100% 0, 100% 100%, 0 100%。每個角能圓多少受兩側邊長限制（切點最多到邊長一半），所以兩段短邊讓旁邊的角保持小圓角，中間 (r,r) 那個凹角的圓角剛好半徑 --r、圓心落在打勾中心 → 曲線抱住打勾。支援 Chrome 150。\n等級 5 Diamond（成品）：把點往外推成菱形，打勾移到菱形中心 (--c, --c)。--c: calc(var(--r) * sqrt(2)); polygon(round var(--r), 0 var(--c), var(--c) calc(var(--c) * 2), calc(var(--c) * 2) var(--c), var(--c) 0, 100% 0, 100% 100%, 0 100%)。菱形下、右兩個頂點的圓角半徑剛好是 --r、圓心在打勾中心，邊框抱住打勾下半圈；上、左兩個頂點變成往外翻的小圓角，整段成 S 形缺口。打勾用絕對定位放在 left/top: calc(var(--c) - var(--check) / 2)。支援 Chrome / Edge 150。\n不支援 border-shape／corner-shape 的瀏覽器（例如目前的 iPhone Safari）：用 SVG path 或 clip-path: path() 依同樣演算法算出外框當備援（示範就是這樣做，在所有瀏覽器長一樣）。\n原片畫面（教學影片版面）：上方五格等級分頁「1. Radius 2. Scoop 3. Shape 4. Round 5. Diamond」，每格上面 3px 進度條（#2a2e3a 底、#3d7bf5 填滿），講完的變成藍字「✓ Radius」，進行中白字粗體；中間一行 19px 粗體白字旁白逐字浮現（每字延遲 0.1s、往上 5px 淡入），關鍵字底下畫 3px 彩色底線由左往右長出（border radius／corner-shape／border-shape／polygon／sides allow 用藍；lines 洋紅 #e46fe0、arcs 綠 #4ade80、curves 橘 #ff7a59；「one corner」是藍色色塊；「one level at a time」白底線）；舞台在「整張卡片」和「轉角特寫（約 2.5 倍、卡片下半淡出到背景）」之間平滑推拉；下面是程式碼面板（#16181e、圓角 12、等寬 10.6px，.card 綠、--check 粉紅、--gap 青綠、其他自訂變數黃、屬性名淡藍紫、函式淡紫、shape 指令與 round／scoop 粉紅、數字藍），目前講到的那幾行加淡藍底、其他變暗到 32%，面板自動捲到該行；最下方瀏覽器支援標籤。背景 #111316 加 14px 淡點陣。\n標註（轉角特寫裡）：等級 1 依序出現 ①粉紅 I 形量尺＋「--check」標籤量打勾直徑 ②綠色半透明環（打勾外緣到 --r 之間）＋「--gap」 ③黃色虛線圓（半徑 --r）＋圓心到 45° 的半徑線＋「--r」。等級 3 曲線段描橘色，接著直線洋紅、圓弧綠、曲線橘輪流亮。等級 4 白色小圓點標出五個點；短邊描橘、小圓角畫紅色虛線圓；最後黃色虛線圓＋黃色弧標出抱住打勾的那段。等級 5 白點標出四個點（從等級 4 的位置往外推）、黃色虛線圓＋兩段黃弧標出抱住的半圈。\n轉場：等級之間外框是連續變形的（左上角那段取等距點逐點補間，0.75s、ease-in-out 三次方），打勾位置一起移動；取消選取時缺口收回成普通圓角、打勾縮小淡出。\n自動播放順序（照原片旁白，約 65 秒）：It's amazing what modern CSS can do with one corner → Let's build it up, one level at a time（無打勾卡片＋設計工具選取框、四角控制點、「Card」標籤、「264 × 136」尺寸標籤）→ 等級 1～5 各段旁白 → Every value comes from the check and the gap → so the cut scales with your text（字級放大，卡片與缺口一起長大）→ Levels three to five work in Chrome and Edge for now，循環。\n適用情境：方案／加購選項卡、可勾選的清單卡、檔案或圖片多選（勾勾放角落又不壓到內容），任何「選中狀態要醒目、但卡片外形要乾淨」的地方。",
+      "tags": [
+        "卡片",
+        "選取",
+        "打勾",
+        "border-shape",
+        "CSS"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "自動播放",
+        "拖曳"
+      ],
+      "source": "Instagram Reel：ariakitjs〈How far can modern CSS go with one corner〉",
+      "hue": 222,
+      "addedAt": "2026-12-15",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "cd-03"
     }
   ]
 }
