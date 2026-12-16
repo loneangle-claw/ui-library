@@ -4286,3 +4286,200 @@ html.au-lock,html.au-lock body{overflow:hidden}
 .hwx .hwbar [data-hw="auto"]{margin-left:auto}
 .hwx.thumb{pointer-events:none}
 .hwx.thumb .hwbar{display:none}
+
+/* UI-15 煙燻光學玻璃元件組 */
+.zgx{display:block;position:relative;text-align:left;border-radius:10px;overflow:hidden;background:#0f1013;-webkit-user-select:none;user-select:none;--zgsans:-apple-system,"SF Pro Display","Helvetica Neue",Inter,Arial,sans-serif;--zgmono:ui-monospace,"SF Mono",Menlo,"JetBrains Mono",monospace}
+.pv.big .zgx{width:440px;max-width:100%;margin:0 auto;box-shadow:0 26px 50px -14px rgba(0,0,0,.6)}
+.zgx .zgst{position:relative;overflow:hidden}
+.zgx .zgpg{position:absolute;left:50%;top:0;width:390px;height:760px;margin-left:-195px;transform-origin:50% 0;transform:scale(var(--s,1));background:radial-gradient(110% 55% at 50% 30%,#17181c,#0f1013 70%);font-family:var(--zgsans);overflow:hidden;color:#f2f2f4}
+.zgx button{font-family:var(--zgsans);-webkit-tap-highlight-color:transparent;border:0;background:none;color:inherit;padding:0;cursor:pointer}
+.zgx .zgtop{position:absolute;left:0;right:0;top:0;height:96px}
+.zgx .zgdash2{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.zgx .zgdash2 i{width:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.14);cursor:pointer;transition:background .3s}
+.zgx .zgdash2 i.on{background:#f4f4f6}
+.zgx .zgttl{position:absolute;left:44px;right:44px;top:42px;margin:0;text-align:center;font:700 25px/1.1 var(--zgsans);letter-spacing:-.025em;color:#fafafa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zgx .zgback{position:absolute;left:12px;top:40px;width:32px;height:34px;color:#e8e8ea;padding:7px 10px}
+.zgx .zgback svg{width:12px;height:20px;display:block}
+.zgx .zgstage{position:absolute;left:0;right:0;top:96px;height:344px}
+.zgx .zgsc{position:absolute;left:0;top:0;width:390px;height:344px}
+.zgx .zgcv{position:absolute;left:0;top:0;width:390px;height:344px;pointer-events:none}
+.zgx .zglayer{position:absolute;left:0;top:0;width:325px;height:287px;transform:scale(1.2);transform-origin:0 0}
+.zgx .zglayer.in{animation:zgin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes zgin{from{opacity:0;transform:translateY(8px) scale(1.17)}}
+.zgx .zgc{position:absolute;inset:0}
+.zgx .zgab{position:absolute;left:0;top:0;will-change:transform,opacity}
+.zgx svg{display:block}
+/* 1 Swipe Delete Row */
+.zgx .zgrow{width:250px;height:54px;touch-action:none;cursor:grab}
+.zgx .zgrow .zgdot{position:absolute;left:18px;top:24px;width:7px;height:7px;border-radius:50%;background:#8b8ff8;box-shadow:0 0 6px rgba(139,143,248,.7)}
+.zgx .zgrow b{position:absolute;left:33px;top:13px;font:600 11.5px/1 var(--zgsans);color:#f4f4f6;white-space:nowrap}
+.zgx .zgrow small{position:absolute;left:33px;top:29px;font:400 9.5px/1 var(--zgsans);color:#9a9ca4;white-space:nowrap}
+.zgx .zgrow em{position:absolute;right:20px;top:20px;font:500 9.5px/1 var(--zgsans);font-style:normal;color:#7b7d85}
+.zgx .zgtrash{width:54px;height:54px;display:grid;place-items:center;color:#fff}
+.zgx .zgtrash svg{width:20px;height:20px}
+.zgx .zgdel{width:170px;height:46px;display:flex;align-items:center;justify-content:center;gap:8px}
+.zgx .zgdel b{font:600 12px/1 var(--zgsans);color:#fff}
+.zgx .zgdel button{font:500 10.5px/1 var(--zgsans);color:#ffd3dc;padding:6px 2px}
+/* 2 Date Range Picker */
+.zgx .zgdpill{width:184px;height:52px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;font:600 13px/1 var(--zgsans);color:#eceef4}
+.zgx .zgdpill svg{width:17px;height:17px;color:#a5b4fc}
+.zgx .zgcal{width:304px;height:116px}
+.zgx .zgch{position:absolute;left:22px;right:22px;top:16px;display:flex;justify-content:space-between;align-items:baseline}
+.zgx .zgch b{font:600 11.5px/1 var(--zgsans);color:#f2f2f6}
+.zgx .zgch em{font:600 10px/1 var(--zgsans);font-style:normal;color:#8b93fa}
+.zgx .zgwk{position:absolute;left:0;right:0;top:42px;height:10px}
+.zgx .zgwk i{position:absolute;width:32px;text-align:center;font:500 8.5px/1 var(--zgsans);font-style:normal;color:#80838c}
+.zgx .zgwk i:nth-child(1){left:25px}.zgx .zgwk i:nth-child(2){left:62px}.zgx .zgwk i:nth-child(3){left:99px}.zgx .zgwk i:nth-child(4){left:136px}.zgx .zgwk i:nth-child(5){left:173px}.zgx .zgwk i:nth-child(6){left:210px}.zgx .zgwk i:nth-child(7){left:247px}
+.zgx .zgdays{position:absolute;left:0;right:0;top:62px;height:32px}
+.zgx .zgdays button{position:absolute;top:0;width:32px;height:32px;border-radius:50%;font:500 12px/32px var(--zgsans);color:#d9dbe2;text-align:center;transition:color .2s}
+.zgx .zgdays button.on{color:#fff;font-weight:600}
+.zgx .zgsel{position:absolute;left:0;top:0;height:32px;border-radius:16px;background:linear-gradient(180deg,#7c80fa,#5b5ef0);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(150,155,255,.35),0 4px 12px -2px rgba(91,94,240,.55);transition:opacity .2s}
+.zgx .zgbadge{width:84px;height:30px;display:grid;place-items:center;font:600 10.5px/1 var(--zgsans);color:#e9eaf2;cursor:pointer}
+.zgx .zgok{width:204px;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 12.5px/1 var(--zgsans);color:#fff;cursor:pointer}
+.zgx .zgok svg,.zgx .zgapp svg,.zgx .zgdone svg{width:16px;height:16px}
+/* 3 Avatar Stack */
+.zgx .zgface{width:50px;height:50px;display:grid;place-items:center;cursor:pointer}
+.zgx .zgface i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--zgsans);font-style:normal;color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.12)}
+.zgx .f0 i{background:radial-gradient(90% 80% at 35% 25%,#9fa2ff,#5b5ef0 70%)}
+.zgx .f1 i{background:radial-gradient(90% 80% at 35% 25%,#7dd8ff,#1e9ee6 70%)}
+.zgx .f2 i{background:radial-gradient(90% 80% at 35% 25%,#ffd36b,#f09a12 70%)}
+.zgx .f3 i{background:radial-gradient(90% 80% at 35% 25%,#6ff0b5,#19b675 70%)}
+.zgx .zgplus{width:40px;height:40px;display:grid;place-items:center;color:#e8e8ec;cursor:pointer}
+.zgx .zgplus svg{width:16px;height:16px}
+.zgx .zgcap{font:600 10.5px/1 var(--zgsans);color:#5cc8fb;white-space:nowrap}
+.zgx .zgcap.zgg{color:#4ade9a}
+.zgx .zgnm{font:500 9.5px/1 var(--zgsans);color:#9b9ea6}
+/* 4 Inline Format Bar */
+.zgx .zgtools{width:248px;height:52px;display:flex;align-items:center;justify-content:center;gap:4px}
+.zgx .zgtools button{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#e9e9ee;font-size:15px;transition:background .2s}
+.zgx .zgtools button.on{background:rgba(255,255,255,.1)}
+.zgx .zgb{font-weight:800!important}.zgx .zgi{font:italic 500 16px/1 Georgia,"Times New Roman",serif!important}.zgx .zgu{text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.zgx .zgsep{width:1px;height:20px;background:rgba(255,255,255,.14);margin:0 4px}
+.zgx .zglk{color:#c084fc!important}.zgx .zglk svg{width:17px;height:17px}
+.zgx .zgai{width:44px!important;font:700 11.5px/1 var(--zgsans)!important;color:#5cc8fb!important}
+.zgx .zgurl{width:248px;height:52px;display:flex;align-items:center;padding-left:22px;box-sizing:border-box;font:500 11.5px/1 var(--zgmono);white-space:nowrap}
+.zgx .zgpre{color:#7b7e87}.zgx .zgtyp{color:#f3f3f6}
+.zgx .zgcar{display:inline-block;width:2px;height:16px;margin-left:1px;background:#c084fc;animation:zgbl 1s steps(2,start) infinite}
+@keyframes zgbl{to{visibility:hidden}}
+.zgx .zgring{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 21px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);box-sizing:border-box}
+.zgx .zgring::after{content:"";position:absolute;left:2.5px;top:2.5px;width:5px;height:5px;border-radius:50%;background:#fff}
+.zgx .zgorb{width:48px;height:48px;display:grid;place-items:center;color:#d8b4fe;cursor:pointer}
+.zgx .zgorb svg{width:18px;height:18px}
+.zgx .zgapp{width:196px;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 13px/1 var(--zgsans);color:#fff;cursor:pointer}
+.zgx .zgchip{padding:5px 10px;border-radius:5px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);font:700 11.5px/1 var(--zgsans);color:#e3e3e8;white-space:nowrap;transition:color .3s}
+.zgx .zgchip.bd{font-weight:800}
+.zgx .zgchip.lk{color:#d9c5ff;text-decoration:underline;text-decoration-color:#a78bfa;text-decoration-thickness:1.5px;text-underline-offset:3px}
+/* 5 Checkout Stepper */
+.zgx .zgnode{width:56px;height:56px;display:grid;place-items:center;cursor:pointer;color:#c9cbd2}
+.zgx .zgnode b{font:600 13px/1 var(--zgsans)}
+.zgx .zgnode svg{width:18px;height:18px;color:#fff;display:none}
+.zgx .zgnode.dn b{display:none}.zgx .zgnode.dn svg{display:block}
+.zgx .zgnode.cur b{color:#fff}
+.zgx .zgdash{height:0;border-top:1.5px dashed rgba(255,255,255,.22)}
+.zgx .zglab{font:500 10.5px/1 var(--zgsans);color:#8b8e96}
+.zgx .zglab.zgg{color:#34d399;font-weight:600}.zgx .zglab.zgw{color:#ececf0}
+.zgx .zgdone{width:249px;height:56px;display:flex;align-items:center;justify-content:center;gap:9px;font:600 13.5px/1 var(--zgsans);color:#fff;cursor:pointer}
+/* 6 Password Field */
+.zgx .zgin{width:297px;height:55px;display:flex;align-items:center;padding:0 16px 0 20px;box-sizing:border-box;border-radius:28px;overflow:hidden;cursor:text}
+.zgx .zglock{width:18px;height:18px;color:#9a9ca4;flex:none;margin-right:14px}
+.zgx .zgph{position:absolute;left:52px;font:400 12.5px/1 var(--zgsans);color:#80838b}
+.zgx .zgdots{font:700 13px/1 var(--zgsans);color:#f2f2f6;letter-spacing:4.5px;white-space:nowrap}
+.zgx .zgclear{display:none;font:700 13px/1 var(--zgmono);color:#7dd3fc;letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 8px rgba(56,189,248,.45)}
+.zgx .zgin.rev .zgdots{display:none}.zgx .zgin.rev .zgclear{display:inline}
+.zgx .zgin .zgcar{background:#34d399;height:18px;margin-left:2px}
+.zgx .zgeye{margin-left:auto;width:32px;height:32px;display:grid;place-items:center;color:#c8cad1;position:relative;z-index:2}
+.zgx .zgeye svg{width:19px;height:19px}
+.zgx .zgwave{position:absolute;left:calc(100% - 32px);top:50%;width:100px;height:100px;border-radius:50%;border:1.5px solid rgba(125,211,252,.85);box-sizing:border-box;background:radial-gradient(circle,rgba(56,189,248,.14),transparent 70%);pointer-events:none;opacity:0}
+.zgx .zgstr{padding:0;font:700 10.5px/1 var(--zgsans);color:#ecfff6;white-space:nowrap}
+/* 7 Quantity Counter */
+.zgx .zgtl{font:500 11.5px/1 var(--zgsans);color:#a3a5ad;white-space:nowrap}
+.zgx .zgpill{height:60px;width:192px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;box-sizing:border-box;border-radius:30px;overflow:hidden}
+.zgx .zgwarm{position:absolute;top:-10%;width:48%;height:120%;border-radius:50%;background:radial-gradient(closest-side,rgba(251,146,60,.55),rgba(234,88,12,.18) 60%,transparent);pointer-events:none;opacity:0}
+.zgx .zgpill button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#e6e6ea;position:relative;z-index:1;transition:transform .15s}
+.zgx .zgpill button svg{width:17px;height:17px}
+.zgx .zgpl{color:#fb923c!important}
+.zgx .zgpill button.hot{transform:scale(1.12)}
+.zgx .zgnum{position:relative;width:40px;height:40px;overflow:hidden;z-index:1}
+.zgx .zgnum b{position:absolute;inset:0;text-align:center;font:700 26px/40px var(--zgsans);color:#fff}
+.zgx .zgnum b.in{animation:zgnin .32s cubic-bezier(.2,.8,.2,1)}.zgx .zgnum b.out{animation:zgnout .32s forwards}
+.zgx .zgnum b.in2{animation:zgnin2 .32s cubic-bezier(.2,.8,.2,1)}.zgx .zgnum b.out2{animation:zgnout2 .32s forwards}
+@keyframes zgnin{from{transform:translateY(100%);opacity:0}}@keyframes zgnout{to{transform:translateY(-100%);opacity:0}}
+@keyframes zgnin2{from{transform:translateY(-100%);opacity:0}}@keyframes zgnout2{to{transform:translateY(100%);opacity:0}}
+.zgx .zgbead{width:42px;height:42px;display:grid;place-items:center;font:700 11.5px/1 var(--zgsans);color:#fdba74}
+.zgx .zgbead.neg{color:#d4d4d8}
+.zgx .zgsum{font:700 12.5px/1 var(--zgsans);color:#fb923c;white-space:nowrap}
+/* 8 Pagination Pill */
+.zgx .zgbar{width:294px;height:54px;display:flex;align-items:center;justify-content:center;z-index:2}
+.zgx .zgbar button{height:40px;display:grid;place-items:center;color:#b9bcc4;font:500 12.5px/1 var(--zgsans)}
+.zgx .zgch2{width:26px}.zgx .zgch2 svg{width:15px;height:15px}
+.zgx .zgn{width:46.2px;transition:color .2s}
+.zgx .zgn.on{color:#fff;font-weight:700}
+.zgx .zglens{height:40px;border-radius:20px;box-shadow:inset 0 0 0 1.2px rgba(147,197,253,.55),inset 0 1px 0 rgba(255,255,255,.25);pointer-events:none;z-index:1}
+.zgx .zgtip{width:96px;height:30px;display:grid;place-items:center;font:600 10.5px/1 var(--zgsans);color:#eef0f5;white-space:nowrap}
+.zgx .zgshow{font:500 10.5px/1 var(--zgsans);color:#8a8d95;white-space:nowrap}
+/* 9 Hover Profile Card */
+.zgx .zgcard{width:272px;height:114px;box-sizing:border-box;padding:16px 16px 0}
+.zgx .zgct1{display:flex;align-items:center;gap:11px}
+.zgx .zgbig{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px/1 var(--zgsans);font-style:normal;color:#fff;background:radial-gradient(90% 80% at 35% 25%,#c4b5fd,#7c5cf0 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(255,255,255,.12)}
+.zgx .zgct1 b{display:block;font:600 12.5px/1 var(--zgsans);color:#f6f6f8}
+.zgx .zgct1 small{display:block;margin-top:5px;font:400 10px/1 var(--zgsans);color:#9b9ea6}
+.zgx .zgfol{margin-left:auto;height:26px;padding:0 12px;border-radius:13px;font:600 10.5px/1 var(--zgsans)!important;color:#fff!important;background:linear-gradient(180deg,#9f84fb,#7656ee)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(196,181,253,.3);white-space:nowrap;transition:background .25s}
+.zgx .zgfol.on{background:linear-gradient(180deg,#3ddc97,#16a96a)!important}
+.zgx .zgcard hr{margin:13px 0 11px;border:0;height:1px;background:rgba(255,255,255,.07)}
+.zgx .zgct2{display:flex;justify-content:space-between;font:400 10.5px/1 var(--zgsans);color:#a3a6ae}
+.zgx .zgct2 b{color:#f1f1f4;font-weight:600}
+.zgx .zgct2 em{font-style:normal;font-weight:700;color:#a78bfa}
+.zgx .zgmen{width:134px;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.zgx .zgmen i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 9px/1 var(--zgsans);font-style:normal;color:#fff;background:radial-gradient(90% 80% at 35% 25%,#c4b5fd,#7c5cf0 70%)}
+.zgx .zgmen span{font:600 12.5px/1 var(--zgsans);color:#f4f4f6;white-space:nowrap}
+/* 成功時冒出的玻璃小泡 */
+.zgx .zgbub{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75) 0 14%,transparent 30%),radial-gradient(circle,color-mix(in srgb,var(--bc) 35%,transparent),rgba(20,22,28,.6));box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 2px 4px rgba(0,0,0,.4);animation:zgbub 1.4s cubic-bezier(.2,.7,.3,1) both;transform:translate(-50%,-50%)}
+@keyframes zgbub{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}15%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,calc(-50% - 26px)) scale(.85)}}
+/* 沒有 WebGL 時的退路：DOM 自己畫玻璃底 */
+.zgx.nogl .zgrow,.zgx.nogl .zgdpill,.zgx.nogl .zgcal,.zgx.nogl .zgtools,.zgx.nogl .zgurl,.zgx.nogl .zgin,.zgx.nogl .zgpill,.zgx.nogl .zgbar,.zgx.nogl .zgcard,.zgx.nogl .zgmen,.zgx.nogl .zgnode,.zgx.nogl .zgplus,.zgx.nogl .zgface,.zgx.nogl .zgbadge,.zgx.nogl .zgtip{background:linear-gradient(180deg,#26282f,#18191e);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(255,255,255,.06),0 8px 16px -6px rgba(0,0,0,.6);border-radius:999px}
+.zgx.nogl .zgcal,.zgx.nogl .zgcard{border-radius:22px}
+.zgx.nogl .zgdel{background:#c9284a;border-radius:23px}.zgx.nogl .zgok{background:#5e5ef0;border-radius:24px}.zgx.nogl .zgapp{background:#7845e6;border-radius:26px}.zgx.nogl .zgdone,.zgx.nogl .zgstr{background:#29b07d;border-radius:28px;padding:6px 12px}
+/* 程式碼面板 */
+.zgx .zgcode{position:absolute;left:8px;right:8px;top:448px;height:298px;border-radius:18px;background:#141519;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 14px 26px -10px rgba(0,0,0,.6);overflow:hidden;--zc:#818cf8}
+.zgx .zgchd{height:40px;display:flex;align-items:center;padding:0 16px;gap:6px;border-bottom:1px solid rgba(255,255,255,.045)}
+.zgx .zgtl3{display:flex;gap:5px;margin-right:6px}
+.zgx .zgtl3 i{width:8px;height:8px;border-radius:50%;background:#ff5f57}.zgx .zgtl3 i+i{background:#febc2e}.zgx .zgtl3 i+i+i{background:#28c840}
+.zgx .zgfd{width:6px;height:6px;border-radius:50%;background:var(--zc);box-shadow:0 0 5px var(--zc)}
+.zgx .zgfname{font:500 11.5px/1 var(--zgmono);color:#d8d9de}
+.zgx .zgchd em{margin-left:auto;font:400 9.5px/1 var(--zgmono);color:#4a4c53;font-style:normal}
+.zgx .zglines{padding:12px 0;overflow:hidden}
+.zgx .zgln{display:flex;height:20px;align-items:center;font:400 8.9px/1 var(--zgmono);color:#cfd1d7;white-space:pre;position:relative;padding-left:12px;min-width:max-content;transition:background .35s}
+.zgx .zgln::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2.5px;background:transparent;transition:background .35s,opacity .35s}
+.zgx .zgln em{width:20px;flex:none;color:#3c3e44;font-style:normal;font-size:8.5px;transition:color .35s}
+.zgx .zgln.hb{background:rgba(255,255,255,.028)}
+.zgx .zgln.hb::before{background:var(--zc);opacity:.55}
+.zgx .zgcode.act .zgln.hb{background:color-mix(in srgb,var(--zc) 11%,transparent)}
+.zgx .zgcode.act .zgln.hb::before{opacity:1}
+.zgx .zgcode.act .zgln.hb em{color:#c7c9cf}
+.zgx .zgcm{color:#5d616a;font-style:italic}.zgx .zgsq{color:#9fd99a}.zgx .zgkey{color:#c3a6f7}.zgx .zgnu{color:#f0b46b}.zgx .zgfn{color:#7fb2ff}
+/* 總覽 */
+.zgx .zgall{position:absolute;left:0;right:0;top:96px;bottom:0;display:none}
+.zgx.all .zgall{display:block}
+.zgx.all .zgstage,.zgx.all .zgcode{display:none}
+.zgx .zggrid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px}
+.zgx .zgcell{position:relative;height:170px;overflow:hidden;cursor:pointer;border-radius:14px;transition:background .2s}
+.zgx .zgcell:hover{background:rgba(255,255,255,.03)}
+.zgx .zgmini{position:absolute;left:50%;top:50%;width:325px;height:287px;margin:-143.5px 0 0 -162.5px;transform:scale(.42);pointer-events:none}
+.zgx .zgmini canvas{position:absolute;left:0;top:0;width:325px;height:287px}
+.zgx .zgml{position:absolute;inset:0}
+.zgx .zgml .zgcar{animation:none}
+.zgx .zgfoot{margin:28px 0 0;text-align:center;font:400 15px/1 var(--zgsans);color:#8a8c93}
+.zgx .zgfoot b{color:#fff;font-weight:800;letter-spacing:.04em}
+/* 觸控指示：白環＋白點 */
+.zgx .zgtap{position:absolute;left:0;top:0;z-index:50;pointer-events:none;opacity:0;transition:opacity .25s,transform .5s cubic-bezier(.3,.7,.3,1)}
+.zgx .zgtap.dn{transition:opacity .25s}
+.zgx .zgtap.on{opacity:1}
+.zgx .zgtap i{position:absolute;width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.8);box-sizing:border-box;transition:transform .12s,background .12s}
+.zgx .zgtap i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff}
+.zgx .zgtap.dn i{transform:scale(.8);background:rgba(255,255,255,.22)}
+.zgx .zgbarx{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#17181b;font:500 12px/1.3 var(--font-mono)}
+.zgx .zgbarx button{min-height:32px;padding:0 10px;border-radius:7px;background:#2a2b30;color:#ececf0;font:inherit}
+.zgx .zgbarx button.on{background:#6366f1;color:#fff}
+.zgx .zgbarx [data-zg="auto"]{margin-left:auto}
+.zgx.thumb{pointer-events:none}
+.zgx.thumb .zgbarx{display:none}
