@@ -4728,6 +4728,35 @@
       "star": false,
       "note": "",
       "preview": "ui-15"
+    },
+    {
+      "id": "db-10",
+      "code": "DB-10",
+      "category": "儀表板",
+      "name": "梅紫經紀公司後台（白色黏合頁籤）",
+      "en": "Plum Agency Dashboard with Fused Sidebar Tab",
+      "desc": "深梅紫星點背景＋玻璃卡片的房仲後台；選中項是一塊和白色工具軌黏成一體的白頁籤，載入時光帶升起落成頁籤，四頁（總覽、財務、收件匣、行事曆）都有數字與圖表進場動畫。",
+      "spec": "這是什麼：一個房仲經紀公司後台（agency control centre），深梅紫星點背景、半透明玻璃卡片、粉紅主色。最大特色是左側欄：深色面板右邊貼著一條白色工具軌，選中項是一塊白色頁籤，用內凹圓角和白色工具軌黏成一體（像從工具軌長出來）。原片示範載入動畫、點 Money 展開子選單進 Finance、再切到 Inbox、Calendar、回 Overview，數字、圖表跟著跑進場動畫。\n設計尺寸 1180×640，整塊以 --s 等比縮放（手機整頁縮小、不重排，另有「放大」鈕可左右拖曳看細節）。字體：介面 Outfit（400–700）；大標題、問候語、大金額、月份用窄版高反差襯線 Instrument Serif（400）。\n背景：linear-gradient(#2b0f23 → #1e0a19 58% → #170713)，上方中間與右上各一團梅紅色徑向光暈 rgba(170,62,128,.34)／rgba(150,50,115,.2)，散佈約 70 顆 1px 的淡粉白星點（透明度 .18–.55）。\n側邊欄（left 20、top 15、寬 240，往下超出畫面）：面板圓角 28，linear-gradient(#52203f → #3b162f 45% → #2a0f22)，1px 粉白 16% 內框＋頂部 1px 亮線＋大陰影。\n- 頂部品牌：36px 圓形梅紅漸層 logo（拱門圖示）、名稱 13px 粗體、副標「Agency control centre」9px 淡紫灰、右側 22px 圓形「‹」收合鈕。\n- 搜尋框：156×34、圓角 12、黑 24% 底、內框、放大鏡、「Search everything」、⌘K 小鍵帽。\n- 白色工具軌：面板右側 52px 寬，#fdf6fa，上方圓角 22；頂端一顆 32px 洋紅漸層方鈕（#d9509f → #a82a78、資料夾＋號圖示、粉色光暈），下面 3 顆 32px 淡粉方鈕（#f4e5ed、深梅紫圖示，間距 42）。這 3 顆依頁面替換：Overview＝＋、✦、下載；Money 系列＝$、＋、下載；Inbox＝傳送、圖釘、封存；Calendar＝＋、標靶、格狀；其他＝＋、篩選、下載。替換時舊的依序縮小淡出（.16s），新的依序彈出（scale .55→1、回彈曲線，每顆間隔 55ms）。\n- 選單項目：寬 158、高 32、圓角 12、間距 41.4，玻璃凸起感：linear-gradient(白 9% → 白 3.5%)＋頂部 1px 白 9% 內光＋1px 白 5% 內框＋下方陰影。14px 線條圖示＋12px 字重 500 文字；右側 15px 琥珀色圓形數字徽章（#ffc06a → #f0962c、深棕字）；有子選單的再加一個 ▾（展開時轉 180°）。項目依序：Overview、Calendar 5、Inbox 3、People 1 ▾、Moderation 6、Money 2 ▾、Workspace 4 ▾、System ▾。\n- 白色選中頁籤：從項目左緣（x 37）一路伸進工具軌，高 34、左側圓角 12、右側直角；上下各用一個 14×14 的內凹圓角（radial-gradient(circle at 0 0 / 0 100%, transparent 13.6px, #fdf6fa 14.2px)）把頁籤和工具軌接起來，深色面板在頁籤上下也跟著被「挖」成圓角。選中項文字變深梅紫 #2b0c22、字重 600，徽章變黑底白字。換頁時頁籤用兩個彈簧（上緣、下緣各一個）移動：前進方向那一緣 k=560 快、後緣 k=260 慢，阻尼比 .85，所以頁籤會先被拉長蓋過中間的項目再收回，像液體。\n- 子選單（Money：Finance、Billing、Reports；People：Agents、Clients；Workspace：Listings、Documents；System：Settings、Integrations）：點父項時高度 0→N×27（.4s），下面所有項目一起往下推（top 過渡 .4s cubic-bezier(.3,.8,.2,1)）；子項 10.5px，左邊一條 1px 細直線串起 5px 小圓點，子項依序淡入下移；選中子項有黑 28% 底塊＋粉紅發光圓點 #f392cf。點父項＝展開並進入第一個子頁（Money → Finance），白頁籤停在父項；在同一組內再點父項則收合。\n載入動畫（原片開頭，約 1.8 秒，可按「重播載入」）：①面板用 clip-path 由下往上揭開（inset(100%→0) .64s cubic-bezier(.3,.7,.2,1)）；②同時一道粉白發光光帶（粉→白漸層膠囊、blur 4px、粉色 26px 光暈）貼著揭開的邊緣往上走，停在選中項的位置；③光帶淡出縮扁、白頁籤從模糊 6px 變清楚；④選單項目由下往上依序從模糊 5px 淡入（每項間隔 55ms），品牌與搜尋最後出現；⑤頂列 .5s 後淡入、頁面內容進場、工具軌圖示依序彈出。\n頂列：麵包屑「Ironwood › Money › Finance」（9.5px，目前頁白色）；中間 366×34 搜尋膠囊「Search people, clients, listings, requests…」＋⌘K；日期膠囊（綠色發光點、Thursday, December 17｜02:34 PM）；三顆 32px 圓鈕（調色盤、粉紅實心 ✦、鈴鐺帶琥珀小點）；36px 粉紅頭像「AM」。\n共通元件：卡片圓角 16、linear-gradient(rgba(44,15,37,.64) → rgba(24,8,20,.64))＋1px 粉白 7.5% 內框＋陰影；主按鈕粉紅漸層 #f8b2dc → #e47cbc、深梅紫字 #3a0f2a、粉色投影；次按鈕黑 55% 底＋白 10% 內框；分段切換與篩選膠囊選中時同樣粉紅漸層；小標籤 8.5px 字距 .12em 蜜桃色 #eaa986；上升徽章綠 #6fe2a1、下降徽章粉紅 #f4829e。\n換頁轉場：舊頁 .17s 模糊 8px＋淡出＋縮 .988；新頁每個區塊依序（每塊 45ms）從下 10px、模糊 8px 淡入；所有數字從 0 數到目標（.95s ease-out，例如 $42,500 會經過 $33,413）；面積圖用 clip-path 由左往右揭開（1.3s）；儀表弧線 stroke-dashoffset 長出、指針從 0 甩到 77%（1.5s、帶回彈）；長條由下長出（依序 45ms）；甜甜圈畫圈；本週統計橫條由左長出。\n各頁內容（照原片）：\n- Overview：蜜桃小字「THURSDAY, DECEMBER 17」、44px 襯線「Good afternoon, Andriy」、「8 things need you. 5 events today and 3 unread messages.」、右側 Calendar／＋Invite an agent。左大卡：AGENCY COMMISSION · THIS MONTH、43px 襯線 $42,500＋↘5%、「$296,300 over 8 months · All offices」、Commission／Deals 切換、＋Record a deal、分店膠囊 All offices／Podil (HQ)／Pechersk／Obolon／Left Bank（切換會依比例重算金額與圖表並重跑動畫）、面積圖（$0–$60K、May–Dec，資料到 Nov，粉色 2px 平滑曲線＋粉色漸層填色）。右卡 Monthly target：「Commission against the $55,000 goal」、半圓儀表（外圈 11 根刻度、14px 粗弧線梅紫→粉漸層到 77%、白色指針＋中心白點、襯線 77%）、綠色「↗ $12,339 ahead of pace for this date」、三格 $12.5K Still to go／$833 Needed per day／$77.5K At this pace。下排三卡 New leads 38（↗22%）、Lead conversion 18.6%、Open deals 17，各帶粉色小折線。\n- Finance：襯線標題、「Agency commission and agent payouts · December 2026」、Export CSV／Pay all due。2×2 數字卡：$42,500 Agency commission（↘5%）、$8,408 Owed to agents（2 overdue）、$5,436 Paid out、$3,239 Average commission，每張左上一顆圓形圖示。下排：Commission by month（8 根長條，最後一根粉紅漸層發光、上標 $42,500）、Who keeps what（甜甜圈 53% kept by agency）。按 Pay all due：$8,408 數到 $0、Paid out 同步加上去並出現提示。\n- Inbox：「3 unread conversations」、✓Mark all read／New message。一張大卡左右分欄：左邊搜尋、All／Unread 3／Pinned 分段、8 則對話（粉紅漸層縮寫頭像、綠色在線點、名字＋釘選圖示、預覽一行、時間、琥珀未讀數）；右邊聊天標題（頭像、Olena Koval、Online · Agent · Podil (HQ)、電話／琥珀圖釘／個人三顆圓鈕）、「Today」分隔、自己發的粉紅泡泡、對方的半透明泡泡、底部輸入列（16px 字、可真的輸入送出）。點對話會清掉未讀、側欄 Inbox 徽章同步減少。\n- Calendar：「13 events this week across the agency」、Today／＋New event。月曆卡：‹ December 2026 ›（襯線）、Month／Week、圖例 Viewing 粉／Meeting 琥珀／Signing 紫／Call 綠／Payout 紅／Training 黃綠；週一起排，格子 81×80、圓角 9、黑 17% 底；事件是 13px 高的小條（同色 22% 底＋左邊 2px 色條、時間淡一點）；今天 17 號是琥珀圓形日期＋粉色邊框，多於 3 筆顯示「+N more」。點日期選取並在右側顯示當天行程；Week 只顯示本週一列放大。右上 Today 卡（5 筆：圖示色塊、標題、時間地點、重疊小頭像），右下 This week（各類型數量橫條）。\n- 其他頁（Agents、Clients、Moderation、Billing、Reports、Listings、Documents、Settings、Integrations）：同樣標題＋三張數字卡＋最近動態列表的骨架頁。\n自動示範（照原片順序，約 22 秒循環）：載入動畫 → 游標移到 Money 點下（頁籤滑過去、子選單展開、進 Finance）→ Inbox → 點第二則對話 → Calendar → 點 18 號 → Overview → 選 Podil (HQ) → 切 Deals → 回 Money → Pay all due。游標為白色箭頭，點擊有白色擴散圓。使用者一碰就停，閒置 16 秒恢復。\n適用情境：需要「選中狀態非常明確」的後台側欄；工具軌可以放跟著頁面變的快捷動作；深色奢華品牌（房仲、精品、會員制服務）的營運後台。",
+      "tags": [
+        "深色",
+        "側邊欄",
+        "後台",
+        "進場動畫",
+        "粉紅"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "自動播放"
+      ],
+      "source": "Instagram Reel：code.xr〈Admin Dashboard V40〉",
+      "hue": 322,
+      "addedAt": "2026-12-17",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "db-10"
     }
   ]
 }
