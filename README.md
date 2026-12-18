@@ -34,6 +34,7 @@
 - lp-03（可以玩的首頁主視覺）、bg-08（互動點陣場）、sw-08（單色控制元件六件）、bt-02（著火按鈕）、bt-03（長按確認按鈕）共用 `lp03.js`（`fkHTML(mode, name)`／`initFks`，模式是 `page`／`field`／`kit`／`fire`／`hold`，點擊與拖曳自己處理）：`.fka` 是固定尺寸的設計稿（`FK_SIZE`），整層用 `--s` 縮放，放大與太小時先放大的邏輯和 db04.js 相同（`fkFit`／`fkFull`）。每格 `fkFrame` 依序跑 `fkPhys`（小卡剛體：拖曳彈簧、重力、方塊碰撞、傾斜）、`fkField`（canvas 點陣場：緩慢起伏＋以 `x._F` 為圓心的透鏡與波紋＋`x._pulse` 的脈衝，畫法點／線／網）、`fkFire`（按鈕後面的小 canvas：粒子相加後把亮度切成紅橘黃三階）。畫面狀態在 `x._S`（主題、重力、畫法、強度、密度、靜音），`fkSync` 把狀態寫回各元件；`fkDemo` 是假游標自動示範。音效用 WebAudio 的短音，預設靜音。外觀在 style.css 的 `.fkx`；字體 Manrope 在 index.html 的 Google Fonts 連結
 - db-13 的語音系統自檢頁與 mo-17 的語音光波絲帶獨立在 `db13.js`（`vcHTML(name, mode)`／`initVcs`）：光波、背景漸層與爆發時的泛光都在同一支 WebGL 片段著色器裡逐像素算（24 條絲，每條是幾個正弦波乘上高斯包絡的總和；亮芯＝高斯白芯＋兩層勞侖茲光暈，細絲＝細高斯＋淡光暈，相加後用 1−exp(−x) 壓縮），沒有 WebGL 時退回 canvas 2D 描線＋低解析度複本加 CSS blur。時間軸在 `VC.T`／`VC.OK`／`VC.BAD`，只改左側語音、右側運算、全幅爆發三組權重的目標值，實際值用指數趨近。標題、進度底線、清單是 DOM，放在設計座標的 `.vcpg` 圖層裡整層縮放：預設是精簡版面（390×430），「原比例」是照原片量的 1180×940。mo-17 用 `vcHTML(name, 'wave')` 只留光波，按鈕直接切五種狀態。離開畫面時會停掉迴圈並釋放 WebGL context。外觀在 style.css 的 `.vcx`
 - 所有底部選單示範的選中指示器都由 `place()` 的雙彈簧驅動（前緣 ω₀ 19／ζ 0.55、後緣 ω₀ 11／ζ 0.72，即 MO-01），不用 CSS transition；新的可操作預覽要同時加 `PREVIEWS` 與 `style.css` 的樣式
+- `tools/check_demos.py`：把每一筆有示範的條目開一次，抓出壞掉的（顯示成只有文字規格、JavaScript 錯誤、示範區沒有大小、畫面幾乎單色），只讀不改，輸出 JSON；每週的系統自檢排程會跑它。`CHECK_IDS=db-13,mo-17` 可只查指定幾筆
 - 改版時 `index.html` 的 `?v=N` 要一起改號
 - 版面用 `100dvh`，不用 `vh`；表單一律 16px（iOS 聚焦不放大）
 
