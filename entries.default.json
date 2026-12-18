@@ -4788,6 +4788,66 @@
       "star": false,
       "note": "",
       "preview": "nt-07"
+    },
+    {
+      "id": "md-01",
+      "code": "MD-01",
+      "category": "對話框與面板",
+      "name": "串接式多步驟彈窗",
+      "en": "Chained Multi-step Modal (Don't Stack Modals)",
+      "desc": "同一個任務不要疊四層彈窗，改成在一個視窗內串接步驟：內容滑動、高度跟著變，有 Back 和頁面指示點。",
+      "spec": "這是什麼：一支 UX 教學短片的完整重現。用同一個「新增文件」任務比較兩種做法：錯誤示範是四層彈窗往上疊（Select Document → Add Document → Attach a File → Add a Description），正確做法是「串接」：同一個視窗內一步步前進，內容左右滑動、視窗高度跟著變，底部有 Back 按鈕和頁面指示點。適合任何多步驟的建立流程：上傳／新增文件、設定精靈、結帳、邀請成員、建立專案。\n設計尺寸 420×640（直式），整塊以 --s 等比縮放。字體 Inter Tight（標題 700、內文 500–600）。背景 #f0f1f4，主文字 #111317，次文字 #6b6f78。主色藍 #1f3fd6，錯誤紅 #d6312b，正確綠 #1e8a4c。\n大標題（左上 22px）：22px 圓形圖示（紅底白 ×；正確章節換成綠底白勾，背景色 .3s 過渡）＋35px 粗體標題（字距 -.03em、行高 1.02，可兩行）＋15px 灰色副標。換章節時標題與副標由下 10px、模糊 4px 淡入（.5s cubic-bezier(.2,.8,.2,1)，副標晚 60ms）；標題多一行時只有新的那行浮現。\n彈窗共用：寬 300、白底、圓角 14，陰影 0 0 0 1px 6% 黑＋0 18px 40px -18px 35% 黑＋0 4px 12px -6px 15% 黑。標頭 46 高、左右內距 16、下方 1px #eceef1 線，標題 15px 600 字距 -.02em，右上 24px 灰圓 × 鈕（#f2f3f5）。底列：右邊藍色主按鈕（32 高、圓角 16、最小寬 82、12px 600、藍色小陰影），左邊依步驟不同：清單頁是灰色「＋ Add Document」膠囊、疊彈窗時是白底 1px #d8dbe1 框的「Cancel」、串接時是「← Back」＋頁面指示點（6px 圓點、間距 6，目前那顆 #3b3e45，其餘 #d5d8de，.3s 換色）。\n四個步驟的內容：\n- Select Document（主按鈕 Publish）：5 列檔案，每列 44 高、圓角 9、滑過底色 #f6f7f9：26×28 線條檔案圖示（頁角折角、中間依類型畫橫線／表格／棋盤格／播放鍵／圓餅），左下角實心小標籤寫副檔名（6.5px 粗體白字）；粗體檔名＋9.5px 灰色大小；右邊 14px 圓形單選鈕（選中變 4.5px 藍色粗框）。資料：Client Requirements 2.3 MB PDF 紅 #e0393e、Project Budget 847 KB XSL 綠 #1f9d55、Product Logo 655 KB PNG 藍 #1d5fd1、Product Features Demo 8.9 MB MP4 紫 #8b3fd9、User Research Data 5.4 MB PPT 紅。新增的文件加在最後一列，底色從 #e9edff 淡出 .7s。\n- Add Document（主按鈕 Add）：欄位標籤 10.5px #4b4f56；Document Type 下拉（顯示 Business＋上下箭頭）、Document Name（Client Onboarding）、Document Link（https://files.example.com/649763ecfeda.pdf），欄位 32 高、1px #dcdfe4 框、圓角 8、聚焦時藍框＋3px 淡藍光；下方藍色文字連結「📄 Attach a File」。附上檔案後連結換成淡藍底小膠囊「Client-Onboarding.pdf · 1.2 MB」。\n- Attach a File（主按鈕 Attach）：120 高虛線上傳區（1.5px #cfd3da 虛線、圓角 10），中間藍色文件圖示＋「Choose a file or drag and drop」（Choose a file 藍色粗體）＋「Maximum file size 40 MB」；選檔後底部出現 4px 藍色進度條 .85s 跑滿，上傳區變實線淡藍框 #b9c6ff、底 #f6f8ff，文字改為檔名與「Ready to attach」；下方藍色連結「＋ Add a Description」（寫過後變「✓ Edit the Description」）。\n- Add a Description（主按鈕 Save）：「Describe the File」標籤＋88 高多行輸入框。\n- 完成：綠色 42px 圓勾（從 .4 彈性放大）、「1 document published」、「Client Onboarding is now visible to your team.」，主按鈕 Done。\n錯誤示範（疊彈窗）：彈窗一層層往上疊，每層往右下偏移 32×30px（left 22+i×32、top 14+i×30），所以每層的 Cancel 位置都不同；新的一層從下 10px、縮 .96 淡入（.35s cubic-bezier(.2,.9,.3,1.1)），關閉時縮 .96 淡出。\n自動示範章節（照原片順序，約 40 秒循環）：\n1.「4 modals.」→ 四層依序疊出 →「4 modals. 1 task.」（第二行浮現）。\n2.「Cognitive effort」／「Losing track of the task flow」：每層左上角冒出 22px 黑色數字徽章 1–4（白邊、依序 .25s 彈出），最上層加 2px 藍色外框——你已經不知道自己在第幾層。\n3.「Physical effort」／「Repeated clicks. Inconsistent positions.」：標題滑到下方、整疊往上移；游標依序按每層的 Cancel，每個 Cancel 下方冒出紅色向上箭頭（2.2px 紅線＋三角箭頭，依序間隔 120ms 浮現），按過的位置用紅色點狀虛線弧線連起來（stroke-dasharray 0 6）——每次都要去找新位置。\n4.「Less visibility. Less context.」：第 2–4 層各加一層 20% 黑色暗幕（box-shadow 0 0 0 900px），越疊越暗，看不到底下的內容。\n5.「Chain, don’t stack.」／「One window. Multiple steps.」（綠勾）：疊彈窗淡出，換成一個寬 344 的單一視窗；綠色標註框住 Back 按鈕與頁面指示點，下方綠線加文字「back button」「page indicators」。接著跑完整流程：+ Add Document → Attach a File → 選檔（進度條）→ Add a Description → 打字 → Save → Attach → Add → 回清單（新文件高亮、自動選中）→ Publish → 完成 → Done。\n串接的轉場：前進時新內容從右邊滑入、舊內容往左滑出，返回反向（.45s cubic-bezier(.3,.8,.2,1)），視窗高度同時以 .45s 過渡到新內容高度；指示點的數量＝目前步驟深度。\n可操作：底部切換「疊彈窗／串接／自動示範」。疊彈窗模式可以一層層打開、Cancel／× 關最上層；串接模式可以真的選檔案、輸入名稱和描述（16px 輸入以 scale .72 顯示，避免 iPhone 自動放大）、Back 返回、Add 後回清單、Publish 發布；沒選檔就按 Publish 時視窗左右搖晃提示。使用者一觸碰就停止示範，閒置 16 秒後恢復。",
+      "tags": [
+        "彈窗",
+        "多步驟",
+        "UX 教學",
+        "Back 按鈕",
+        "頁面指示點"
+      ],
+      "platform": [
+        "桌面",
+        "手機"
+      ],
+      "interact": [
+        "自動播放"
+      ],
+      "source": "Instagram Reel・ux_movement（UX Movement）〈Four modals, one task〉",
+      "hue": 228,
+      "addedAt": "2026-12-18",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "md-01"
+    },
+    {
+      "id": "db-11",
+      "code": "DB-11",
+      "category": "儀表板",
+      "name": "可自訂版面的醫院儀表板",
+      "en": "Customizable Hospital Dashboard (Drag Widgets)",
+      "desc": "每位醫生排自己的首頁：小工具拖曳換位、其他自動讓位吸附格線，另有病人流程拖曳、床位指派、AI 人力調度頁。",
+      "spec": "這是什麼：醫院儀表板，主打「每位醫生排自己的首頁」。首頁小工具都能抓起來拖曳換位置，其他小工具即時讓位、放開吸附回格線，Reset layout 一鍵還原。另外三個頁面也能操作：Patient Flow 把病人卡拖到下一階段、Bed Management 點空床指派病人、Staff 套用 AI 建議（護理師頭像從內科飛到急診）。適合給不同角色各自調整版面的後台：醫療、營運監控、客服、交易看板。\n設計尺寸 1240×760，整塊以 --s 等比縮放（手機可按「放大」左右拖曳看細節）。字體 Inter Tight 500（標題字距 -.03em）。白底，主文字 #15171b，次文字 #6b7079，主色藍 #1f5fe0。\n外框：左側 200px 側欄 #f7f7f8（右邊 1px #eeeff1 線）：「Medical Center」19px、32 高白色搜尋框（Search… ＋ ⌘K 鍵帽）、7 個 34 高項目（Home、Patient Flow、Bed Management、Staff、AI Assistant、Compliance、Settings；15px 線條圖示＋12px 字），選中＝黑底 #121317 白字、圓角 8。頂列 64 高（下方 1px 線）：← 返回、分隔線、麵包屑「⌂ Home › 頁名」（頁名切換時由左 4px 淡入）；右邊「↻ Reset layout」白鈕（只在首頁出現；版面被改過時變藍框藍字＋4px 淡藍光提示可還原）、藍色「＋ New Project」（36 高、圓角 7）、鈴鐺、30px 深色漸層頭像 AL＋「Alexander ⌄」。\n首頁格線：left 220、寬 1000、4 欄、間距 12。小工具：\n- Welcome（固定不能拖，1 欄、116 高、無底無框）：「Welcome, Dr. Morgan」19px＋「Thursday, August 13, 2026」。\n- 三張數字卡（各 1 欄、116 高）：左上 24px 淡色圓角方塊圖示、名稱 11.5px、下方小變化文字、右上 19px 大數字；底部是 120×6 的點陣長條圖（點半徑 1.9，亮點用卡片色、暗點 #e9ebef，高度依波形起伏）。Total Patients 1,284（綠 #14a07a、▲8.4% vs yesterday）、Bed Occupancy 87%（墨綠 #255c63、42 available）、Avg. Wait 24 hr（黃 #b8a210、▲12% vs yesterday）。\n- Lumen AI Clinical Engine（4 欄、176 高）：左邊 canvas 粒子球——420 個點以黃金角螺旋分佈在球面，9 秒自轉一圈、傾斜 .35rad，點的大小與透明度依深度（前面大而深、後面小而淡），每 3 個點拉一條細線收束到左下方一點，像資料匯流；中間 26px 數字「87% Bed Occupancy | 42 Free」「24m Avg. Wait Time」，數字左邊是 30×32 黑色細橫紋方塊；右上 300×56 的 AI Recommendation 卡（藍色漸層 #2f5bd8→#7c95ea→#c9d2f6、左邊 26px 紫色發光圓球持續變色、「Reallocate 2 nurses to Emergency Dept.」、白色 Apply 鈕；按下變綠色漸層＋「✓ Applied」）；右下 LIVE：灰色細波形（1px 長條上下伸縮）＋紅灰方塊（紅色閃爍）。\n- Staff Coverage（2 欄、210 高）：94%、▲0.4% vs yesterday；四條 16 高圓角長條（Emergency 88、ICU 98、Surgery 87、Medicine 98）：底是 -55° 黑色細斜線紋，藍色漸層填滿到百分比（內有淡色數字），末端一根黑色細指針加小圓點；數值改變時寬度與指針 .8s 滑動。\n- Critical Alerts（2 欄、210 高，右上 View All ›）：66 高彩色警示卡，Critical 橘紅漸層「ICU Staffing／2 nurses below」、Warning 黃色「Surgery Beds／3 beds left tonight」、Notice 灰色；左邊 26px 半透明白方塊圖示、右上半透明白色 Resolve 鈕、右下時間；Resolve 後該卡高度收成 0 淡出，全部處理完顯示綠色「✓ All clear」。\n拖曳小工具（重點）：滑鼠按住移動 5px 開始拖；觸控長按 0.2 秒開始（拖曳中阻止頁面捲動）。被拖的小工具浮起：放大 1.025、旋轉 -.6°、大陰影＋1px 淡藍框，跟著指標移動；原本的位置留一個佔位格（#f5f6f8 底＋淡灰骨架紋路，位置與大小 .3s 過渡）。插入點＝離被拖小工具中心最近的格位；其他小工具以 .45s cubic-bezier(.2,.9,.3,1) 同時滑到新位置（left／top／width／height 一起動）。排版規則：照順序一列列排，一列放不下就換列，列高取該列最高者；某一列沒排滿時最後一個小工具自動撐滿剩下的寬度（例如半寬卡單獨一列就變全寬）。放開時吸附到佔位格，落地有一下彈性回縮（.45s）。拖過之後 Reset layout 變藍提示，按下全部滑回預設順序。原片只示範換位置，不能改大小。\nPatient Flow 頁：標題＋「312 patients today · average wait 24 min」，四欄（每欄寬 240、間距 12）：Waiting 18（灰）、Triage 8（橘 #e5603a）、With Doctor 15（藍 #2f62d6）、Discharged 271（綠 #1b8a54），欄頭是彩色圓點＋名稱＋灰色數字。病人卡：首字母圓形頭像（7 組淡底深字配色）、粗體姓名、「52 · Fever」、時鐘＋等待時間、右下標籤 Urgent 紅／Normal 藍／Low 灰／Done 綠。資料：Waiting：Omar Haddad 52 Fever 8 min Urgent、Lena Fischer 29 Sprained ankle、Jon Park 41 Headache、Ana Silva 67 Dizziness、Tom Becker 19 Wrist pain；Triage：Ravi Nair、Sofia Rossi、Ben Carter；With Doctor：Maya Lopez、Noah Kim、Emma Brown、Liam Chen、Zara Ali；Discharged：Ella Novak、Ali Khan、Mia Weber、Lucas Moreau。卡片可拖到任一欄任一位置：拖起時出現跟手的浮起卡（輕微旋轉＋大陰影），目標欄出現淡藍虛線佔位、目標欄整欄淡藍底；放下後所有卡以 FLIP 平滑移到新位置，欄頭數字即時更新。\nBed Management 頁：「520 beds · 453 occupied · 41 available」（指派後各加減一）；病房分頁 ICU／Emergency／Surgery／Pediatrics／Medicine（選中黑底膠囊）；右上圖例 Occupied 黑、Available 綠、Cleaning 黃、Reserved 橘；6×3 床位格（ICU-01…ICU-18），每格右上狀態標籤：Occupied 白底＋頭像姓名「Day 3」、Available 淡綠框＋中間 ＋、Cleaning 淡黃底＋斜紋、Reserved 淡橘底。點 Available 的床＝指派下一位病人 Maya Lopez：該格變藍色亮卡（藍底白字、「Chest pain · just now」），統計數字與首頁的 Bed Occupancy 同步變動。\nStaff 頁：「128 on shift now · day shift ends 7:00 PM」；頂部淡藍 AI Recommendation 橫幅「Reallocate 2 nurses from Medicine to Emergency Dept.」＋Apply；六張科別卡（Emergency 88% Needs 2、ICU 98%、Surgery 87% Needs 1、Medicine 98%、Pediatrics 88%、On call），每張有人數、百分比、藍色進度條與一排首字母頭像，Emergency 有兩個虛線空位。按 Apply：TB、ID 兩顆頭像從 Medicine 依序飛到 Emergency 的空位（弧線飛行），Emergency 變 100%＋綠色「Covered」，Medicine 降到 92%，橫幅變綠色「✓ Applied」，首頁的 AI 卡與 Staff Coverage 長條同步更新。\n其他頁（AI Assistant、Compliance、Settings）為骨架畫面。換頁時舊頁淡出 .15s，新頁內容依序由下 10px 淡入。\n自動示範（約 30 秒循環）：首頁 → 把 Avg. Wait 拖到最前面 → 把 Critical Alerts 拖到 Staff Coverage 左邊 → 進 Patient Flow 把 Omar Haddad 拖到 Triage → 進 Bed Management 點 ICU-10 指派 → 進 Staff 按 Apply（頭像飛過去）→ 回首頁按 Reset layout 還原。使用者一觸碰就停止示範，閒置 16 秒後恢復。\n實作建議：真實產品要把每位使用者的順序存起來（例如 localStorage 或後端使用者設定），下次打開維持自己的版面。",
+      "tags": [
+        "儀表板",
+        "拖曳排版",
+        "小工具",
+        "醫療",
+        "看板"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "自動播放"
+      ],
+      "source": "Instagram Reel・asib469632〈Every doctor builds their own view〉",
+      "hue": 220,
+      "addedAt": "2026-12-18",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "db-11"
     }
   ]
 }
