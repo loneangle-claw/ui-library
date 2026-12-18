@@ -472,6 +472,7 @@ function previewHTML(e){
   if (e.preview === 'nt-07') return nqHTML(esc(e.name));
   if (e.preview === 'md-01') return mqHTML(esc(e.name));
   if (e.preview === 'db-11') return hqHTML(esc(e.name));
+  if (e.preview === 'db-12') return knHTML(esc(e.name));
   if (e.preview === 'dt-01') return dtHTML(esc(e.name));
   if (e.preview === 'bt-01') return btHTML(esc(e.name));
   if (e.preview === 'ln-02') return lmHTML(esc(e.name));
@@ -746,7 +747,7 @@ function render(){
   const e = route && entries.find(x => x.id === route);
   document.body.classList.toggle('in-detail', !!e);
   if (e) renderDetail(e); else renderGrid();
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs();
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns();
 }
 function copyCmd(e){
   const text = `用 UI 靈感庫的 ${e.code} ${e.name} 樣式來做`;

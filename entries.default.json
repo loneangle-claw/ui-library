@@ -4910,6 +4910,37 @@
       "star": false,
       "note": "",
       "preview": "cd-04"
+    },
+    {
+      "id": "db-12",
+      "code": "DB-12",
+      "category": "儀表板",
+      "name": "Kanbo 專案管理儀表板（AI 排衝刺）",
+      "en": "Kanbo Project Dashboard (AI Sprint Copilot, Hopping Kanban, 3D Timeline, Team Orbit)",
+      "desc": "AI Copilot 一步步排下一個衝刺：步驟逐一打勾、卡片自己跳到別欄、容量儀表升到 85%；另有 3D 落下的甘特時程與團隊工作量軌道圖。",
+      "spec": "整體：粉紫漸層底（左上蜜桃 #F6D7CF、左下薰衣草 #DCCDF2、右下淡紫）上，左側 216px 專案欄、右側白色主面板（#FBFAFC、圓角 24、陰影 0 30px 60px -30px 紫灰）。設計尺寸 1280×820。\n側欄：黑色方形標誌＋「Kanbo / Pebble Labs · Team」；半透明搜尋框（⌘K）；My tasks 7、Activity 橘點、Starred 3；PROJECTS 標題＋加號；五個專案列（色點、名稱、百分比、3px 進度條、N open），目前專案是白色浮起卡片；底部黃粉漸層「Sprint 14 wraps Friday」卡（方形吉祥物、說明、10 格進度 6 格黑、Day 6 of 10 · 68%）；使用者列 Priya Nair / Product lead。\n頂部：專案圖示（粉橘圓角方塊＋黑框手機）、麵包屑「Projects › Sprint 14 · Oct 19 – Oct 30」＋綠色 On track 膠囊、26px 粗體標題；右側白色小卡「Sprint progress 68 環 42/62 pts」「Days left 5 of 10＋2×5 點陣（黑＝已過、橘＝今天）」、鈴鐺紅點、6 人頭像疊＋「+3」、黑色 Invite 鈕。\n分頁：Board／Timeline／Team／Inbox(4 橘徽章)，選中黑字＋3px 黑底線（底線滑動 .45s）；右側工具依分頁換：Board＝All/Mine/Bugs 分段＋黑色 New task；Timeline＝3D roadmap 開關、Dependencies 開關、2 weeks/4 weeks；Team＝This week/Next week。\nCopilot 橫幅（粉紫藍漸層、圓角 20）：左邊點陣光球（球面 360 點自轉、粉紫徑向光核，執行時點雲向外散開再收回）＋「KANBO AI」標籤；「Copilot」＋狀態膠囊（紫色 Planning sprint 15… 呼吸點 → 綠色 Plan ready）＋ Run again；白色指令列「✦ Plan sprint 15 from the backlog」右側黑色 Enter 鈕（完成變 ✓）；四顆白色步驟標籤依序彈出打勾（Read 14 backlog items → Estimated 47 pts → Moved 3 tasks → Balanced 6 people，未完成時後面跟著 ••• 閃爍）；摘要逐字打出（紫色游標）。右側紫色容量卡：Sprint 15 capacity＋頭像，半圓儀表（米黃→白漸層、15px 粗、發光）0→85%，53 / 62 pts，白色 Apply plan。\nCopilot 執行時間軸（秒）：0.2/0.55/0.9/1.55 依序打勾；0.95、1.17、1.39 三張卡跳欄（Analytics events → In progress 第 1、Offline mode → In progress 第 2、Sign in with passkeys → Review 第 1）；儀表 0.85–2.55 ease-out；摘要 1.75–3.0 打字；3.1 變 Plan ready。Run again 先讓三張卡跳回原欄再重跑。\n跳卡 HOP（0.95 秒）：y [0, 6, −78, −10, 0, 0]、scaleX [1, 1.1, .92, .98, 1.12, 1]、scaleY [1, .86, 1.1, 1.02, .86, 1]、rotate [0, −2, 5, 2, −1, 0]，同時從舊位置平移到新位置（FLIP）；其他卡片 .52 秒滑到新位置；落地時兩側噴出 12 顆小灰點。\n看板四欄（各 238 寬、間距 18、圓角 18）：Backlog 淡紫、In progress 淡藍、Review 淡黃、Done 淡綠；欄頭圖示（虛線圓／進度圈／眼睛／勾）＋名稱＋白底數量＋加號與更多。卡片白色圓角 13：標籤膠囊（Design 紫、Copy 黃、iOS/Backend 藍、Android 綠、Data 橘、Bug 紅、Research 黃）、KAN 編號或優先度圓章（橘上箭頭／紅火焰）、標題 12.5px 粗、分段子任務條（完成時全綠）＋ n/m、日期膠囊（Tomorrow／Overdue 紅、Today 黃）、留言、附件、頭像疊；左上角點數小圓；「Mia is editing •••」紫色膠囊＋紫框；Onboarding carousel 卡有三支手機插圖。\nDone 欄：預設疊成一疊（pileStyle：第 i 張 y=13·i、z=−42·i、rotateX 7°、透明度 1−0.08·i、超過 3 張隱藏，透視 700px），下方 Shipped in sprint 14 卡（數字 11→24 計數、8 根綠柱彈起，今天那根深綠）；按 Fan out 攤成清單（.55 秒彈性），Shipped 卡往下淡出，按鈕變 Stack。\nTimeline：白色圓角卡內甘特圖，Oct 12–Nov 8 共 28 天（2 weeks 時只顯示 Oct 19–Nov 1 並放大），週標籤＋星期字母＋日期（週末淡、今天 26 黑圓）；左欄 Roadmap 10 tasks、Milestones、四個群組（DISCOVERY 黃、DESIGN 紫、BUILD 藍、QA & LAUNCH 綠）與任務列（完成實心勾、進行中進度環、未開始虛線圈＋負責人頭像）；任務條圓角 9、淡色底＋已完成部分深色（--p）、左端頭像、日期範圍、右端 ✓ 或 %；里程碑菱形（Design freeze、Sprint review、Beta launch）＋虛線；今天黑色直線＋Today 標籤；Dependencies 灰色直角連線可開關。進場 POSE_INTRO：opacity [0,1,1,1]、y [120,−46,−46,0]、rotateX [50,40,40,0]、rotateZ [−14,−8,−8,0]、scale [.76,.87,.87,1]（1.5 秒），任務條依序從左長出；3D roadmap 開啟時停在傾斜姿勢。\nTeam：四張 KPI（紫色 Booked this week 218h／84% of capacity／+6% vs last sprint＋白色小柱；Team capacity 257h；Over capacity 1 person Jonas +4h · rebalance?；Out this week 2 people Elif Wed–Thu · Hana Fri），Next week 換成 242h／89%、272h、0 people Everyone fits（綠勾）、1 person Leo Mon (half)。Workload 每人一列：頭像＋狀態點、姓名與狀態、M–F 五格（綠＝有排、黃＝半天）、堆疊工時條（Mobile app 2.0 #E9805E、Billing v3 #4C86E3、Meetings #D7A93B、Design system #8F6BE3、超時紅斜紋）、容量黑色刻度、右側 36/40h ＋ 4h free 或紅字 +4h over；進場時格子逐日跳出、工時條逐段長出、數字計數。Team orbit：三圈透視橢圓＋發光核心「84% BOOKED」，七個頭像依負載放在不同圈（滿載內圈）緩慢公轉、泡泡大小＝工時、外框顏色＝At capacity 紅／Busy 藍／Has room 綠，滑過暫停。Burndown：Actual 紫線＋漸層面積＋圓點、Ideal 虛線、Projected 點線、「20 pts left today」黑色標籤、綠色 11 pts ahead。\n下方程式碼視窗（深色、mac 三點、檔名、橘色進度線）跟著操作切換：Board.tsx HOP、Board.tsx pileStyle、Timeline.tsx POSE_INTRO、Team.tsx totals/bookedPct、App.tsx moveTask，目前行高亮紫邊。\n可以操作：Enter／Run again 執行 Copilot、卡片拖到別欄（放開後 HOP 跳入）、Fan out／Stack、All/Mine/Bugs 篩選、Apply plan、Timeline 三個開關、Team 週切換與軌道暫停、Inbox 通知列表。\n適用情境：專案管理／衝刺規劃工具、AI 助理自動排程的過程展示、團隊工作量與容量儀表板、需要「AI 做了什麼」逐步可視化的產品。",
+      "tags": [
+        "看板",
+        "AI 助理",
+        "甘特圖",
+        "工作量",
+        "跳躍動效"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "懸停",
+        "自動播放"
+      ],
+      "source": "Instagram Reel：buildindex.dev〈Can your team take on one more task next…〉",
+      "hue": 262,
+      "addedAt": "2026-12-19",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "db-12"
     }
   ]
 }
