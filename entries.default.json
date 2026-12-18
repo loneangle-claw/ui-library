@@ -5032,6 +5032,38 @@
       "star": false,
       "note": "",
       "preview": "db-14"
+    },
+    {
+      "id": "db-15",
+      "code": "DB-15",
+      "category": "儀表板",
+      "name": "Agenvolt AI 代理指揮台（12 頁能量流控制台）",
+      "en": "Agenvolt AI Agents Command Console (12-page energy-flow dashboard)",
+      "desc": "近黑底加單一橘色能量光的 AI 代理營運主控台：Sankey 能量流、軌道艦隊圖、插孔接線盤、可拖曳審批鏈、代理牆與燒錢環，可換 5 種強調色與深淺主題。",
+      "spec": "整體：AI 代理（Agent）營運指揮台，12 個可切換頁面＋固定外殼。設計尺寸 1280×820，桌面版型。近黑底 #0B0B0D，主區頂部有強調色暖光（兩層 radial-gradient：55%×90% 置中 20% 不透明＋右上 30%×60% 12%），整體像「黑色儀表＋橘色能量」。\n字體：大標題用窄體粗體全大寫（Archivo Narrow 700，31px，行高 1）；卡片標題同字體 13px 全大寫；內文 Inter Tight 11–12px；所有數字、眉標、標籤用等寬字 JetBrains Mono；眉標（eyebrow）8.5px、全大寫、字距 .14em、灰 #8C8C95，格式像「COMMAND · NORTHLOOP LOGISTICS · 30-DAY WINDOW」。\n色票（深色）：底 #0B0B0D；側欄 #0D0D10；卡片 linear-gradient(180deg,#17171B,#121215)、1px 邊 rgba(255,255,255,.075)、圓角 14、內上緣高光 inset 0 1px rgba(255,255,255,.035)＋外陰影 0 10px 30px rgba(0,0,0,.18)；主文字 #EDEDF1、次要 #8C8C95、更淡 #5C5C65；強調色 --ac 預設 #FF5A1F；琥珀（警示）#F2BE3D、綠 #2FD38A、紅粉 #FF5F7A。選中膠囊＝近白 #F3F3F5 底＋黑字。\n淺色主題（太陽鈕）：底 #F2F1EE、卡片白、邊 rgba(0,0,0,.085)、字 #17171B、選中膠囊改黑底白字，暖光降到 55%；所有顏色走 CSS 變數，0.4 秒過渡。\n強調色切換：頂列 5 個 10px 色點 #FF5A1F 橘、#F0384A 紅、#8B5CF6 紫、#1FC1C9 青、#3B82F6 藍；選中的放大 1.35 倍＋外圈 2px 底色＋3.3px 文字色雙環＋同色光暈。整站（線圖、儀表、Sankey、插孔、按鈕、暖光、粒子）即時換色。\n側欄（寬 200）：品牌列＝26px 圓角 8 強調色方塊（白色閃電圓圈標誌、外發光）＋「Agenvolt / Northloop Logistics」＋收合鈕。導覽分組可收合（grid-template-rows 0fr→1fr、0.35 秒，箭頭轉 180°）：Overview｜Flow（Flow、Fleet Map NEW、Routing Patch Bay NEW、Handoff Network NEW、Live Runs）｜Review 23（Review Desk 23、Approval Queue 23、Approval Chain NEW、Inbox 47 橘色膠囊徽章、Escalations、AI Chat）｜Agents（Agents、Agent Builder、Agent Templates、Guardrails & Policies NEW、Prompt Library、Evals、Models & Providers、Tools & Integrations、Knowledge Sources、Lineage Graph NEW）｜Workflows（Workflows、Workflow Builder、Schedules & Triggers NEW）｜Usage（Usage & Budgets）｜Settings。項目高 28（子項 25、左內距 32、無圖示），選中項＝白色膠囊黑字字重 600；NEW 徽章 7.5px 等寬淡灰。下方「TODAY · NORTHLOOP LOGISTICS」四行小統計（Awaiting approval 23、Inbox unread 47、Pool used 80.4%、Success 97.1%），底部固定「Client Portal (read-only) ↗」外框按鈕。\n頂列（高 52、半透明底＋12px 背景模糊、下髮線）：麵包屑「Command / Overview」（第二段白色 600）；搜尋框 30 高、最寬 370「Search agents, workflows, pages… ⌘K」（輸入即出下拉結果，可跳頁或找代理）；Ask AI 膠囊（強調色星芒＋⌘J）；鈴鐺圓鈕右上 14px 強調色數字徽章；5 色點；主題鈕；「KN」頭像。\n共通元件：頁首＝眉標＋大標題＋一行灰色說明，右側放動作鈕（強調色實心膠囊有同色 38% 光暈、外框膠囊、DEMO/DRAFT 琥珀框標籤）。KPI 列＝6 格（Awaiting approval 23 琥珀、Inbox unread 47、Tokens 15.3M、Spend / $2,000 · 80.4% $1,608 強調色、Success 97.1%、Runs 7,779），外框圓角 12 淡底。統計列＝大號等寬數字 22px＋小眉標＋說明。晶片（chip）＝24 高膠囊等寬 8.5px 大寫，選中變白底黑字並帶 ✓。分段切換（segmented）＝外框膠囊內白色選中塊。代理頭像＝方塊圓角 8 的機器人圖示，代理色 20% 混深底＋38% 內框＋外光暈，八個代理有四種眼睛與天線變化。\n八個代理（名稱、職務、色、30 天跑動、tokens、健康、花費/上限、自主等級）：Atlas 調度 #3AA6FF 1,842 3.4M 97.8% $342/$450；Nova 客服 #8F6DFF 1,586 3.1M 95.8% $340/$400（唯一超過 80% 警戒線）；Piper 追蹤 #2FD38A；Ledger 帳務 #F2BE3D；Scout 找車 #FF5FA2；Echo 語音 #22C7D6；Sage 知識 #9BE15D；Warden 合規 #FF6B81。共用池 $2,000、已用 $1,608＝80.4%。\n頁 1 Ops overview：KPI 列；左「CHARGE」半圓儀表（270° 弧、底軌 7px、值弧 7px＋11px 模糊光暈層、進場 1.3 秒從 0 畫到 80.4%、80% 處琥珀刻度），中央「POOL USED 80.4% $1,608 / $2,000」＋琥珀小標「PAST 80% WARN LINE」，點儀表跳 Usage；右「TOKEN STREAM」7 天面積線圖（強調色漸層 42%→0、內層 16%、線條 5px 模糊光暈＋1.8px 主線 1.5 秒描繪、終點圓點），右上「MONTH COST $1,608」半透明框；滑動有垂直準線＋白框圓點＋讀數卡。下排：「APPROVE NEXT」4 筆待審（琥珀點、Q-001、Nova · R2 · Awaiting review、強調色 ✓ 圓鈕與外框 × 圓鈕，按下整列滑出收起、計數 −1、提示可復原）；「LIVE RUNS」跑馬燈每 1.7 秒從上方模糊滑入新一筆（代理、動作、tokens、花費、RUNNING/DONE/PAUSED/ON DUTY 標籤），保留 4 筆；「BUDGET WARNING Nova at 85.0% $340 / $400」琥珀→橘漸層條＋80% 白色刻度。\n頁 2 Energy flow（招牌頁）：Sankey 三欄 Channels（Email 3,128、Chat 2,418、WhatsApp 1,402、Voice 831）→ 8 代理 → Outcomes（Auto-sent、Escalated、Completed (no send)），全部依真實數量同一比例；左段帶子強調色漸層 50%，右段 Auto-sent 強調色、Escalated 粉色半透明＋虛線描邊、Completed 灰 16%；節點是 9px 寬發光色條，名稱＋等寬數量標在旁邊。粒子沿帶子貝茲曲線流動（帶子越粗越多，上限 420 顆）。滑過節點：只亮相關帶子、其他降到 20%，出提示卡。工具列：LIVE 呼吸點、LAST 30 DAYS、Pause particles（切換 Resume）、Rewire（代理順序洗牌，所有帶子以 12% lerp 平滑重排）；Work view／Tool view（中欄換成 6 個工具，淡入重算）；右側 Runs total 7,779。\n頁 3 Fleet map：62 節點、96 條邊的軌道遙測圖。中心「7,779 FLEET RUNS」圓；四圈橢圓軌道（工作流 12、代理 8、工具 18 方塊、知識來源 24 小點），各圈以不同速度與方向緩慢公轉；邊是往中心彎的二次曲線、代理色 22% 不透明，光纖粒子沿邊跑。滑過節點：相關邊與節點全亮（85%＋光暈）、其他降到 4–22%，右側 Inspector 顯示名稱與數據、Edge list 列出連線。點工具＝模擬斷線，算出爆炸半徑（受影響代理與工作流，代理外圈強調色脈衝），提示「Blast radius · Slack: 3 agents · 4 workflows」。篩選晶片 Agents/Tools/Sources/Workflows 可隱藏整類；Find a node 輸入即定位。\n頁 4 Patch bay：硬體接線盤。Bank A＝4 頻道 × 8 代理插孔矩陣（列高 48、髮線分隔）；每列左側頻道名＋強調色輸出孔；插孔 14px 圓、空孔是內凹黑洞、接上的是白芯→強調色→暗色徑向漸層＋10px 光暈，上方等寬數量。靜止時前 5 大流量的線纜發光（從輸出孔以下垂的三次貝茲曲線拉到插孔，2px 主線＋5px 模糊光暈，0.7 秒描繪）。滑過一列／一個代理欄／一個插孔，只顯示它的線纜並底色高亮；點插孔接上或拔掉（縮放回彈、計數 27/32 更新、提示 Patched Voice → Piper）。Bank B＝8 代理 × 18 工具的小方格，亮格用代理色發光。\n頁 5 Review desk：KPI 列；四個彩色計數（Awaiting 23 琥珀、Approved 148 綠、Rejected 17 紅、Escalations 227 橘，數字下有同色短線）；Token trend 小圖；三欄：佇列（6 筆，勾選框＋代理頭像＋代號＋狀態，選中有底框）、草稿（標籤 AGENT/RULE/CHANNEL、主旨、可直接編輯的草稿框、Approve & send／Edit tone（改成較正式語氣）／Reject）、證據（代理推理 3 點、來源 TMS/Policy/CRM、信心度條）。核准或駁回：該筆收起、計數變動、自動選下一筆，底部提示帶「Undo」與 10 秒倒數進度條，按 Undo 全部還原。\n頁 6 Approval chain：R1–R5 計數與 Submitted 188；點陣底畫布上 5 欄節點：來源代理 → 規則（R1 Billing > $500 等）→ 審核者 → 逾時（虛線框「after 4h → escalate to Owner」）→ 結果（Approved 綠／Awaiting 琥珀／Rejected 紅）。連線是水平 S 曲線，選中路徑是流動的強調色虛線（0.9 秒循環）。節點可拖曳（線即時跟著重畫）；從右側埠拉線到別的節點：合法就接上，不合法目標會左右抖動並浮出紅色說明（例：Agents must pass through a rule first）。點規則節點，右側規則面板換內容；門檻輸入框改數字即時估算件數，Save threshold。\n頁 7 Agent wall：4×2 代理卡。卡頭大頭像＋ON DUTY 綠字＋電源開關（30×16，開啟時強調色軌與發光圓鈕，回彈過渡）；關掉＝整張卡灰階 55% 不透明、標籤變 PAUSED。名稱窄體大寫、職務、三格數據（Runs/Tokens/Health）、自主等級三段（Suggest／Draft & wait／Auto，選中白膠囊帶 ✓）、花費/上限與百分比、預算條（≥80% 琥珀→橘漸層，其餘橘）＋80% 刻度。\n頁 8 Agent builder：點陣畫布上的節點流程 New message → Knowledge sources → Search A（TMS）／Search B（Carrier API）分岔（線上標 if order / if carrier）→ Tone + PII mask → Human approval → Send reply。工具列可加 Context／Condition／Tool／Guardrail／Approval 節點（插在 Guardrail 前、虛線框淡入，其他節點右移）、Auto-layout。右側 Sandbox：送出測試訊息後節點依序每 0.52 秒亮起（強調色框＋光暈，連線一起亮），左邊同步印出執行紀錄（等寬字、耗時），最後出現代理草稿回覆，狀態 running → passed · 2.4s · $0.03。\n頁 9 Agent templates：分類晶片 All/Operations/Support/Finance/Compliance 篩選（卡片淡入）；6 張範本卡（頭像、分類標籤、名稱、副標、說明、工具標籤、預設自主等級、強調色「⚡ Install draft」按下變綠「✓ Installed · Draft」）。\n頁 10 Guardrails：左規則庫 5 組可展開（Spend limits 6、Content & tone 6、Data access 5、Escalation triggers 4、Compliance 3）；中政策板 5 組 × 8 代理格子，點一下循環 — → WARN（琥珀）→ BLOCK（紅），縮放回彈；右規則編輯器（條件、Action Warn/Ask/Block、Severity、爆炸預估「would have caught 42 more runs」、組命中數）。\n頁 11 Workflows：成功漏斗三條（Started 灰 100%、Completed 強調色 93.7%、Failed 粉 6.3%）進場依序從 0 長出 1.1 秒；篩選 All/Active/Paused；9 張工作流卡（代號、開關、名稱、代理圓章串成一條鏈、觸發方式、跑動、成功率），關掉變半透明。\n頁 12 Usage & budgets（招牌頁）：琥珀提示條「各代理上限加總 $2,300 刻意高於 $2,000 共用池」；30 天 token 串流圖（雙層面積＋發光線，滑動逐日讀數）；燒錢環（外圈 7px 池 80.4%，內 8 圈各代理花費比例，帶模糊光暈，依序描繪；圖例 3 欄）；燒錢條（點任一列：條變高亮、環只亮該代理、下方警示卡更新，<80% 轉綠）、Show ring；燒錢預測條（$53.60/天、約 7 天用完、紅色到期線）、花費占比堆疊條。Reset 復原。\n數字特效：每次進頁，所有 [data-sc] 數字亂碼滾動 0.65 秒，從左到右逐位定格（依序延遲 40ms）。頁面切換：舊頁 0.14 秒淡出上移，新頁區塊依序（每塊 40ms）從下 10px、模糊 6px 浮現 0.48 秒 cubic-bezier(.2,.8,.2,1)。\n自動示範：假游標依側欄順序走完 12 頁，示範每頁的主要互動，最後換紫、青色與淺色主題再換回；使用者一操作就停，閒置 16 秒恢復。\n效能：Sankey 與 Fleet map 用 Canvas 2D（解析度＝顯示尺寸×縮放×DPR，上限 2.5）、只有目前頁在跑動畫、元件離開畫面（IntersectionObserver）即暫停；其餘用 SVG／CSS。手機上輸入框以 16px 字再縮 0.69 倍，避免 iOS 聚焦放大。\n品牌替換：原作作者標誌與網址移除；示範公司為虛構的 Northloop Logistics、代理名稱與數據為示範值。\n適用情境：AI 代理／自動化平台的營運主控台、客服或物流的人機協作審核台、多代理工作流設計器、用量與預算管理、任何需要「黑底＋單一能量色」的指揮中心型後台。",
+      "tags": [
+        "AI 代理",
+        "指揮台",
+        "Sankey",
+        "深色",
+        "多頁後台"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "懸停",
+        "捲動",
+        "自動播放"
+      ],
+      "source": "Instagram Reel：soidesmax〈Agenvolt AI Agents Console Template〉",
+      "hue": 18,
+      "addedAt": "2026-12-19",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "db-15"
     }
   ]
 }
