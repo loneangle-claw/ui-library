@@ -4757,6 +4757,37 @@
       "star": false,
       "note": "",
       "preview": "db-10"
+    },
+    {
+      "id": "nt-07",
+      "code": "NT-07",
+      "category": "通知與提示",
+      "name": "代理人通知中心＋深色吐司堆疊",
+      "en": "Agent Notification Center with Dark Toast Stack",
+      "desc": "鈴鐺面板把「等你決定」的事放最前、警報帶 High／Medium／Low 嚴重度，右下角深色吐司確認每個動作，交易所斷線時倒數重試再顯示恢復。",
+      "spec": "這是什麼：一個淺色「代理人自動化」後台（加密資產自動交易，品牌暫名 Kite）的整套通知系統。重點不是發通知，而是決定什麼值得注意：鈴鐺打開的通知面板把「等你決定的事」放最上面，警報各自帶清楚的嚴重度，右下角短短的深色吐司確認每個動作，交易所沒回應時用冷靜的倒數重試。原片示範：首頁開著面板 → 關掉再從鈴鐺打開 → 滑過 Needs you 與 Alerts → Mark all read → 切分頁 → Open Activity 進活動紀錄頁 → 右下角三則吐司依序出現 → 按 Retry now → Reconnecting → is back。\n設計尺寸 1280×660，整塊以 --s 等比縮放（手機整頁縮小、不重排，另有「放大」鈕可左右拖曳看細節）。字體 Plus Jakarta Sans（500–700，字距 -.005em～-.03em），數字用 tabular-nums。底色 #f4f5f7，卡片白底、圓角 16、1px #eceef1 邊、極淡陰影；主文字 #16181d，次文字 #50555e，輔助 #8a8f98。\n代理人頭像（全片共用）：圓形 3D 小球＝radial-gradient(circle at 35% 28%, 亮色 → 主色 45% → 暗色)＋上緣白色內光＋下緣暗色內影＋小投影，中間白色線條符號。Rebalancer 紫（#e2d8ff→#9a82ff→#5b3fd6，漩渦）、Risk Sentinel 橘（#ffe0bf→#ff9a3d→#d9480f，盾牌）、DCA Agent 綠（#c9f5df→#3ccf8e→#0b8a5a，疊幣）、Market Watch 藍（#e0f3ff→#5cb7ff→#1c74d9，地球）、Yield Harvester 黃綠（#f3ffc6→#a6dc3e→#3f9a1c，嫩芽）。\n外框：左側 72px 白色側欄（#fbfbfc＋右邊 1px 線）：頂端 32px 黑色圓角方塊 logo（白三角）；8 個項目＝24px 高圖示＋8.5px 字（Home、Approvals、Automations、Alerts、Agents、Activity、Guardrails、Accounts），選中項圖示底是 34×24 黑色圓角膠囊、白圖示；Approvals 與 Alerts 右上 8px 紅點（處理完會縮成 0）；下方直排 5 顆代理人小球＋「5 live」。頂列：左邊頁面標題 19px 粗體＋9.5px 灰副標（首頁＝「Good morning, Noor」「Wednesday, Nov 18 · your agents took 14 actions since midnight」），換頁時標題由下 5px 去模糊淡入；右邊 236×32 搜尋框「Search rules, alerts, assets」＋「/」鍵帽、32px 鈴鐺方鈕（右上紅色數字徽章＝未讀數，彈性縮放出現／消失；面板打開時鈴鐺變黑框＋3px 淡黑外光）、「✦ Ask Kite」文字鈕、黑色膠囊「＋ New automation」。\n首頁（原片背景）：\n- 四張數字卡（92 高）：Agent actions today 14／「9 auto, 5 for you」＋9 根黑色小長條（其中一根琥珀 #f5b83d）；Waiting for you 3／「Oldest waiting 4h 20m」＋三條漸層橫條（紫→琥珀、橘→黃、綠→黃綠）；Live alerts 5／「1 high priority」＋分段條（紅 22%、橘黃 42%、灰其餘）「1 high · 2 med · 2 low」；Agent spend today $3,120／「of $10,000 a day」＋青綠 64%＋琥珀 9% 進度條、圖例 DCA $2,777・Yield $343。每張左上 24px 淡色圓角方塊圖示。\n- Agents today（640×240）：左邊 184px 時鐘圖：12 小時制，外圈 3.2px 淡藍 #b5d8f3 環＋48 格刻度（每小時一格較深較長）、中圈 54px 虛線淡橘環、內圈 38px 灰環；從現在時刻（08:30 → 指向左下 255°）到 12 點的扇形塗 #eceef2；事件點 4.2px 依代理人色、白邊，排程點為白心琥珀框；中心白圓「08:30 / Now」。右邊圖例（● Ran on its own、○ Waiting for you、◆ Alert、○ Scheduled）＋6 列動態：時間、16px 小球、粗體代理人名＋動作、右側狀態膠囊（High alert 紅 #fde8e8/#d92d20、Done 綠 #e3f6ec/#18794e、Waiting 橘 #fdf0d9/#b25e00）。\n- Waiting for you（524×240，右上「3 open」）：3 列，每列 26px 小球、粗體標題、灰色說明（「Rebalancer · $8,311.83, fee ~$6.20」）、右上橘色等待時間膠囊（時鐘圖示＋4h 20m）、灰底變化膠囊（「ETH 19.7% → 25%」「Stop $88k → $91.4k」「SOL $186.40 vs $180」）、右下次按鈕＋黑色主按鈕（Review／✓ Approve、Decline／✓ Approve、Skip week／Buy anyway）。\n- 下排三卡：Drift from target（-10…Target…+10 刻度、中間綠色目標帶與虛線邊、BTC／ETH／SOL 圓幣＋「51.8% → 50%」、琥珀點落在軌道上、右側 +1.8 pts 綠／-5.3 pts 紅）；Next to fire（4 條規則，綠色漸層進度條越滿越接近觸發，「3.4% below」）；Automation impact（+$1,851.90 大字、「net in 30 days, after $141.30 in costs」、4 條貢獻橫條，費用一條紅色）。\n通知面板（重點，400×590，貼在鈴鐺下方 left 848 / top 58）：白底、圓角 20、1px 6% 黑框＋大柔陰影；同時整個畫面蓋一層 rgba(18,20,26,.16) 暗幕，點暗幕關閉。\n- 開啟動畫：先出現空白的白卡（opacity .1s＋clip-path 由上往下 inset(0 0 100% 0) → 0、translateY(-8px) scale(.965) → 原位，.42s cubic-bezier(.2,.9,.25,1)，transform-origin 在右上靠鈴鐺），約 170ms 後內容淡入，每則通知再依序（每則 38ms）從下 8px、模糊 3px 浮現。\n- 標頭：「Notifications」14px 粗體＋黑色膠囊「8 new」（未讀數）；全部已讀後交叉淡換成灰色「All read」（縮放 .7→1 彈性）。右邊靛藍「Mark all read」（#3b35c9、11px 粗體）＋28px 齒輪方鈕。\n- 分段分頁：灰色軌道 #f1f2f4（圓角 12、內距 4），白色選中塊（圓角 9、小陰影）以帶一點回彈的曲線 cubic-bezier(.3,1.25,.4,1) .38s 滑到目標並改變寬度；All（黑色圓形數字 8）、Needs you 3、Alerts 5、Updates（沒有數字）；未選中的數字是灰圓。切分頁時清單重新依序浮現、捲回頂端。\n- 清單分兩區，每區有小標（左「Needs you」右「3 waiting」；左「Alerts」右「5 new」，全讀後變「5 today」），區內所有列放在同一塊 #f6f7f9 圓角 14 的灰底群組裡。每列：30px 小球、11.5px 粗體標題、9.5px 灰色一句話「誰＋為什麼」、標籤列、右上時間（04:10、Yesterday）、右側 6px 靛藍未讀點；滑過或觸控時列底變 #edeff3。\n- Needs you 三則（等你決定的事永遠排最前）：Rebalance to 50/25/15/10（Waiting 4h 20m＋粗體「Over $5,000」金額門檻）、Raise BTC stop to $91,400（Waiting 2h 32m）、Weekly SOL buy on hold（Waiting 1h）。等待時間用橘色膠囊 #fdefd6/#b25e00。\n- Alerts 五則，每則一個嚴重度標籤：High 紅（#fde8e8/#d92d20）、Medium 橘（#fdefd6/#b25e00）、Low 灰（#eceef1/#50555e）：18,400 ETH moved to exchanges（High）、Gas is down to 6 gwei（Low）、ETH down 4.1% in 24 hours（Medium）、USDC reserve close to your 10% floor（Medium）、SOL staking rate fell to 6.8%（Low）。\n- Updates 分頁：已完成的事（沒有未讀點），例如「Bought 0.856 ETH at $3,244」。\n- 點一則＝標成已讀（未讀點以加速曲線縮成 0、列輕按壓 .985）；Mark all read＝所有未讀點依序（每顆 45ms）縮掉、徽章換 All read、鈴鐺紅色數字縮掉。\n- 面板內清單可獨立捲動（隱藏捲軸）；底部 42px 白色欄：左「Snoozed: SOL price alerts」灰字，右「Open Activity ›」粗體，點了關面板並進活動紀錄頁。\n活動紀錄頁（Activity）：標題「Activity」＋「Every action your agents and you took, with the reason. Nothing is ever deleted」；分頁膠囊 All 142（選中＝白底＋黑色數字膠囊）、Trades 38、Drafts 24、Alerts 41、Your actions 19（可實際篩選）；右邊 Search the log、All agents、Last 7 days、Export（Export 會發「Activity log is ready」吐司）。大表格卡：欄位 Time／Who／What happened／Amount／Result，依日期分組（Today, Wednesday Nov 18／Tuesday, Nov 17），每列 42 高：時間、小球＋代理人名、粗體動作＋灰色原因、金額、狀態膠囊（Approved 綠、Declined 紅、Done、Waiting、High alert）、右側 ›；點選列＝淡紫框 #c9c2fa＋3px 淡紫外光；表尾「14 entries」。\n深色吐司堆疊（重點，右下 right 22 / bottom 20，寬 372）：\n- 外觀：linear-gradient(#1d1f25 → #121318)、圓角 16、1px 白 6% 內框、大陰影；左側 26px 圓形 3D 圖示（紅 #e5484d 警告三角、藍 #2f8ff0 下載箭頭、綠 #30a46c 打勾、灰 #3a3d45），標題 12.5px 白色粗體、內文 10.5px #a5a8b1 行高 1.4，動作列文字按鈕（第一顆白色粗體、其餘灰色，間距 16），右上 × 關閉。\n- 堆疊：新吐司加在最下面，把舊的往上推（間距 10），進場從下 26px、縮 .95、模糊 4px 淡入；位移用帶一點回彈的 cubic-bezier(.2,.95,.25,1.08) .5s；內容改變時高度以 .4s 過渡，其他吐司跟著平移；離場淡出＋模糊後其餘補位。\n- 交易所沒回應：「Vaultex did not answer」「Retrying in 30 seconds. Nothing was sent, your agents are waiting safely.」秒數每秒真的倒數，歸零自動重試；動作 Retry now／Details（Details 展開一行「Last reply 08:29:41 · 3 retries left · orders are paused, not cancelled」，再按收起）。按 Retry now → 圖示變旋轉圓環、「Reconnecting to Vaultex」「Checking the connection, this takes a second.」、按鈕變半透明不可按 → 約 1.3 秒後變綠勾「Vaultex is back」「Reconnected at 08:31. Nothing was missed, your agents carry on.」，動作列消失（高度收短），同時一道紫＋青綠的極光從左掃到右（radial-gradient、mix-blend screen、2.2s），6.5 秒後自動消失。狀態切換時圖示彈性放大、標題／內文／按鈕依序由下 4px 去模糊淡入。\n- 匯出完成：「Activity log is ready」「142 events from the last 7 days, CSV, 38 KB」＋Download；按下後變「✓ Downloaded」、內文改成檔名已存，3.8 秒後消失。\n- 規則啟用：「Rule turned on」「Buy the ETH dip now runs as DCA Agent, up to 2 buys a week」＋Undo／Open rule；約 6 秒自動淡出（原片中途消失）；Undo → 灰色「Rule turned off」。\n- 首頁 Approve／Decline／Skip week 等按鈕：該列往右滑出淡掉、數字卡與面板同步更新（Needs you 減一、鈴鐺數字減一），並發「Approved」吐司（含 Undo，按了會把那筆放回 Waiting for you）。\n- 指標停在吐司堆上時所有自動消失計時暫停，離開才繼續。\n自動示範（照原片順序，約 60 秒循環）：首頁開著面板 → 點暗幕關掉 → 游標點鈴鐺重新打開（白卡→內容依序浮現）→ 滑過三則 Needs you → 清單往下捲到 Alerts、滑過兩則 → 捲回頂端按 Mark all read → 切 Alerts、Needs you、回 All → 捲到底按 Open Activity → 活動頁表格往下捲、點選列 → 三則吐司依序出現（倒數中）→ 按 Retry now → Reconnecting → is back（極光掃過）→ 按 Download → 吐司清掉 → 回首頁按 Approve（吐司確認）→ 再開鈴鐺。使用者一觸碰就停止示範，閒置 16 秒後恢復。\n適用情境：一直在背景工作的產品（AI 代理人、自動交易、排程與機器人、監控告警、CI／部署、客服工單、IoT）；任何「很多事件同時搶注意力」的介面：用「等你決定 → 有嚴重度的警報 → 純更新」三層排序，等待時間與金額門檻寫在標籤上，動作結果用短吐司確認並給 Undo，連線失敗用倒數與「什麼都沒送出」的安心文案，而不是紅色錯誤彈窗。",
+      "tags": [
+        "通知中心",
+        "吐司",
+        "優先順序",
+        "嚴重度",
+        "重試"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "懸停",
+        "捲動",
+        "自動播放"
+      ],
+      "source": "Instagram Reel：ui.iliasmiah000（設計與動畫 glitch.ezolab）〈加密自動化代理人 App 的通知系統〉",
+      "hue": 243,
+      "addedAt": "2026-12-18",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "nt-07"
     }
   ]
 }
