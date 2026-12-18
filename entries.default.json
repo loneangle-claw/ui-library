@@ -4848,6 +4848,37 @@
       "star": false,
       "note": "",
       "preview": "db-11"
+    },
+    {
+      "id": "ui-16",
+      "code": "UI-16",
+      "category": "介面風格",
+      "name": "點陣三態元件組",
+      "en": "Dot Matrix UI Kit (6 components, Obsidian → Dusk → Ceramic)",
+      "desc": "點陣 LED 圖示＋硬體外殼的六個元件，每個動作都從黑曜石深色、經暮紫過場、變成白瓷陶瓷，圖示以粒子 morph 變形，附逐行亮起的程式碼視窗。",
+      "spec": "這是什麼：一組「點陣 LED＋硬體外殼」的六個元件（原作 Dot Matrix UI Kit V1）。每個動作都走三段式換裝：Obsidian 黑曜石（深色外殼、鈷藍光、藍白色 LED）→ Dusk Violet 暮紫（動作進行中，背景轉紫、光標粉紫、LED 變橘）→ Ceramic 陶瓷（完成時整個變白瓷、琥珀光、黑色點陣）。圖示和數字全是畫布上的點陣：圖示之間用粒子 morph（from → 中繼圖形 → to，途中往外爆開 burst＋旋轉 spin），外框、玻璃光標、文字是 DOM。原片逐一展示：開場指令面板換成陶瓷 → Floating Tab Bar → Morphing Split Pill → Command Palette → Radial Context Dial → Mechanical Drum Picker → Live Toast Island → 2×3 總覽。六個都能操作。\n頁面（手機直式 390×736，整塊以 --s 等比縮放）：頂部 7＋1 段進度短線（14×3、間距 4）、左上返回 ‹、置中 25px 粗體標題（字距 -.025em）；中段舞台 390×344；下段程式碼視窗（left/right 8、top 450、高 278、圓角 18、#141519）：紅黃綠三點＋彩色檔名圓點＋檔名（等寬 11.5px）＋右側「60 fps · dot-matrix」，12 行程式碼（8.6px、行高 18.6、行號灰），其中幾行是重點行（淡底＋左側 2.5px 彩條，元件動作時亮起）；關閉連字（=> 不要變箭頭）。頁面背景、標題顏色跟著目前元件的三態一起變。\n三態時間曲線（全部元件共用）：pos3(p, p1=.22, p2=.72)＝前段 ease-in-out 到 .47、中段幾乎停住（.47→.53）、後段再走完——讓動作有「卡一下」的機械感；duskBell(p)＝sin(πp)^1.25（中段最紫）；dayCurve(p)＝smoothstep(seg(p,.28,.68))（後段轉陶瓷）。\n配色（以 r,g,b 存，三態按權重混合：dusk 權重 d、ceramic 權重 day×(1−d)、obsidian 其餘；另有 danger 紅色態可蓋上去）：\n- Obsidian：背景 #1e1f26→#0c0d10、外框漸層 #42444e→#16171c、凹槽 #090a0d→#131419、主字 #f2f3f7、次字 #80838e、暗點 #424550、光標 #627eff／#96acff、光暈 #5c78ff、LED #a8beff。\n- Dusk Violet：背景 #846ca6→#34284c、外框 #9684b6→#322848、凹槽 #181324→#2a213c、光標粉 #ff8ab2→紫 #b086ff、光暈 #d676ff、LED 橘 #ffa860。\n- Ceramic：背景 #f7f7fa→#dee0e8、外框白→#d2d4dc、凹槽 #eeeff3→#fafafc、主字 #1c1d22、光標琥珀 #ffcc70／#ffb042、LED 近黑 #2a2b30、強調字橘 #cc7016。\n- Danger：背景 #54161c→#16090b、光標與 LED 紅 #ff5c5c。\n- 文字顏色依底色亮度自動選深／淺，換裝途中不會灰對灰。\n共用材質：外框＝上亮下暗漸層＋頂部 1px 白 24% 內光＋大投影（陶瓷時投影降到 1/3）；凹槽＝深色漸層＋內陰影 inset 0 2px 7px；玻璃光標＝光標色 32%→24% 半透明漸層＋1.5px 亮邊＋16px 外光＋內光（陶瓷時填色降到 12%，主要剩琥珀外光）；點陣 LED 以 17×17 格點陣化 SVG 線條圖示（線寬 1.75，取不透明度門檻），每顆點是小圓，外加 drop-shadow 2.4px 同色光暈（陶瓷時光暈關掉）。\n1. Floating Tab Bar（floating-dock.js）：364×64 膠囊外框、內凹槽，5 格 Home／Search／Inbox／AI／Profile，每格點陣圖示＋8px 標籤；選中格是 62×44 玻璃光標，圖示改實心點陣、標籤白色粗體。點另一格：光標以 pos3(p,.23,.70) 移過去（1.15 秒），依速度橫向拉長 1+.14×spd，途中背景轉紫，光標上的圖示 morph 成「彗星」橫條（burst 6.8、spin 1.55×方向），後方拖 8 顆漸淡的尾巴點，經過的其他圖示被震波輕輕抬起。Search、AI 停留時是暮紫態（橘色 LED），Home、Inbox、Profile 是黑曜石鈷藍態。\n2. Morphing Split Pill（split-action.js）：收合時是 136 寬的「⬆ Share」藍色玻璃膠囊。點下 → 寬度 lerp(136,344,pos3(p,.24,.68)) 展開，途中背景轉紫、膠囊仍是粉紫玻璃，裡面三團橘色點陣星群從中間往 19%／50%／81% 散開並以點線相連（星座橋）→ 展開成一排：Copy Link（藍色玻璃光標）、AirDrop、Send、右側圓形 ×。點 Copy Link → 縮成 224 寬的「Copying...」粉紫膠囊，圖示 link → 環狀 orbit → 勾勾 morph（burst 4.8、spin 1.5）→ 再縮到 160 寬並轉成白瓷「✓ Link copied」，琥珀外光。AirDrop／Send 走同樣流程（Sending... → AirDrop sent／Message sent），× 收合，完成後點膠囊回到 Share。\n3. Command Palette（command-palette.js，開場頁也是它）：350×196 外框、凹槽裡：左上 30×30 圖示方塊（玻璃邊＋點陣圖示）、「Search commands...」、右側狀態字＋⌘K 鍵帽；分隔線下 4 列：New Document／Design Systems ⌘N、Deploy Production／main → edge ⌘D、Toggle Ceramic Mode／Night ↔ Ceramic ⌘T、Invite Collaborators／Copy team link ⌘I（標題 9.6px 粗體、右側灰字＋15 高鍵帽）。玻璃光標用彈簧（k 260、c 25）滑到目前那列，該列鍵帽填色（藍底白字／橘底深字／淡琥珀底橘字）。點 Deploy：狀態「Deploying...」、搜尋列下方 36 顆點的掃描頭來回跑、背景轉紫、圖示 doc → 爆開 burst → 綠色勾勾，結束變「Deployed」並回到黑曜石。點 Toggle：「Shifting...」，圖示 → 太陽 → 陶瓷星芒，整個面板轉白瓷，狀態變橘色「Ceramic Light」；再點一次反向回夜間。New Document → Creating.../Created，Invite → Copying.../Link copied。動作中外殼微微放大 1+dusk×.012。\n4. Radial Context Dial（radial-menu.js）：直徑 200 圓盤（外框環＋內凹盤面＋一圈細同心線），內緣 24 根刻度（每 90° 一根較長），上方一段發光弧線指向目前選項（±41°，彈簧轉動），四個方向 PIN（上）／EDIT（右）／DELETE（下）／SHARE（左）：點陣圖示＋6.8px 粗體字距 .09em 標籤，選中的亮起；中心 68px 小外框＋48px 玻璃按鈕，點陣 ×。點 PIN：上方出現「Pinning...」小膠囊，四個圖示以 pull＝ease(seg(p,0,.34)) 螺旋往中心收（旋轉 .72 rad、半徑×(1−pull)）並淡出，整個圓盤縮到 .56，中心出現一圈滾花點，× → orbit → 勾勾 morph，背景先紫後白，最後是白瓷小按鈕＋琥珀環＋黑色點陣勾，膠囊變「Pinned」。點中心取消釘選、反向展開。EDIT：弧線轉到右邊，「Editing...」→「Edit mode」短暫轉紫；DELETE：轉成紅色 danger 態「Deleting...」→「Deleted」；SHARE：「Sharing...」→「Link shared」。\n5. Mechanical Drum Picker（drum-picker.js）：310×194 外框（圓角 31）、凹槽有 1px 間隔 4px 的水平細紋（陶瓷時透明度降到 .22）；中間 274×46 玻璃選取帶，帶內 AM/PM 前有一條細分隔線。三個滾筒：時（01–12）、分（00–55 每 5 分）、PM/AM，數字是 5×7 點陣字（點距 3.65、點徑 2.6）。圓柱 3D：每個項目 rel＝與目前位置的差，角度＝rel×.52，y＝中心＋sin(角度)×90，縱向縮放 max(.35, cos)，亮度 focus＝exp(−rel²×4.5)，選取帶內用 LED 色、外面淡灰。滾筒用彈簧（k 120、c 17）轉到目標，轉動速度讓背景轉紫、數字變橘；停在 AM 時整台慢慢轉成白瓷黑字，PM 回黑曜石藍字（PM＝夜、AM＝陶瓷）。原片 09:40 PM → 12:05 AM。可上下拖曳任一滾筒（放開依速度吸附）、點上下行跳一格、滾輪轉動。\n6. Live Toast Island（toast-island.js）：島形膠囊（約 292 寬、64 高）裡：左側 36px 圓形圖示座（彩色亮邊＋光暈）、標題 9.6px 粗體、副標 7.8px、右側百分比，下方 38 顆點的進度條（已完成的點亮起）；下面是 210×28 的凹槽模式軌 Upload／Deploy／Payment／Alert，玻璃小光標用彈簧滑動。切換模式時島寬先撐到 318 再收回，圖示 → 漩渦 vortex → 結果圖示 morph（burst 5、spin 1.5），百分比從 12% 跑到 99%：Upload「Uploading assets / 4 files · 38 MB」→「Upload complete」；Deploy「Deploying to edge / Building · 3 regions」→ 綠色勾＋綠色點「Live on yoursite.app / Built in 1.4s」；Payment「Authorizing card / Verifying · $49.00」（暮紫、橘 LED）→ 白瓷「Payment verified / Pro license · $49.00」；Alert「Checking edge nodes / us-east-1 latency spike」→ 紅色 danger「API rate limit 92% / us-east-1 · 18s reset」＋警示三角，背景轉暗紅。\n總覽頁：2×3 方格（每格有自己的三態背景），六個元件縮小同時各自自動播放；底部「Tap any MODULE to open it」，點任一格進入。\n自動示範依原片順序循環；使用者一觸碰就停止示範，閒置 16 秒後恢復；底部有上一個／下一個／總覽／自動示範。\n效能：每個元件一張畫布畫點陣（同一顏色一次 fill 所有點），光暈交給 CSS drop-shadow；配色以 CSS 變數每幀更新、只在值改變時寫入；不在畫面內時停止繪製。\n適用情境：想要「硬體儀器」質感的介面——開發者工具、指令面板、狀態通知、主題切換（夜間／日間）的過場、需要強烈完成回饋的動作（部署、付款、複製）。",
+      "tags": [
+        "點陣",
+        "LED",
+        "主題切換",
+        "硬體質感",
+        "元件組"
+      ],
+      "platform": [
+        "手機",
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "自動播放"
+      ],
+      "source": "Instagram Reel：ali.builds.things〈Dot Matrix UI Kit V1 — 6 real navigation …〉",
+      "hue": 262,
+      "addedAt": "2026-12-18",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "ui-16"
     }
   ]
 }

@@ -466,6 +466,7 @@ function previewHTML(e){
   if (e.preview === 'db-09') return slHTML(esc(e.name));
   if (e.preview === 'ui-14') return hwHTML(esc(e.name));
   if (e.preview === 'ui-15') return zgHTML(esc(e.name));
+  if (e.preview === 'ui-16') return mxHTML(esc(e.name));
   if (e.preview === 'db-10') return ksHTML(esc(e.name));
   if (e.preview === 'nt-07') return nqHTML(esc(e.name));
   if (e.preview === 'md-01') return mqHTML(esc(e.name));
@@ -744,7 +745,7 @@ function render(){
   const e = route && entries.find(x => x.id === route);
   document.body.classList.toggle('in-detail', !!e);
   if (e) renderDetail(e); else renderGrid();
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs();
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs();
 }
 function copyCmd(e){
   const text = `用 UI 靈感庫的 ${e.code} ${e.name} 樣式來做`;

@@ -5387,3 +5387,126 @@ html.au-lock,html.au-lock body{overflow:hidden}
 .hqpg .hqcur.dn svg{transform:scale(.84)}
 .hqpg .hqrip{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(31,95,224,.22);pointer-events:none;z-index:59;animation:hqrip .6s ease-out forwards}
 @keyframes hqrip{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+
+/* UI-16 點陣三態元件組 */
+.mxx{display:block;position:relative;text-align:left;border-radius:10px;overflow:hidden;background:#0f1013;-webkit-user-select:none;user-select:none;--mxs:-apple-system,"SF Pro Display","Helvetica Neue",Inter,Arial,sans-serif;--mxm:ui-monospace,"SF Mono",Menlo,"JetBrains Mono",monospace}
+.pv.big .mxx{width:440px;max-width:100%;margin:0 auto;box-shadow:0 26px 50px -14px rgba(0,0,0,.6)}
+.mxx .mxst{position:relative;overflow:hidden}
+.mxx .mxpg{position:absolute;left:50%;top:0;width:390px;height:736px;margin-left:-195px;transform-origin:50% 0;transform:scale(var(--s,1));background:radial-gradient(130% 60% at 50% 32%,rgb(var(--bgA,30,31,38)),rgb(var(--bgB,12,13,16)) 78%);font-family:var(--mxs);overflow:hidden;color:#fff}
+.mxx button{font-family:var(--mxs);-webkit-tap-highlight-color:transparent;border:0;background:none;color:inherit;padding:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.mxx svg{display:block}
+.mxx .mxtop{position:absolute;left:0;right:0;top:0;height:96px;z-index:2}
+.mxx .mxdash{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.mxx .mxdash i{width:14px;height:3px;border-radius:2px;background:rgba(var(--ttl,250,250,252),.16);cursor:pointer;transition:background .3s}
+.mxx .mxdash i.on{background:rgb(var(--ttl,250,250,252))}
+.mxx .mxttl{position:absolute;left:44px;right:44px;top:42px;margin:0;text-align:center;font:700 25px/1.1 var(--mxs);letter-spacing:-.025em;color:rgb(var(--ttl,250,250,252));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mxx .mxback{position:absolute;left:12px;top:40px;width:32px;height:34px;color:rgba(var(--ttl,250,250,252),.9);padding:7px 10px}
+.mxx .mxback svg{width:12px;height:20px}
+.mxx .mxstage{position:absolute;left:0;top:96px;width:390px;height:344px}
+.mxx .mxstage.in .mxc{animation:mxin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes mxin{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.mxx .mxc{position:absolute;left:0;top:0;width:390px;height:344px;color:rgb(var(--ink))}
+.mxx .mxled{position:absolute;left:0;top:0;width:390px;height:344px;pointer-events:none;z-index:5;filter:drop-shadow(0 0 2.4px rgba(var(--led),var(--lg)))}
+/* 共用：外框、凹槽、玻璃光標、鍵帽 */
+.mxx .mxbz{position:absolute;background:linear-gradient(180deg,rgb(var(--rimA)),rgb(var(--rimB)));box-shadow:0 22px 36px -14px rgba(0,0,0,calc(.65*var(--sk))),0 3px 6px rgba(0,0,0,calc(.22*var(--sk))),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 1px rgba(0,0,0,.3)}
+.mxx .mxcv{position:absolute;overflow:hidden;background:linear-gradient(180deg,rgb(var(--cav)),rgb(var(--cavB)));box-shadow:inset 0 2px 7px rgba(0,0,0,calc(.7*var(--sk))),inset 0 0 0 1px rgba(0,0,0,calc(.4*var(--sk))),0 1px 0 rgba(255,255,255,.07)}
+.mxx .mxlens{position:absolute;background:linear-gradient(90deg,rgba(var(--accA),var(--lf,.32)),rgba(var(--accB),calc(var(--lf,.32)*.75)));box-shadow:0 0 0 1.5px rgba(var(--accB),.95),0 0 16px rgba(var(--glow),.62),inset 0 0 12px rgba(var(--accA),.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.mxx .mxkey{position:absolute;height:15px;min-width:21px;padding:0 4px;box-sizing:border-box;border-radius:4px;background:rgb(var(--chip));color:rgb(var(--chipI));font:600 7.5px/15px var(--mxs);text-align:center;font-style:normal}
+.mxx .nw{animation:mxnw .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes mxnw{from{opacity:0;transform:translateY(3px);filter:blur(2px)}}
+/* 1 Command Palette */
+.mxx .mxshell{transform-origin:50% 50%}
+.mxx .mxtile{position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:9px;box-sizing:border-box;background:radial-gradient(80% 80% at 50% 40%,rgba(var(--hot),.35),rgba(var(--cav),1) 75%);box-shadow:0 0 0 1.5px rgba(var(--accB),.9),0 0 12px rgba(var(--glow),.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.mxx .mxq{position:absolute;left:50px;top:19px;font:400 10px/12px var(--mxs);color:rgb(var(--sub))}
+.mxx .mxstat{position:absolute;right:42px;top:19px;font:700 8.4px/12px var(--mxs);color:rgb(var(--ink))}
+.mxx .mxstat.hotc{color:rgb(var(--hotI))}
+.mxx .mxk0{right:12px;top:17.5px}
+.mxx .mxdiv{position:absolute;left:10px;right:10px;top:53px;height:1px;background:rgba(var(--ink),.07)}
+.mxx .mxhi{left:8px;right:8px;top:0;height:26px;border-radius:9px;will-change:transform}
+.mxx .mxrow{position:absolute;left:8px;right:8px;height:26px;display:block;text-align:left;cursor:pointer}
+.mxx .mxbul{position:absolute;left:10px;top:11.5px;width:3px;height:3px;border-radius:50%;background:rgb(var(--mut))}
+.mxx .mxrow.on .mxbul{background:rgb(var(--ink));box-shadow:0 0 4px rgba(var(--glow),.8)}
+.mxx .mxrow b{position:absolute;left:20px;top:7px;font:700 9.6px/12px var(--mxs);color:rgb(var(--ink));letter-spacing:-.01em}
+.mxx .mxrow em{position:absolute;right:34px;top:7.5px;font:400 8px/12px var(--mxs);font-style:normal;color:rgb(var(--sub))}
+.mxx .mxrow .mxkey{right:8px;top:5.5px}
+.mxx .mxrow.on .mxkey{background:rgba(var(--hot),.92);color:rgb(var(--hotI))}
+/* 2 Floating Tab Bar */
+.mxx .mxtl{left:0;top:149px;width:62px;height:44px;border-radius:22px;transform-origin:31px 50%;will-change:transform}
+.mxx .mxtb{position:absolute;top:145px;width:70px;height:52px;z-index:3}
+.mxx .mxtb span{position:absolute;left:0;right:0;top:32px;text-align:center;font:500 8px/10px var(--mxs);color:rgb(var(--sub));transition:color .25s}
+.mxx .mxtb.on span{color:rgb(var(--ink));font-weight:700}
+/* 3 Morphing Split Pill */
+.mxx .mxpl{top:0;height:42px;border-radius:21px}
+.mxx .mxshare{position:absolute;left:0;right:0;top:0;height:42px;display:flex;align-items:center;justify-content:center;gap:6px;font:600 10.5px/1 var(--mxs);color:rgb(var(--ink));z-index:2}
+.mxx .mxicn{display:inline-block;width:15px;height:15px;flex:none}
+.mxx .mxits{position:absolute;left:0;top:0;width:332px;height:42px;transform-origin:0 50%;z-index:2}
+.mxx .mxit{position:absolute;top:0;height:42px;display:flex;align-items:center;gap:6px;padding-left:12px;box-sizing:border-box;font:600 9.6px/1 var(--mxs);color:rgb(var(--ink));transform-origin:0 50%;white-space:nowrap}
+.mxx .mxit+.mxit{color:rgb(var(--sub))}
+.mxx .mxx2{position:absolute;right:4px;top:4px;width:34px;height:34px;border-radius:50%;background:rgba(var(--ink),.06);transform-origin:100% 50%}
+.mxx .mxres{position:absolute;left:50%;top:0;height:42px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;font:600 10.5px/1 var(--mxs);color:rgb(var(--ink));white-space:nowrap;z-index:2}
+/* 4 Radial Context Dial */
+.mxx .mxring{position:absolute;width:200px;height:200px;border-radius:50%;background:linear-gradient(180deg,rgb(var(--rimA)),rgb(var(--rimB)));box-shadow:0 24px 40px -14px rgba(0,0,0,calc(.7*var(--sk))),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 1px rgba(0,0,0,.35);will-change:transform}
+.mxx .mxface{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(70% 70% at 50% 40%,rgb(var(--cavB)),rgb(var(--cav)) 80%);box-shadow:inset 0 3px 9px rgba(0,0,0,calc(.75*var(--sk))),inset 0 0 0 1px rgba(0,0,0,calc(.4*var(--sk)))}
+.mxx .mxface::after{content:"";position:absolute;inset:28px;border-radius:50%;box-shadow:0 0 0 1px rgba(var(--ink),.045)}
+.mxx .mxdl{position:absolute;left:0;top:0;width:60px;height:26px;z-index:3}
+.mxx .mxdl span{display:block;text-align:center;font:700 6.8px/1 var(--mxs);letter-spacing:.09em;color:rgb(var(--mut));padding-top:6px}
+.mxx .mxdl.on span{color:rgb(var(--ink))}
+.mxx .mxdl::before{content:"";position:absolute;left:14px;right:14px;top:-26px;height:28px}
+.mxx .mxhub{position:absolute;width:68px;height:68px;border-radius:50%;background:linear-gradient(180deg,rgb(var(--rimA)),rgb(var(--rimB)));box-shadow:0 8px 16px -6px rgba(0,0,0,calc(.7*var(--sk))),inset 0 1px 0 rgba(255,255,255,.22);z-index:2}
+.mxx .mxbtn{position:absolute;left:10px;top:10px;width:48px;height:48px;border-radius:50%;background:radial-gradient(70% 70% at 50% 35%,rgba(var(--hot),.22),rgb(var(--cav)) 70%);box-shadow:0 0 0 1.6px rgba(var(--accB),.95),0 0 16px rgba(var(--glow),.6),inset 0 0 10px rgba(var(--accA),.35)}
+.mxx .mxchip{position:absolute;left:50%;top:32px;transform:translateX(-50%);height:20px;padding:0 10px;border-radius:10px;background:rgba(var(--cav),.92);color:rgb(var(--ink));font:700 8.4px/20px var(--mxs);white-space:nowrap;box-shadow:0 0 0 1px rgba(var(--ink),.08),0 6px 14px -6px rgba(0,0,0,calc(.6*var(--sk)));opacity:0;z-index:4}
+/* 5 Mechanical Drum Picker */
+.mxx .mxflute{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(var(--ink),.035) 0 1px,transparent 1px 4px);pointer-events:none}
+.mxx .mxband{left:58px;top:147px;width:274px;height:46px;border-radius:15px;z-index:2}
+.mxx .mxbdiv{position:absolute;left:250px;top:153px;width:1px;height:34px;background:rgba(var(--ink),.08);z-index:2}
+.mxx .mxdrum{touch-action:none;cursor:ns-resize}
+/* 6 Live Toast Island */
+.mxx .mxdisc{position:absolute;left:7px;top:7px;width:36px;height:36px;border-radius:50%;--dr:var(--accB);background:radial-gradient(70% 70% at 50% 35%,rgba(var(--dr),.25),rgb(var(--cav)) 72%);box-shadow:0 0 0 1.6px rgba(var(--dr),.95),0 0 14px rgba(var(--dr),.55),inset 0 0 8px rgba(var(--dr),.3)}
+.mxx .mxtt{position:absolute;left:52px;top:10px;font:700 9.6px/12px var(--mxs);color:rgb(var(--ink));white-space:nowrap}
+.mxx .mxts{position:absolute;left:52px;top:23px;font:400 7.8px/10px var(--mxs);color:rgb(var(--sub));white-space:nowrap}
+.mxx .mxtp{position:absolute;right:18px;top:10px;font:700 8.4px/12px var(--mxs);font-style:normal;color:rgb(var(--ink))}
+.mxx .mxrail{position:absolute;left:90px;top:200px;width:210px;height:28px;border-radius:14px;box-sizing:border-box;background:linear-gradient(180deg,rgb(var(--cav)),rgb(var(--cavB)));box-shadow:inset 0 2px 5px rgba(0,0,0,calc(.6*var(--sk))),0 0 0 1.5px rgba(var(--rimA),.55),0 6px 12px -6px rgba(0,0,0,calc(.5*var(--sk)))}
+.mxx .mxrp{left:5px;top:3px;width:48px;height:22px;border-radius:11px;will-change:transform}
+.mxx .mxrail button{position:absolute;top:0;width:52px;height:28px;font:500 8.4px/28px var(--mxs);color:rgb(var(--sub));text-align:center;z-index:2}
+.mxx .mxrail button:nth-of-type(1){left:5px}.mxx .mxrail button:nth-of-type(2){left:57px}.mxx .mxrail button:nth-of-type(3){left:109px}.mxx .mxrail button:nth-of-type(4){left:161px}
+.mxx .mxrail button.on{color:rgb(var(--ink));font-weight:700}
+/* 程式碼視窗 */
+.mxx .mxcode{position:absolute;left:8px;right:8px;top:450px;height:278px;border-radius:18px;background:#141519;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 14px 26px -10px rgba(0,0,0,.6);overflow:hidden;--zc:#818cf8}
+.mxx .mxchd{height:40px;display:flex;align-items:center;padding:0 16px;gap:6px;border-bottom:1px solid rgba(255,255,255,.045)}
+.mxx .mxtl3{display:flex;gap:5px;margin-right:6px}
+.mxx .mxtl3 i{width:8px;height:8px;border-radius:50%;background:#ff5f57}.mxx .mxtl3 i+i{background:#febc2e}.mxx .mxtl3 i+i+i{background:#28c840}
+.mxx .mxfd{width:6px;height:6px;border-radius:50%;background:var(--zc);box-shadow:0 0 5px var(--zc)}
+.mxx .mxfname{font:500 11.5px/1 var(--mxm);color:#d8d9de}
+.mxx .mxchd em{margin-left:auto;font:400 9.5px/1 var(--mxm);color:#4a4c53;font-style:normal}
+.mxx .mxlines{padding:10px 0;overflow:hidden}
+.mxx .mxln{display:flex;height:18.6px;align-items:center;font:400 8.6px/1 var(--mxm);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;color:#cfd1d7;white-space:pre;position:relative;padding-left:12px;min-width:max-content;transition:background .35s}
+.mxx .mxln::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2.5px;background:transparent;transition:background .35s,opacity .35s}
+.mxx .mxln em{width:20px;flex:none;color:#3c3e44;font-style:normal;font-size:8.3px;transition:color .35s}
+.mxx .mxln.hb{background:rgba(255,255,255,.028)}
+.mxx .mxln.hb::before{background:var(--zc);opacity:.55}
+.mxx .mxcode.act .mxln.hb{background:color-mix(in srgb,var(--zc) 11%,transparent)}
+.mxx .mxcode.act .mxln.hb::before{opacity:1}
+.mxx .mxcode.act .mxln.hb em{color:#c7c9cf}
+.mxx .mxcm{color:#5d616a;font-style:italic}.mxx .mxsq{color:#9fd99a}.mxx .mxkey2{color:#c3a6f7}.mxx .mxnu{color:#f0b46b}.mxx .mxfn{color:#7fb2ff}
+/* 總覽 */
+.mxx .mxall{position:absolute;left:0;right:0;top:96px;bottom:0;display:none}
+.mxx.all .mxall{display:block}
+.mxx.all .mxstage,.mxx.all .mxcode{display:none}
+.mxx .mxgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px 4px 0}
+.mxx .mxcell{position:relative;height:168px;overflow:hidden;cursor:pointer;border-radius:12px;background:radial-gradient(130% 90% at 50% 40%,rgb(var(--bgA,30,31,38)),rgb(var(--bgB,12,13,16)) 85%)}
+.mxx .mxmini{position:absolute;left:50%;top:50%;width:390px;height:344px;margin:-172px 0 0 -195px;transform:scale(.47);pointer-events:none}
+.mxx .mxfoot{margin:30px 0 0;text-align:center;font:400 15px/1 var(--mxs);color:#8a8c93}
+.mxx .mxfoot b{color:#fff;font-weight:800;letter-spacing:.04em}
+.mxx .mxtap{position:absolute;left:0;top:0;z-index:50;pointer-events:none;opacity:0;transition:opacity .25s,transform .5s cubic-bezier(.3,.7,.3,1)}
+.mxx .mxtap.dn{transition:opacity .25s}
+.mxx .mxtap.on{opacity:1}
+.mxx .mxtap i{position:absolute;width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.8);box-sizing:border-box;transition:transform .12s,background .12s;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.mxx .mxtap i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff}
+.mxx .mxtap.dn i{transform:scale(.8);background:rgba(255,255,255,.22)}
+.mxx .mxbarx{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#17181b;font:500 12px/1.3 var(--font-mono)}
+.mxx .mxbarx button{min-height:32px;padding:0 10px;border-radius:7px;background:#2a2b30;color:#ececf0;font:inherit}
+.mxx .mxbarx button.on{background:#6366f1;color:#fff}
+.mxx .mxbarx [data-mx="auto"]{margin-left:auto}
+.mxx.thumb{pointer-events:none}
+.mxx.thumb .mxbarx{display:none}
+.mxx .mxpl,.mxx .mxrp,.mxx .mxtl{background:linear-gradient(90deg,rgba(var(--accA),calc(var(--lf,.32)*1.6)),rgba(var(--accB),calc(var(--lf,.32)*1.25)))}
