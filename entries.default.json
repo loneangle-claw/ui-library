@@ -5001,6 +5001,37 @@
       "star": false,
       "note": "",
       "preview": "mo-17"
+    },
+    {
+      "id": "db-14",
+      "code": "DB-14",
+      "category": "儀表板",
+      "name": "Clinova 診所病患管理（AI 看診準備一鍵預約）",
+      "en": "Clinova Clinic Patient Console (Patient List, Profile, AI Visit Prep One-Click Booking)",
+      "desc": "病患列表點進個人頁，卡片從骨架模糊浮現；AI 看診準備逐字列出下一步，一鍵預約回診並同步更新預約與提示。",
+      "spec": "整體：淺灰底（#F1F2F2→#EBECEC 直向漸層）左側疊兩團薄荷綠光暈（rgba(196,236,214,.75) 於 6% 30%、rgba(214,240,226,.8) 於左上角），所有卡片純白、圓角 22、極淡陰影（0 18px 36px -28px 綠灰＋1px rgba(0,0,0,.025) 外框）。字體 Inter／SF，主文字 #121417、次要 #6B7078、三級 #8D929A。設計尺寸 1280×820。\n頂列（y 20、高 46）：左邊 36px 圓形頭像＋「Good afternoon,」10px 灰＋使用者名稱 13px 粗；中間黑色膠囊導覽（#121315、高 44、圓角 23、內距 5）：Overview／Patients／Schedule／Patient flow／Billing／Reports／··· More，每項 15px 線條圖示＋12.5px 字、未選 #A7ABB2；選中項是白色膠囊（高 34、帶 0 2px 8px 陰影）黑字，切換時白塊以彈性曲線 cubic-bezier(.3,1.3,.4,1) .5s 滑過去、寬度同步變。右側：白色「All locations」膠囊（定位圖示）、白色圓形搜尋、白色圓形鈴鐺＋紅色數字徽章 6（白描邊）、黑色「Ask Clinova」膠囊（綠色星芒圖示 #4BD38A）。\n病患列表頁：標題「Patients」26px 粗、字距 −.03em，副標「18,500 active patients across Northstar, Lakeside and Westbrook」；右側白色搜尋框（250 寬、⌘K 鍵帽，輸入時即時過濾姓名或 MRN 末碼）、白色 Filters、Export、黑色 + Add patient，全部高 36 圓角 18。\n白色大面板（圓角 22、內距 16/18）：左上灰底分段籤（#EEF0F1、高 34）All patients · 18,500／Seen today · 62／Admitted · 116／Follow-up due · 214／Outreach · 38，選中白塊滑動（.45s 彈性）；右上「Sorted by」＋灰色膠囊「⇅ Next visit」（點一下改依姓名排序，列以 FLIP .52s 滑到新位置）。\n表頭灰底圓角 11、高 34、10.5px 灰字：勾選框｜Patient｜Age · Sex｜Department｜Care team｜Location｜Next visit｜Coverage｜Status｜齒輪。列高 49、髮線分隔、滑過 #F7F8F8：圓角勾選框（選中黑底白勾、列轉淡綠）；姓名 11.8px 粗＋「MRN ••4821」9.8px 灰；年齡性別；科別；醫師 24px 圓頭像＋姓名；地點；下次看診兩行（粗體時間＋灰色事由，例如 Today, 2:30 PM／Follow-up、Bed N-412／Inpatient, day 3、Due since Dec 2／Follow-up overdue）；保險；狀態膠囊（高 21、圓角 11、前面 5px 圓點）；最右 ··· 。\n狀態八色：In visit 綠（#E3F5EA／#1D8A4F）、Checked in 藍（#E5EEFC／#2C63C8）、Results pending 靛（#E9ECFC／#4153C6）、Upcoming 與 Scheduled 灰（#F0F1F2／#6F747B）、Auth pending 琥珀（#FDF0DB／#B06C0D）、Admitted 黑底白字、Follow-up due 紅（#FDE6E3／#C4392B）、Outreach 紫（#F0E9FB／#7448C4）。底部「Showing 1–10 of 18,500」＋分頁（目前頁黑色圓角方塊）。\n切換分頁籤或搜尋：列逐列「模糊→清晰」浮現（每列 opacity 0、blur 10px、translateY 6px → 清楚，.44s，間隔 38ms）。\n進入個人頁：點任一列 → 列表面板模糊淡出（blur 8px、.3s）→ 頁首換成圓形白色返回箭頭＋病患姓名 23px＋麵包屑「Patients / Profile · MRN ••4821」，右側白色「Message care team」與黑色「Book follow-up」；下方三欄卡片（292／528／其餘，間距 16）先以骨架出現（灰色流光條），再依序「模糊→清晰」浮起（每張 .52s、間隔 60ms，內容再晚 380ms＋70ms·i 從 blur 6px 清晰）。個人頁可上下捲動。\n左欄：①個人卡：52px 頭像、姓名 15.5px 粗、「68 · Female · MRN ••4821」；三顆小膠囊（綠色 • In visit、Lakeside、Medicare）；六列鍵值（14px 灰圖示＋灰標籤，右側黑字）：Date of birth ••/••/1958、Phone (312) •••-4419、Language、Primary doctor、Coverage、Last visit；灰色全寬膠囊鈕「👁 Reveal contact details」，下方盾牌＋「Needs an access reason. Logged to the audit trail.」。按下展開「Why do you need access?」三顆理由（Scheduling／Care coordination／Billing），選了才把生日與電話以模糊淡入顯示完整值，按鈕改「Hide contact details」，說明轉綠「Revealed for Scheduling · logged 2:24 PM by …」。②Upcoming：「2 appointments booked」，每列灰色日期方塊（DEC／30）＋項目名＋時間地點＋右側膠囊：Echocardiogram 綠字 Auth approved；Cardiology follow-up 灰色 Proposed（預約後整列轉淡綠底 #ECF8F1、日期方塊變白、膠囊彈出綠字 Booked）。③Care team：主治醫師（白袍頭像）、護理師、帳務人員。\n中欄：①Today's visit：副標「Cardiology follow-up · Lakeside · Room C-206」＋右上綠色 In visit；四段進度條（5px、間距 7）Checked in 2:04 PM／Vitals 2:12 PM／With Dr Raman Since 2:21 PM（綠色流動漸層、時間綠字）／Checkout Next（灰軌）；進場時四段每 260ms 依序由左向右畫出、標籤從模糊變清楚。下方三格灰底數字卡（#F6F7F7、圓角 15）：Wait before visit 17 min／Clinic average 17 min、Time with doctor 24 min／Booked for 30 min、Copay due $40／琥珀色 Not collected yet；數字 0.9 秒 ease-out 從 0 跳到值。②Visit history：「Last 12 months · 9 visits」，右上分段籤 Visits／Results／Billing／Documents（白塊滑動），表格灰色表頭＋48px 列：Date、Visit（粗體＋醫師或 Diagnostics 灰字）、Location、Wait、Billing（Open 琥珀、Paid 綠）；換分頁時整張表換欄位（Results：檢驗、數值、開單醫師、High/Normal；Billing：項目、保險、自付、狀態；Documents：文件、類型、大小、Draft/Signed），列逐列模糊淡入。底部「Billed, 12 months $4,860｜Patient paid $310｜Open balance $40」＋灰色 View all visits。\n右欄：①Visit prep（AI）：38px 綠色立體圓（徑向 #6FE0A4→#23A35F→#12814A＋綠色投影）內白色星芒，「Visit prep／Clinova AI · updated 2 min ago」，右上綠色「3 items」；三條清單逐條出現（每條 blur 4px→清楚、綠色圓勾以 cubic-bezier(.3,1.6,.5,1) 彈出）：Collect the $40 copay at checkout.／Echo on Dec 30 has Medicare prior auth, approved Dec 12.／第三條逐字打出「Dr Raman asked for a 4 week follow-up. Jan 13, 10:30 AM is open.」帶閃爍黑色游標，打完才浮出黑色「📅 Book Jan 13」與灰色 Dismiss。按 Book（或頁首 Book follow-up）：按鈕壓縮彈回並變「✓ Booked」、第三條改寫成「Follow-up booked: Jan 13, 10:30 AM with Dr Raman.」並轉淡綠底、底部中央浮出深灰半透明提示「✓ Follow-up booked: Tue, Jan 13 at 10:30 AM」（.45s 彈性上升、2.6 秒後消失）、左欄 Upcoming 同步變 Booked。Dismiss → 收成「Dismissed for this visit. Undo」。卡底小字「Built from scheduling and billing records. Not clinical advice.」。②Latest vitals：「Recorded today at 2:12 PM」，2×2 灰底數字卡（Blood pressure 132/84 mmHg、Heart rate 76 bpm、Oxygen saturation 97 %、Weight 154 lb，各帶 13px 線條圖示）；「Systolic pressure, last 5 visits」五根圓頂長條（淡薄荷漸層 #D7F2E1→#C6EBD4，最後 Today 深綠 #45BF7C→#1F9257），柱頂數字、柱下 Jul／Sep／Oct／Dec 2／Today。滑過任一柱：其他柱變淡、出現綠色虛線垂直線＋柱頂白心綠環圓點＋深色提示框（#1B1D20、圓角 11：「Jul · 138 mmHg / Systolic at check-in」、「Dec 2 · 131 mmHg / Last visit」、「Today · 132 mmHg / Recorded at 2:12 PM」），三者一起以 .35s 彈性滑到新柱。卡底「Clinician entered. … does not interpret them.」。\n適用：診所／醫院病患管理、任何「清單 → 單一對象詳情＋AI 建議下一步」的後台（設備管理、客戶管理、案件管理可直接換資料）；敏感欄位需理由才揭露適合有稽核要求的系統。",
+      "tags": [
+        "病患管理",
+        "AI 助理",
+        "清單詳情",
+        "稽核揭露",
+        "長條提示"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "懸停",
+        "捲動",
+        "自動播放"
+      ],
+      "source": "Instagram Reel：ui.iliasmiah000〈A clinic team opens a patient and still has to hunt for the next step〉",
+      "hue": 148,
+      "addedAt": "2026-12-19",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "db-14"
     }
   ]
 }
