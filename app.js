@@ -29,7 +29,7 @@ let entries = [], cats = [], folders = [], loaded = false, editing = null, route
 /* 瀏覽狀態：類別或資料夾（二選一）、狀態、星號、搜尋，加上 UIBOWL 式的多重篩選（平台、互動方式可疊加）、只看可操作、流程檢視、排序 */
 const SORTS = [['code', '代號'], ['new', '最新加入'], ['star', '星號優先'], ['name', '名稱']];
 const PLATFORMS = ['手機', '桌面'], INTERACTS = ['拖曳', '懸停', '長按', '捲動', '自動播放'];
-const view = {cat:'全部', folder:'', status:'全部', star:false, q:'', plat:[], inter:[], live:false, flow:false, sort:'code'};
+const view = {cat:'全部', folder:'', status:'全部', star:false, q:'', plat:[], inter:[], live:false, flow:false, sort:'code', dom:[]};
 try { const v = JSON.parse(localStorage.getItem('uilib.sort')); if (SORTS.some(s => s[0] === v)) view.sort = v; } catch (_) {}
 
 function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
@@ -39,7 +39,7 @@ function hueOf(e){
   let h = 0; for (const c of String(e.id || e.code || '')) h = (h * 31 + c.charCodeAt(0)) % 360; return h;
 }
 const groupOf = name => (cats.find(c => c.name === name) || {}).group || '';
-const filtersOn = () => view.cat !== '全部' || view.folder || view.status !== '全部' || view.star || view.q.trim() || view.plat.length || view.inter.length || view.live || view.flow;
+const filtersOn = () => view.cat !== '全部' || view.folder || view.status !== '全部' || view.star || view.q.trim() || view.plat.length || view.inter.length || view.dom.length || view.live || view.flow;
 const platOf = e => Array.isArray(e.platform) && e.platform.length ? e.platform : PLATFORMS;
 /* skip：算某一組篩選的件數時，先不套用那一組本身（同組是「或」，不同組是「且」） */
 function match(e, skip){
@@ -51,7 +51,8 @@ function match(e, skip){
     (skip === 'plat' || !view.plat.length || view.plat.some(p => platOf(e).includes(p))) &&
     (skip === 'inter' || !view.inter.length || view.inter.some(k => (e.interact || []).includes(k))) &&
     (skip === 'live' || !view.live || !!e.preview) &&
-    (!q || [e.code, e.name, e.en, e.desc, e.category, (e.tags || []).join(' '), (e.interact || []).join(' '), e.flow || ''].join(' ').toLowerCase().includes(q));
+    (skip === 'dom' || !view.dom.length || view.dom.some(d => entDoms(e).includes(d))) &&
+    (!q || [e.code, e.name, e.en, e.desc, e.category, (e.tags || []).join(' '), (e.interact || []).join(' '), e.flow || '', (e.parts || []).map(p => p.name).join(' '), (e.fit || []).map(x => x.d).join(' ')].join(' ').toLowerCase().includes(q));
 }
 const SORT_FN = {
   code: byCode,
@@ -60,7 +61,7 @@ const SORT_FN = {
   name: (a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hant') || byCode(a, b)
 };
 function filtered(){ return entries.filter(e => match(e)).sort(SORT_FN[view.sort] || byCode); }
-function clearFilters(){ Object.assign(view, {cat:'全部', folder:'', status:'全部', star:false, q:'', plat:[], inter:[], live:false, flow:false}); $('q').value = ''; }
+function clearFilters(){ Object.assign(view, {cat:'全部', folder:'', status:'全部', star:false, q:'', plat:[], inter:[], dom:[], live:false, flow:false}); $('q').value = ''; }
 const folderName = id => (folders.find(f => f.id === id) || {}).name || '';
 
 /* BG 系列：背景效果示範，點一下會互動 */
@@ -261,7 +262,7 @@ const GLSTAR = (n, t) => Array.from({length: 5}, (_, i) => `<s class="${i < n ? 
 const GLCAL = () => '日一二三四五六'.split('').map(d => `<i class="wd">${d}</i>`).join('') + Array.from({length: 21}, (_, i) => `<i class="${i === 13 ? 'sel' : ''}">${i + 1}</i>`).join('');
 Object.assign(GL, {
   avatar: GLB('專案成員') + '<span class="gbx"><span class="grw"><s class="gav ph lg"><s class="gon gfx"></s></s><s class="gav lg">王</s><s class="gav lg c2">林</s><span class="gavg"><s class="gav">陳</s><s class="gav c2">李</s><s class="gav c3">+3</s></span></span><span class="grow"><s class="gav ph"></s><span class="tx"><b>王小明</b><small>品保部・簽核人</small></span></span></span>',
-  button: GLB('送出請購') + '<span class="gbx"><span class="grw"><u class="p gtg"><s class="v1">送出</s><s class="v2"><s class="gmini"></s>送出中…</s></u><u>儲存草稿</u><u class="tb">取消</u></span><span class="grw"><u class="dgr">刪除</u><u class="p ds">停用</u></span><small>主要／次要／文字／危險／停用</small></span>',
+  button: GLB('送出請購') + '<span class="gbx"><span class="grw"><u class="p gtg"><s class="v1">送出</s><s class="v2"><s class="gmini"></s>送出中…</s></u><u>儲存草稿</u><u class="trb">取消</u></span><span class="grw"><u class="dgr">刪除</u><u class="p ds">停用</u></span><small>主要／次要／文字／危險／停用</small></span>',
   buttongroup: GLB('公告編輯') + '<span class="gbx"><span class="gbg"><u class="on t">B</u><u><i>I</i></u><u>U</u></span><span class="gbg"><u class="on">靠左</u><u>置中</u><u>靠右</u></span><span class="gpg" style="position:static"><i></i><i></i><i></i></span></span>',
   card: GLB('設備') + '<span class="gbx grw2"><span class="gcd gcard gtg"><s class="gimg"></s><span class="gcb"><b>疫苗冷藏櫃</b><small>庫存 12 台・2–8 °C</small><u class="p">查看</u></span></span><span class="gcd gcard"><s class="gimg b"></s><span class="gcb"><b>瓶蓋 20mm</b><small>庫存 3,000 個</small><u>查看</u></span></span></span>',
   carousel: GLB('最新消息') + '<span class="gcar"><span class="gtrk"><span class="gsl s1"><b>11 月盤點公告</b></span><span class="gsl s2"><b>新供應商上線</b></span><span class="gsl s3"><b>系統維護通知</b></span></span><u class="ga l">‹</u><u class="ga r">›</u><span class="gdts"><s></s><s></s><s></s></span></span>',
@@ -643,7 +644,7 @@ function renderNav(){
   const extra = [...new Set(entries.map(e => e.category).filter(n => n && !known.has(n)))].map(n => ({name: n, group: '其他'}));
   const all = cats.concat(extra), groups = [...new Set(all.map(c => c.group))];
   const fcount = id => entries.filter(e => (e.folders || []).includes(id)).length;
-  $('side').innerHTML = `<button type="button" class="sc" data-cat="全部" aria-pressed="${view.cat === '全部' && !view.folder}"><span>全部類別</span><b>${entries.length}</b></button>` +
+  $('side').innerHTML = `<button type="button" class="sc mixsc" data-act="mixpage" aria-pressed="${route === 'mix'}"><span>${icon('grid')}元件組合</span><b>${mix.items.length || ''}</b></button><button type="button" class="sc" data-cat="全部" aria-pressed="${route !== 'mix' && view.cat === '全部' && !view.folder}"><span>全部類別</span><b>${entries.length}</b></button>` +
     `<div class="sg fg"><h4>我的資料夾</h4>${folders.map(f => `<button type="button" class="sc fd" data-folder="${esc(f.id)}" aria-pressed="${view.folder === f.id}"><span>${icon('folder')}${esc(f.name)}</span><b>${fcount(f.id) || ''}</b></button>`).join('')}<button type="button" class="sc add" data-act="newfolder"><span>＋ 新資料夾</span></button></div>` +
     groups.map(g => `<div class="sg${all.some(c => c.group === g && count(c.name)) ? '' : ' none'}"><h4>${esc(g)}</h4>${all.filter(c => c.group === g).map(c => { const n = count(c.name);
       return `<button type="button" class="sc${n ? '' : ' none'}" data-cat="${esc(c.name)}" aria-pressed="${!view.folder && view.cat === c.name}"${n ? '' : ' disabled'}><span>${esc(c.name)}</span><b>${n || ''}</b></button>`; }).join('')}</div>`).join('');
@@ -658,6 +659,7 @@ function cardHTML(e, i){
       <button type="button" class="fbtn" data-act="folder" aria-pressed="${!!(e.folders || []).length}" aria-label="加入資料夾">${icon('folder')}</button>
       <button type="button" class="star" data-act="star" aria-pressed="${!!e.star}" aria-label="星號">★</button>
     </div>
+    ${(e.parts || []).length ? `<p class="dfit">${entDoms(e).map(domChip).join('')}<span class="mono">${e.parts.length} 個元件</span></p>` : ''}
     ${(e.flow && !view.flow) ? `<span class="mono flowtag">${esc(e.flow)}<i>/</i>第 ${e.step} 頁</span>` : ''}
   </article>`;
 }
@@ -670,6 +672,7 @@ function fbarHTML(){
     <label class="fc sort"><span class="mono">排序</span><select data-f="sort" aria-label="排序">${SORTS.map(([k, l]) => `<option value="${k}"${k === view.sort ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
     <span class="fh mono">平台</span>${PLATFORMS.map(p => chip('plat', p, p, view.plat.includes(p), cnt('plat', e => platOf(e).includes(p)))).join('')}
     <span class="fh mono">互動</span>${INTERACTS.map(k => chip('inter', k, k, view.inter.includes(k), cnt('inter', e => (e.interact || []).includes(k)))).join('')}
+    <span class="fh mono">適用</span>${DOMAINS.map(x => chip('dom', x.d, `<i class="dd" style="--dh:${x.h}"></i>${esc(x.d)}`, view.dom.includes(x.d), cnt('dom', e => entDoms(e).includes(x.d)))).join('')}
     <span class="fh mono">檢視</span>${chip('live', '', '只看可操作', view.live, cnt('live', e => !!e.preview))}${chip('flow', '', '流程', view.flow, flows)}
   </div>`;
 }
@@ -690,7 +693,7 @@ function renderGrid(){
   const fname = view.folder && folderName(view.folder);
   const crumb = fname ? ['資料夾', fname] : view.cat === '全部' ? ['全部'] : [groupOf(view.cat), view.cat].filter(Boolean);
   const title = view.q.trim() ? `「${esc(view.q.trim())}」` : fname ? esc(fname) : view.cat === '全部' ? (view.flow ? '多頁流程' : '介面樣式範例') : esc(view.cat);
-  const facts = [...view.plat, ...view.inter, view.live && '只看可操作'].filter(Boolean);
+  const facts = [...view.plat, ...view.inter, ...view.dom.map(d => '適合' + d), view.live && '只看可操作'].filter(Boolean);
   $('main').innerHTML = `<section class="hero">
       <p class="mono crumb">${crumb.map(c => `<i>/</i>${esc(c)}`).join(' ')}</p>
       <h1>${title}</h1>
@@ -703,6 +706,159 @@ function renderGrid(){
       : `<p class="empty">${fname && !entries.some(e => (e.folders || []).includes(view.folder)) ? '這個資料夾還是空的。在任何一款的卡片或示範頁按資料夾圖示，就能放進來。' : entries.length ? '目前的篩選條件下沒有東西。' : loaded ? '還沒有任何條目。把截圖或影片傳給 Claude 說「加入靈感庫」，就會出現在這裡。' : ''}</p>`}`;
   if (list.length) animateNext = false;
 }
+
+/* 適用場景與元件組合：全介面款在條目裡多了 fit（整體適合哪些工作）與 parts（元件拆解，每個元件也有自己的 fit）。
+   組合籃只存在這台裝置（uilib.mix）：把不同款的元件放在一起，複製成一段給 Claude Code 的指令，用一款當樣式基底組出新介面。 */
+const DOMAINS = [
+  {d:'GMP', name:'GMP 品質', hint:'偏差、CAPA、變更、稽核、放行', h:214},
+  {d:'水系統', name:'水系統', hint:'取樣點、警戒／行動限、趨勢', h:188},
+  {d:'PQR', name:'PQR', hint:'年度回顧、批次趨勢、製程能力、OOS', h:270},
+  {d:'設備', name:'設備管理', hint:'清冊、校正保養、確效、停機影響', h:28},
+  {d:'文件', name:'文件管理', hint:'SOP 版次、會簽、電子簽、發行', h:140},
+  {d:'訓練', name:'教育訓練', hint:'訓練指派、完訓率、到期', h:330}
+];
+const RECIPES = [
+  {name:'純水系統監控台', d:'水系統', base:'DB-15', desc:'廠區圖上直接看每個使用點的最新結果，流向圖看「點位→項目→判定」，超限即時警示，再跑一次判讀流程開偏差。',
+   items:['DB-15.kpi','DB-02.mapbase','DB-02.layers','DB-02.popcard','DB-15.sankey','DT-01.heatmap','DB-03.valuecard','DB-07.range','DB-11.alerts','DB-15.builder']},
+  {name:'PQR 年度回顧', d:'PQR', base:'DB-14', desc:'一個產品一整年的批次、趨勢、製程能力與異常一頁讀完；底部拖回顧期間，AI 逐步產出結論草稿。',
+   items:['DB-03.header','DB-03.yearscrub','DB-03.timeline','DT-01.spark','DB-07.range','DB-15.sankey','DB-03.labcard','DB-10.cards','DB-12.copilot']},
+  {name:'設備管理系統', d:'設備', base:'DB-14', desc:'清冊→設備詳情→履歷時間軸；校正到期甘特、排程衝突、公用系統停機的影響範圍都在同一套。',
+   items:['DB-14.seg','DB-14.table','DT-01.sticky','DB-03.header','DB-03.timeline','DB-09.renewals','DB-06.lanes','DB-06.conflict','DB-15.fleet','DB-14.aiprep']},
+  {name:'文件管理（SOP 生命週期）', d:'文件', base:'DB-09', desc:'SOP 從起草、會簽、紅線比對、電子簽到發行與訓練指派，每一步都進稽核軌跡。',
+   items:['DB-04.stacks','DB-04.overdue','DB-09.redline','DB-09.versions','DB-05.matrix','DB-07.approvals','DB-09.paper','DB-09.seal','DB-15.patch','DB-09.journal']},
+  {name:'偏差／CAPA 追蹤', d:'GMP', base:'DB-04', desc:'偏差看板一眼找出逾期與瓶頸，審查會多部門評估，CAPA 任務追到結案。',
+   items:['DB-04.summary','DB-04.stacks','DB-04.overdue','DB-04.convrate','DB-05.matrix','DB-05.verdict','DB-03.eventcard','DB-12.board','DB-08.funnel','DB-09.journal']},
+  {name:'教育訓練矩陣', d:'訓練', base:'DB-07', desc:'人員×SOP 的訓練指派與完訓狀態，部門完訓率與到期預警。',
+   items:['DB-07.seats','DT-01.heatmap','DB-15.patch','DB-11.coverage','DB-09.renewals','DB-03.countdown','DT-01.bulk']}
+];
+const LS_MIX = 'uilib.mix';
+let mix = Object.assign({items: [], base: '', goal: '', dom: ''}, jget(LS_MIX, {})), mixDom = '';
+const saveMix = () => jset(LS_MIX, mix);
+const domH = d => (DOMAINS.find(x => x.d === d) || {h: 0}).h;
+const domChip = d => `<span class="dch" style="--dh:${domH(d)}">${esc(d)}</span>`;
+const entDoms = e => { const s = new Set([...(e.fit || []), ...(e.parts || []).flatMap(p => p.fit || [])].map(x => x.d)); return DOMAINS.map(x => x.d).filter(d => s.has(d)); };
+function findPart(id){
+  const i = String(id).lastIndexOf('.'), code = id.slice(0, i), k = id.slice(i + 1);
+  const e = entries.find(x => x.code === code), p = e && (e.parts || []).find(x => x.k === k);
+  return p ? {e, p} : null;
+}
+const howFor = (p, d) => ((p.fit || []).find(x => x.d === d) || {}).how || '';
+function partHTML(e, p, d){
+  const id = e.code + '.' + p.k, on = mix.items.includes(id), fits = d ? (p.fit || []).filter(x => x.d === d) : (p.fit || []);
+  return `<li class="part" data-pid="${esc(id)}">
+    <div class="phd"><span class="mono">${esc(id)}</span><b>${esc(p.name)}</b><button type="button" class="mixb" data-act="mix" aria-pressed="${on}">${on ? '✓ 已加入' : '＋ 組合'}</button></div>
+    <p>${esc(p.what)}</p>
+    ${fits.length ? `<ul class="pfit">${fits.map(x => `<li>${domChip(x.d)}<span>${esc(x.how)}</span></li>`).join('')}</ul>` : ''}
+  </li>`;
+}
+function fitHTML(e){
+  if (!(e.fit || []).length && !(e.parts || []).length) return '';
+  return `${(e.fit || []).length ? `<h2 class="mono">適用場景</h2><ul class="fitl">${e.fit.map(x => `<li>${domChip(x.d)}<p>${esc(x.how)}</p></li>`).join('')}</ul>` : ''}
+    ${(e.parts || []).length ? `<h2 class="mono mh2"><span>元件拆解<i>/</i>${e.parts.length} 個</span><a class="link" href="#mix">去組合 →</a></h2>
+      <p class="small fitnote">每個元件都能拆出來用。按「＋ 組合」放進組合籃，到「元件組合」頁跟別款的元件湊成新介面。</p>
+      <ol class="parts">${e.parts.map(p => partHTML(e, p)).join('')}</ol>` : ''}`;
+}
+function toggleMix(id, btn){
+  const on = mix.items.includes(id);
+  mix.items = on ? mix.items.filter(x => x !== id) : mix.items.concat(id);
+  if (!mix.base && mix.items.length) mix.base = id.slice(0, id.lastIndexOf('.'));
+  if (!mix.items.length) mix.base = '';
+  saveMix();
+  if (btn) { btn.setAttribute('aria-pressed', !on); btn.textContent = on ? '＋ 組合' : '✓ 已加入'; }
+  toast(on ? `已從組合拿掉（剩 ${mix.items.length} 個）` : `已加入組合（共 ${mix.items.length} 個）`);
+}
+function mixText(){
+  const base = entries.find(x => x.code === mix.base), d = mix.dom;
+  const rows = mix.items.map(findPart).filter(Boolean).map(({e, p}, i) => {
+    const how = d && howFor(p, d);
+    return `${i + 1}. ${e.code}.${p.k} ${p.name}（出自 ${e.code} ${e.name}）：${p.what}${how ? `\n   這裡用來：${how}` : ''}`;
+  });
+  return [
+    '用 UI 靈感庫的元件組一個新介面。',
+    `用途：${mix.goal.trim() || '（未填）'}${d ? `（${d}）` : ''}`,
+    base ? `樣式基底：${base.code} ${base.name}。整個畫面的色票、字體、圓角、陰影、動效都照這一款；其他元件只取結構與互動，改用這套樣式，不要混搭。` : '',
+    '元件：', ...rows,
+    '先讀 ui-library-data 的 entries.json 裡這些條目的 spec 與 parts，規劃版面（哪個元件放哪裡、彼此怎麼連動、資料怎麼共用），再完整實作，不要簡化。'
+  ].filter(Boolean).join('\n');
+}
+function mixTrayHTML(){
+  const list = mix.items.map(findPart).filter(Boolean);
+  const bases = [...new Set(list.map(x => x.e.code).concat(mix.base ? [mix.base] : []))].map(c => entries.find(x => x.code === c)).filter(Boolean);
+  return `<section class="tray" id="mixtray">
+    <header><h2 class="mono">我的組合<i>/</i>${list.length} 個元件</h2>${list.length ? '<button type="button" class="link" data-act="mixclear">清空</button>' : ''}</header>
+    ${list.length ? `<ol class="trl">${list.map(({e, p}, i) => `<li data-pid="${esc(e.code + '.' + p.k)}" style="--h:${hueOf(e)}">
+        <span class="mono tn">${String(i + 1).padStart(2, '0')}</span>
+        <a href="#${encodeURIComponent(e.id)}"><b>${esc(p.name)}</b><span class="mono">${esc(e.code + '.' + p.k)}<i>/</i>${esc(e.name)}</span>${mix.dom && howFor(p, mix.dom) ? `<em>${esc(howFor(p, mix.dom))}</em>` : ''}</a>
+        <span class="trb"><button type="button" data-act="mixup" aria-label="往上"${i ? '' : ' disabled'}>↑</button><button type="button" data-act="mixdown" aria-label="往下"${i < list.length - 1 ? '' : ' disabled'}>↓</button><button type="button" data-act="mixdel" aria-label="拿掉">×</button></span>
+      </li>`).join('')}</ol>
+      <div class="tform">
+        <label><span class="mono">用途</span><input id="mix-goal" value="${esc(mix.goal)}" placeholder="例如：純水系統監控台" autocomplete="off"></label>
+        <label><span class="mono">領域</span><select id="mix-dom"><option value="">不指定</option>${DOMAINS.map(x => `<option value="${esc(x.d)}"${x.d === mix.dom ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+        <label><span class="mono">樣式基底</span><select id="mix-base">${bases.map(x => `<option value="${esc(x.code)}"${x.code === mix.base ? ' selected' : ''}>${esc(x.code + ' ' + x.name)}</option>`).join('')}</select></label>
+      </div>
+      <p class="small">同一個畫面只用一種樣式語言：基底那一款決定外觀，其他元件換成它的樣式。</p>
+      <div class="acts"><button type="button" class="btn pri" data-act="mixcopy">複製組合指令</button><button type="button" class="btn" data-act="mixshow">看指令內容</button></div>
+      <pre class="mixpre" hidden></pre>`
+    : '<p class="small">還是空的。從下面的現成配方載入一組，或在任一元件按「＋ 組合」。</p>'}
+  </section>`;
+}
+function renderMix(){
+  const all = entries.filter(e => (e.parts || []).length).sort(byCode), d = mixDom;
+  const nParts = all.reduce((n, e) => n + e.parts.length, 0);
+  const recs = RECIPES.filter(r => !d || r.d === d);
+  const cnt = x => all.reduce((n, e) => n + e.parts.filter(p => (p.fit || []).some(f => f.d === x)).length, 0);
+  $('main').innerHTML = `<section class="hero mixhero">
+      <a class="mono back" href="#">← 回到範例牆</a>
+      <p class="mono crumb"><i>/</i>元件組合</p>
+      <h1>元件組合</h1>
+      <p class="desc">${all.length} 款全介面 UI 拆成 ${nParts} 個元件，每個都標好適合 GMP、水系統、PQR、設備、文件、訓練的哪一種工作。挑幾個放進組合，選一款當樣式基底，複製成指令交給 Claude Code，就能組出一個全新的介面。</p>
+    </section>
+    <div class="fbar" role="toolbar" aria-label="依領域篩選">
+      <span class="fh mono">領域</span><button type="button" class="fc" data-mdom="" aria-pressed="${!d}">全部<b>${nParts}</b></button>
+      ${DOMAINS.map(x => `<button type="button" class="fc" data-mdom="${esc(x.d)}" aria-pressed="${d === x.d}"><i class="dd" style="--dh:${x.h}"></i>${esc(x.name)}<b>${cnt(x.d)}</b></button>`).join('')}
+    </div>
+    ${d ? `<p class="mono dhint">${esc(DOMAINS.find(x => x.d === d).hint)}</p>` : ''}
+    <div class="mixwrap">
+      ${mixTrayHTML()}
+      ${recs.length ? `<h2 class="mono mxh">現成配方<i>/</i>${recs.length}</h2>
+      <div class="recipes">${recs.map((r, ri) => { const ok = r.items.map(findPart).filter(Boolean), be = entries.find(x => x.code === r.base);
+        return `<article class="recipe" style="--dh:${domH(r.d)}">
+          <p class="mono">${domChip(r.d)}<span>樣式基底<i>/</i>${esc(r.base)}${be ? ' ' + esc(be.name) : ''}</span></p>
+          <h3>${esc(r.name)}</h3><p>${esc(r.desc)}</p>
+          <ol>${ok.map(({e, p}) => `<li><span class="mono">${esc(e.code)}</span>${esc(p.name)}</li>`).join('')}</ol>
+          <button type="button" class="btn" data-act="mixrecipe" data-r="${RECIPES.indexOf(r)}">載入這組（${ok.length} 個）</button>
+        </article>`; }).join('')}</div>` : ''}
+      <h2 class="mono mxh">所有元件${d ? `<i>/</i>適合${esc(d)}` : ''}</h2>
+      ${all.map(e => { const ps = e.parts.filter(p => !d || (p.fit || []).some(f => f.d === d)); if (!ps.length) return '';
+        return `<section class="pgroup" style="--h:${hueOf(e)}">
+          <header><a href="#${encodeURIComponent(e.id)}"><span class="mono">${esc(e.code)}</span><b>${esc(e.name)}</b></a><span class="dchs">${entDoms(e).map(domChip).join('')}</span></header>
+          ${d && (e.fit || []).some(f => f.d === d) ? `<p class="gfit">整體：${esc(e.fit.find(f => f.d === d).how)}</p>` : ''}
+          <ol class="parts">${ps.map(p => partHTML(e, p, d)).join('')}</ol>
+        </section>`; }).join('')}
+    </div>
+    ${mix.items.length ? `<button type="button" class="mixpill" data-act="totray"><b>${mix.items.length}</b> 個元件・看組合 ↑</button>` : ''}`;
+}
+function mixRerender(keepY = true){ const y = window.scrollY; renderMix(); if (keepY) window.scrollTo(0, y); }
+function mixTap(ev){
+  const md = ev.target.closest('[data-mdom]');
+  if (md) { mixDom = md.dataset.mdom; if (mixDom) { mix.dom = mixDom; saveMix(); } mixRerender(); return true; }
+  const b = ev.target.closest('[data-act]'); if (!b) return false;
+  const a = b.dataset.act, li = b.closest('[data-pid]'), id = li && li.dataset.pid, i = mix.items.indexOf(id);
+  if (a === 'mix') { toggleMix(id, b); mixRerender(); return true; }
+  if (a === 'mixdel') { mix.items.splice(i, 1); if (!mix.items.length) mix.base = ''; else if (!mix.items.some(x => x.startsWith(mix.base + '.'))) mix.base = mix.items[0].slice(0, mix.items[0].lastIndexOf('.')); saveMix(); mixRerender(); return true; }
+  if (a === 'mixup' || a === 'mixdown') { const j = i + (a === 'mixup' ? -1 : 1); [mix.items[i], mix.items[j]] = [mix.items[j], mix.items[i]]; saveMix(); mixRerender(); return true; }
+  if (a === 'mixclear') { if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '再按一次清空'; return true; } mix = {items: [], base: '', goal: '', dom: ''}; saveMix(); mixRerender(); return true; }
+  if (a === 'mixrecipe') { const r = RECIPES[+b.dataset.r]; mix = {items: r.items.filter(findPart), base: r.base, goal: r.name, dom: r.d}; saveMix(); renderMix(); $('mixtray').scrollIntoView({behavior: 'smooth', block: 'start'}); toast(`已載入「${r.name}」`); return true; }
+  if (a === 'mixcopy') { const t = mixText(); navigator.clipboard.writeText(t).then(() => toast('已複製組合指令，貼給 Claude Code 就行'), () => { const pre = document.querySelector('.mixpre'); pre.textContent = t; pre.hidden = false; toast('沒辦法自動複製，請長按下面的文字複製'); }); return true; }
+  if (a === 'mixshow') { const pre = document.querySelector('.mixpre'); pre.textContent = mixText(); pre.hidden = !pre.hidden; b.textContent = pre.hidden ? '看指令內容' : '收起指令'; return true; }
+  if (a === 'totray') { $('mixtray').scrollIntoView({behavior: 'smooth', block: 'start'}); return true; }
+  return false;
+}
+$('main').addEventListener('input', ev => { if (ev.target.id === 'mix-goal') { mix.goal = ev.target.value; saveMix(); } });
+$('main').addEventListener('change', ev => {
+  if (ev.target.id === 'mix-base') { mix.base = ev.target.value; saveMix(); }
+  if (ev.target.id === 'mix-dom') { mix.dom = ev.target.value; saveMix(); mixRerender(); }
+});
 
 /* 單款示範頁 */
 function flowStripHTML(e){
@@ -738,6 +894,7 @@ function renderDetail(e){
       ${(e.tags || []).length ? `<div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
       <p class="mono facets"><span>平台<i>/</i>${platOf(e).map(esc).join('、')}</span>${(e.interact || []).length ? `<span>互動<i>/</i>${e.interact.map(esc).join('、')}</span>` : ''}</p>
       ${e.flow ? flowStripHTML(e) : ''}
+      ${fitHTML(e)}
       <h2 class="mono">規格</h2>
       ${lines.length ? `<ol class="spec">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : '<p class="empty">還沒寫規格。</p>'}
       ${e.note ? `<h2 class="mono">備註</h2><p class="note">${esc(e.note)}</p>` : ''}
@@ -749,9 +906,9 @@ function renderDetail(e){
 
 function render(){
   renderNav();
-  const e = route && entries.find(x => x.id === route);
-  document.body.classList.toggle('in-detail', !!e);
-  if (e) renderDetail(e); else renderGrid();
+  const isMix = route === 'mix', e = !isMix && route && entries.find(x => x.id === route);
+  document.body.classList.toggle('in-detail', !!e || isMix);
+  if (isMix) renderMix(); else if (e) renderDetail(e); else renderGrid();
   placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs();
 }
 function copyCmd(e){
@@ -802,7 +959,9 @@ $('main').addEventListener('click', ev => {
   if (ict) { icReplay(ict); return; }
   const mid = ev.target.closest('button.mid');
   if (mid) { mid.classList.remove('spin'); void mid.offsetWidth; mid.classList.add('spin'); return; }
+  if (route === 'mix' && mixTap(ev)) return;
   const b = ev.target.closest('[data-act]');
+  if (b && b.dataset.act === 'mix') { toggleMix(b.closest('[data-pid]').dataset.pid, b); renderNav(); return; }
   if (b && b.dataset.act === 'clear') { clearFilters(); animateNext = true; render(); return; }
   if (b && b.dataset.act === 'renamefolder') { openName(view.folder); return; }
   if (b && b.dataset.act === 'delfolder') {
@@ -814,7 +973,7 @@ $('main').addEventListener('click', ev => {
   const fc = ev.target.closest('button.fc');
   if (fc) {
     const k = fc.dataset.f, v = fc.dataset.v;
-    if (k === 'plat' || k === 'inter') view[k] = view[k].includes(v) ? view[k].filter(x => x !== v) : view[k].concat(v);
+    if (k === 'plat' || k === 'inter' || k === 'dom') view[k] = view[k].includes(v) ? view[k].filter(x => x !== v) : view[k].concat(v);
     else view[k] = !view[k];
     animateNext = true; const y = window.scrollY; render(); window.scrollTo(0, y); return;
   }
@@ -848,6 +1007,7 @@ $('tnav').addEventListener('click', ev => {
 $('side').addEventListener('click', ev => {
   const b = ev.target.closest('.sc'); if (!b || b.disabled) return;
   if (b.dataset.act === 'newfolder') { openName(''); return; }
+  if (b.dataset.act === 'mixpage') { location.hash = 'mix'; return; }
   if (b.dataset.folder) { view.folder = view.folder === b.dataset.folder ? '' : b.dataset.folder; view.cat = '全部'; }
   else { view.cat = b.dataset.cat; view.folder = ''; }
   toGrid(); if (!route) window.scrollTo(0, 0);
