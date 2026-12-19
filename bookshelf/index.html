@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>網頁書架</title>
+<meta name="apple-mobile-web-app-title" content="網頁書架">
+<meta name="theme-color" content="#2a1a12">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<script>
+// 入口頁：只負責主畫面圖示，點開後轉到 claude.ai 上的網頁書架
+var SHELF = "https://claude.ai/artifact/NabzMZeB5X2hWNCPvHZo2N";
+var setup = /setup/.test(location.hash + location.search);
+var standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+if (setup) {
+  // 拿掉 #setup，讓「加入主畫面」存的是乾淨的網址
+  history.replaceState(null, "", location.pathname);
+} else if (!standalone) {
+  location.replace(SHELF);
+}
+</script>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{
+    min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:22px;padding:max(32px,env(safe-area-inset-top)) 28px max(32px,env(safe-area-inset-bottom));
+    background:radial-gradient(120% 80% at 50% 0%,#4a2e1f 0%,#2a1a12 60%,#1c110b 100%);
+    color:#f4e8d4;font-family:"Noto Serif TC","Songti TC",serif;text-align:center;
+  }
+  img{width:132px;height:132px;border-radius:30px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  h1{font-size:28px;font-weight:700;letter-spacing:.12em}
+  p{font-size:15px;line-height:1.7;color:#d8c4a6;max-width:300px}
+  a.go{
+    display:block;width:100%;max-width:300px;padding:15px 0;border-radius:14px;
+    background:#c9923e;color:#2a1a12;font-size:17px;font-weight:700;text-decoration:none;letter-spacing:.1em;
+  }
+  .steps{display:none;max-width:320px;text-align:left;font-size:15px;line-height:1.8;color:#e9dcc6;
+    background:rgba(255,255,255,.06);border:1px solid rgba(244,232,212,.14);border-radius:14px;padding:16px 18px}
+  .steps ol{padding-left:1.3em}
+  .setup .steps{display:block}
+  .setup .hint{display:none}
+</style>
+</head>
+<body>
+  <img src="icon-512.png" alt="網頁書架">
+  <h1>網頁書架</h1>
+  <p class="hint">點下面的按鈕，會在 Safari 打開你的書架。</p>
+  <div class="steps">
+    <ol>
+      <li>按 Safari 下方的「分享」</li>
+      <li>選「加入主畫面」</li>
+      <li>把「打開為網頁 App」關掉</li>
+      <li>按「加入」</li>
+    </ol>
+  </div>
+  <a class="go" id="go" target="_blank" rel="noopener">打開書架</a>
+<script>
+  document.getElementById("go").href = SHELF;
+  if (setup) document.body.classList.add("setup");
+</script>
+</body>
+</html>
