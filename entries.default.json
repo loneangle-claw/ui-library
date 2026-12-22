@@ -7580,6 +7580,211 @@
           ]
         }
       ]
+    },
+    {
+      "id": "db-18",
+      "code": "DB-18",
+      "category": "儀表板",
+      "name": "Tidemark 2 專案規劃後台（拖一個連動三個）",
+      "en": "Project Planning Dashboard with Linked-task Drag (every page follows)",
+      "desc": "深色玻璃專案後台：甘特圖上拖動一個工作，相連的另兩個帶著彈性延遲跟上；放開後全站主色依「落後／準時」換色，Forecast、Up next、Tasks、Team 負載格、專案進度全部同步更新。",
+      "spec": "整體：深色玻璃專案規劃後台，設計尺寸 1200×1640。背景深青到深藍（左上青綠光暈、右側藍光），幾條斜向細光線穿過；App 外框圓角 28、頂邊亮白髮線（inset 0 1px rgba(255,255,255,.28)），內部半透明。卡片 rgba(12,22,30,.74)、圓角 22、1px 白 8% 邊與頂部 7% 高光；卡片間空隙點綴斜線網點（-55° 細線）。字體 Plus Jakarta Sans，標題 800、字距 −.03em。\n主色（accent）是狀態色：專案落後時＝萊姆綠 #c6f23a（深字 #0d1a07），回到準時＝青藍 #5cd2f7（深字 #04202c）；全站用到主色的地方（Logo、導覽選中、＋按鈕、Forecast 卡、甘特條、連接線、View all 連結、Team load 方塊、今天欄底色、List 鈕、進度卡）一起 .5–.6s 轉色。\n頁首 84 高：星芒 Logo（主色）＋「Tidemark 2 / Harbor Studio」；導覽膠囊 Timeline／Projects／Tasks／Team／Settings，選中＝主色 14% 底＋主色字＋28% 內框，指示塊用 .45s 彈性曲線滑到點擊的項目，點擊時有一圈白色漣漪擴散；搜尋框、通知鈕（紅色數字徽章，資料變動時 +1 並彈跳）、太陽鈕（切亮色主題）、主色＋按鈕（主色光暈）、頭像。\nTimeline：大標 42px「Timeline」＋「Monday, January 11 · 5 projects · 16 open tasks」（open tasks 淺青）；右側 All members ▾、＋ New project 玻璃按鈕。\n① Forecast 卡（265×410，主色實底＋左上白色漸層高光）：右側半個同心圓細線紋（repeating-radial-gradient 4.4px 間距）；行事曆圖示＋Forecast、右上圓形 ↗ 按鈕；超大數字 104px/800（預計完成日，15）＋「January / Friday」；底部白色半透明膠囊「⚑ Due Jan 13 ›」。\n② Launch email 甘特卡：主色小方塊＋標題 27px＋狀態標籤（紅「2 days past target」／綠「On time」）＋右側週切換「‹ Jan 11 – 15 ⌄ ›」。欄：Assignee 115px＋5 個工作日（138px），今天 Mon 11 欄有主色淡底、欄名主色；截止 Wed 13 欄名粉紅＋粉紅虛線＋頂端菱形。三列 Aiko／Jonas／Dev（列高 69），三條工作 Copy → Layout → Review 各佔一天（主色圓角 13、高 45、上半白色高光），前一條右端到下一條左端用主色 2px 圓角折線相連。\n拖曳（重點）：按住任何一條左右拖，被拖的那條跟著手指（放大 1.04、白框與主色光暈），另外兩條以彈性延遲追上（相鄰 lerp .16、隔一條 .1），折線每幀重畫；同時三個落點虛框（白 4.5% 底＋14% 內框）停在吸附後的日子；底部說明改成「Release for Jan 13 · 3 tasks」；狀態標籤即時變化。放開：三條以 .52s cubic-bezier(.3,1.25,.4,1) 依序（每條延遲 .05s）彈到吸附位置；全站主色換色；Forecast 數字 600ms 從 15 數到 13、星期淡出換成 Wednesday；通知 +1；Up next 依到期日重新排序，舊列用 FLIP 位移動畫、新列淡入上滑；Team load 重算。\n③ Other projects（740 寬）：Project 欄＋時間軸（Jan 4／Jan 18／Feb 1 細格線、今天白色豎線）＋Forecast 日期 ›；每個專案 2 層細條（高 14、圓角 5，紫 #9d8cff、藍 #48a8ff、綠 #2fe0a2、粉 #ff6f91），已完成的工作畫成空心外框。\n④ Team load（374 寬）：時鐘圖示 Workdays、MoTu WeTh Fr、Hours；每人一列（34px 首字母頭像、名字、5 個 18px 暗格，格內主色條寬度＝當天工時/每日容量、右側「16.8 / 40h」）。\n⑤ Up next：Task（圓圈勾圖示）／Project（色塊＋名稱）／Owner（頭像＋全名）／Status（In progress 藍、To do 灰藍、膠囊圓角 10）／Due date（逾期粉紅「4d late」、今天「Today」）。\nTasks 頁：「Tasks」＋「16 open of 18 · 1 late」（粉紅）；右側 List（主色實底）｜Board｜Calendar；工具列 Search、Filters、⚠ Late only · 1（開啟時粉紅）、Group Project ▾、Bulk edit、⬇ CSV。表格依專案分組（色塊＋名稱＋數量），每列：圓形勾選框（完成＝綠底黑勾）、名稱（可帶橘色 HIGH 標）＋「● 狀態 ☑ 2/4 💬 2」、負責人、Plan 計畫條（210 寬暗軌、白色今天豎線、專案色段落）、Due（Due today／Due Jan 12／Done · Jan 8）、右側主色外框膠囊「→ Start」或「✓ Done」。Board：To do／In progress／Done 三欄卡片。\nTeam 頁：「6 people · 99.4 of 224 h booked over the next 5 workdays」、Manage members；Next 10 workdays 負載格（人員欄 160＋10 天，格高 56 圓角 10），顏色依工時/容量：空、#173f3d、#1b5a51、#1f7866、滿載薄荷 #41e0b2（深字）、超量粉紅 #ff6f8a＋⚠；今天日期主色圓底；點格子白框選中，下方展開「Aiko · Mon Jan 11 / 3 of 6.4 h · 3.4 h free」與當天工作清單（色點、名稱、專案 · 日期、Carried over 粉紅、工時與進度條）。下方 2 欄個人卡：大頭像、姓名職稱、「20.2/40 h」、主色負載條、N open tasks、工作晶片、Show on timeline →。\nProjects 頁（Launch email 詳細）：← All projects、主色「Harbor Studio」標、大標、Lead 與日期範圍、頭像疊「3 on it」、Edit、主色 Add task；Progress 卡（主色實底、0%、On track／At risk 深色標、進度條、done/in progress/to do 圖例）；Booked this week 3 h；Forecast Jan 13（Due Jan 13 · On time）；Plan 迷你甘特（主色外框膠囊含頭像，依日期排列，白色今天線，Ships Jan 13 ◆）；Tasks 勾選（勾了進度跟著變）；People 每人工時。All projects 為 5 個專案列表（進度條、預測日、On track／At risk）。\n亮色主題：背景薄荷到淺藍，卡片白 82%，文字深墨，負載格改淺綠階，主色規則不變。\n切頁：舊頁淡出＋模糊 6px＋縮 .985（220ms），新頁從模糊放大 1.015 回正。\n適用情境：專案／排程後台，任何「一個工作改期，後面的工作與各頁統計都要跟著變」的介面。",
+      "tags": [
+        "甘特圖",
+        "相依任務",
+        "拖曳排程",
+        "負載熱度格",
+        "深色玻璃"
+      ],
+      "platform": [
+        "桌面"
+      ],
+      "interact": [
+        "拖曳",
+        "懸停",
+        "自動播放"
+      ],
+      "source": "Instagram Reel：renderloop.ui〈Loadstar 2 — Project planning dashboard（React + Tailwind，Drag one. Move three. Every page follows.）〉",
+      "hue": 78,
+      "addedAt": "2026-12-23",
+      "status": "收藏",
+      "star": false,
+      "note": "",
+      "preview": "db-18",
+      "fit": [
+        {
+          "d": "設備",
+          "how": "設備確效／PM 排程最合適：IQ → OQ → PQ 是天生的連動鏈，拖動 IQ 日期，OQ、PQ 自動跟著移；主色直接告訴你「趕得上／趕不上」放行日，Team 頁看工程師負載有沒有爆。"
+        },
+        {
+          "d": "PQR",
+          "how": "PQR 年度撰寫排程：資料彙整 → 統計 → QA 審核 → 核准 串成一條鏈，延誤時 Forecast 卡顯示預計完成日與「past target」天數。"
+        },
+        {
+          "d": "文件",
+          "how": "文件生命週期：起草 → 審核 → 核准 → 生效 → 教育訓練，改一個日期後面全部順延；Tasks 頁的 Late only 一鍵列出逾期文件。"
+        },
+        {
+          "d": "GMP",
+          "how": "變更管制／CAPA 行動計畫：每個行動項目有相依關係，拖一個看結案日會不會超過期限；Up next 就是本週該做的。"
+        },
+        {
+          "d": "訓練",
+          "how": "訓練排程與講師負載：Team 頁的 10 天負載格看講師、受訓人員哪天爆量（粉紅 ⚠），點格子看當天排了哪些課。"
+        },
+        {
+          "d": "水系統",
+          "how": "純水系統年度確效（三階段取樣）與停機保養：階段一延後，階段二、三自動跟著順延，並看出跟其他工程排程是否撞期。"
+        }
+      ],
+      "parts": [
+        {
+          "k": "linkdrag",
+          "name": "連動拖曳甘特（Drag one, move three）",
+          "what": "拖一條，相連的工作以彈性延遲跟上，落點虛框＋即時狀態標籤，放開彈回吸附。",
+          "fit": [
+            {
+              "d": "設備",
+              "how": "IQ → OQ → PQ 連動改期。"
+            },
+            {
+              "d": "PQR",
+              "how": "彙整 → 統計 → 審核 → 核准。"
+            },
+            {
+              "d": "文件",
+              "how": "起草 → 審核 → 核准 → 生效。"
+            }
+          ]
+        },
+        {
+          "k": "statusaccent",
+          "name": "狀態驅動的全站主色",
+          "what": "落後＝萊姆綠、準時＝青藍，所有主色元件一起轉色。",
+          "fit": [
+            {
+              "d": "GMP",
+              "how": "批次放行／CAPA 是否趕得上期限，一眼從整頁顏色看出。"
+            }
+          ]
+        },
+        {
+          "k": "forecast",
+          "name": "Forecast 大數字卡",
+          "what": "主色實底、同心圓紋、超大預計完成日，改期時數字跑動。",
+          "fit": [
+            {
+              "d": "PQR",
+              "how": "預計完成日＋Due 日。"
+            },
+            {
+              "d": "設備",
+              "how": "預計放行日。"
+            }
+          ]
+        },
+        {
+          "k": "upnext",
+          "name": "依到期日排序的 Up next（FLIP 重排）",
+          "what": "資料一變，列以位移動畫換位置，新列淡入。",
+          "fit": [
+            {
+              "d": "GMP",
+              "how": "本週待辦的偏差、CAPA、變更。"
+            },
+            {
+              "d": "文件",
+              "how": "本週到期的審核與複審。"
+            }
+          ]
+        },
+        {
+          "k": "minigantt",
+          "name": "多專案迷你甘特",
+          "what": "每列一個專案的細條時間軸，完成的畫空心，今天豎線。",
+          "fit": [
+            {
+              "d": "設備",
+              "how": "各設備的保養／校正時程一覽。"
+            },
+            {
+              "d": "水系統",
+              "how": "各迴路的取樣與消毒時程。"
+            }
+          ]
+        },
+        {
+          "k": "teamload",
+          "name": "每日負載小方塊",
+          "what": "五個工作日方塊，條寬＝工時/容量，右側週總工時。",
+          "fit": [
+            {
+              "d": "訓練",
+              "how": "講師本週負載。"
+            },
+            {
+              "d": "設備",
+              "how": "工程師本週工單量。"
+            }
+          ]
+        },
+        {
+          "k": "heatgrid",
+          "name": "10 個工作日負載格＋當天明細",
+          "what": "依工時/容量分五階色，超量粉紅 ⚠，點格子展開當天工作。",
+          "fit": [
+            {
+              "d": "訓練",
+              "how": "受訓人員／講師排課撞期。"
+            },
+            {
+              "d": "設備",
+              "how": "維修人力調度。"
+            }
+          ]
+        },
+        {
+          "k": "tasklist",
+          "name": "分組任務表（計畫條＋Start/Done）",
+          "what": "依專案分組，計畫條顯示時段與今天，Late only 篩選，Board 看板切換。",
+          "fit": [
+            {
+              "d": "文件",
+              "how": "文件任務清單，一鍵列出逾期。"
+            },
+            {
+              "d": "GMP",
+              "how": "CAPA 行動項目追蹤。"
+            }
+          ]
+        },
+        {
+          "k": "projdetail",
+          "name": "專案詳細頁（進度卡＋計畫膠囊）",
+          "what": "主色進度卡、預計日、膠囊式迷你甘特、可勾選任務、人員工時。",
+          "fit": [
+            {
+              "d": "PQR",
+              "how": "單一產品 PQR 的撰寫進度頁。"
+            },
+            {
+              "d": "設備",
+              "how": "單一設備確效專案頁。"
+            }
+          ]
+        },
+        {
+          "k": "navpill",
+          "name": "滑動導覽膠囊＋漣漪",
+          "what": "選中指示塊彈性滑動，點擊有白色漣漪，切頁模糊淡入。",
+          "fit": [
+            {
+              "d": "GMP",
+              "how": "任何 QMS 系統的頂部導覽。"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
