@@ -6563,3 +6563,208 @@ html.au-lock,html.au-lock body{overflow:hidden}
 .pxcv[hidden]{display:none}
 .pv .pxx{padding:14px;border-radius:16px;background:#0b0b0d;box-shadow:0 0 0 1px #1f1f24}
 .card .pv .pxx{padding:0;border-radius:0;background:none;box-shadow:none}
+
+/* DB-16 Lumora 玻璃後台（同一組玻璃面板重新排位） */
+.oqx{display:block;position:relative;text-align:left;border-radius:10px;overflow:hidden;background:#07070d;-webkit-user-select:none;user-select:none}
+.oqx .oqst0{position:relative;overflow:hidden;background:#07070d}
+.oqx .oqst0.zoomed{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.oqx .oqpg{--a:#8b7bff;--c1:#8b7bff;--c2:#3fd6e8;--c3:#f2589a;--c4:#f7b84b;--gr:#34d399;--rd:#f2557a;--base:#07070d;--b1:#4b3df0;--b2:#0f9aa0;--b3:#a8226a;--tx:#f1f1f6;--mu:rgba(235,235,245,.56);--dm:rgba(235,235,245,.34);--ln:rgba(255,255,255,.09);
+  position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;transform:scale(var(--s,1));overflow:hidden;background:var(--base);color:var(--tx);font-family:Inter,"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;line-height:1.35;letter-spacing:-.006em;transition:background .6s}
+.oqx button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:inherit}
+.oqx svg{display:block}.oqx .oqpg h1,.oqx .oqpg h3,.oqx .oqpg h4,.oqx .oqpg p{margin:0}
+/* 極光背景 */
+.oqx .oqbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.oqx .oqb{position:absolute;left:0;top:0;width:1100px;height:900px;border-radius:50%;transition:transform 1.4s cubic-bezier(.45,0,.2,1),background .8s;will-change:transform}
+.oqx .oqb1{background:radial-gradient(closest-side,color-mix(in srgb,var(--b1) 78%,transparent),color-mix(in srgb,var(--b1) 30%,transparent) 55%,transparent)}
+.oqx .oqb2{background:radial-gradient(closest-side,color-mix(in srgb,var(--b2) 62%,transparent),color-mix(in srgb,var(--b2) 22%,transparent) 55%,transparent)}
+.oqx .oqb3{background:radial-gradient(closest-side,color-mix(in srgb,var(--b3) 60%,transparent),color-mix(in srgb,var(--b3) 20%,transparent) 55%,transparent)}
+.oqx .oqgr{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(0,0,0,.45))}
+/* 瀏覽器外框 */
+.oqx .oqchr{position:absolute;left:0;right:0;top:0;height:38px;background:rgba(14,14,18,.92);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;z-index:5}
+.oqx .oqtl3{position:absolute;left:16px;display:flex;gap:7px}.oqx .oqtl3 i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.oqx .oqtl3 i:nth-child(2){background:#febc2e}.oqx .oqtl3 i:nth-child(3){background:#28c840}
+.oqx .oqurl{display:flex;align-items:center;gap:8px;width:420px;height:24px;border-radius:7px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.62);font-size:12px;padding:0 10px;justify-content:center;position:relative}
+.oqx .oqurl svg{width:12px;height:12px;flex:none}.oqx .oqurl svg:last-child{position:absolute;right:10px}.oqx .oqurl b{font-weight:400}
+/* 玻璃材質 */
+.oqx .oqside,.oqx .oqp,.oqx .oqpill,.oqx .oqsq,.oqx .oqmenu{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 40px rgba(0,0,0,.28)}
+/* 側欄 */
+.oqx .oqside{position:absolute;left:14px;top:52px;bottom:14px;width:206px;border-radius:20px;padding:14px 12px 12px;display:flex;flex-direction:column;z-index:3}
+.oqx .oqbrand{display:flex;align-items:center;gap:8px;padding:2px 4px 12px}.oqx .oqlogo{width:28px;height:22px;color:#fff;display:flex}.oqx .oqlogo svg{width:28px;height:22px}.oqx .oqlogo svg path:last-child{color:var(--c4)}
+.oqx .oqbrand b{font-size:16px;font-weight:700;letter-spacing:-.02em}.oqx .oqbrand em{font-style:normal;font-size:10.5px;font-weight:600;color:color-mix(in srgb,var(--a) 85%,#fff);background:color-mix(in srgb,var(--a) 22%,transparent);border:1px solid color-mix(in srgb,var(--a) 30%,transparent);padding:2px 7px;border-radius:7px;margin-left:2px}
+.oqx .oqsr{display:flex;align-items:center;gap:8px;height:34px;border-radius:10px;padding:0 6px 0 10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--dm);margin-bottom:12px;cursor:text}
+.oqx .oqsr>svg{width:14px;height:14px;flex:none}.oqx .oqsr kbd{font:500 10.5px/1 Inter,sans-serif;color:var(--dm);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:4px 5px}
+.oqx .oqin{position:relative;flex:1;min-width:0;height:20px;overflow:hidden;display:block}
+.oqx .oqin input{position:absolute;left:0;top:50%;width:122%;height:24px;margin-top:-12px;font:400 16px Inter,-apple-system,sans-serif;transform:scale(.82);transform-origin:0 50%;background:transparent;border:0;outline:0;color:var(--tx);padding:0;-webkit-appearance:none;border-radius:0}
+.oqx .oqin input::placeholder{color:var(--dm)}
+.oqx .oqsec{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dm);padding:6px 8px 6px}
+.oqx .oqni{display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 10px;border-radius:11px;color:rgba(240,240,248,.82);font-size:13.5px;border:1px solid transparent;transition:background .25s,border-color .25s,box-shadow .25s,color .25s}
+.oqx .oqni svg{width:16px;height:16px;flex:none;opacity:.85}.oqx .oqni span{flex:1}
+.oqx .oqni:hover{background:rgba(255,255,255,.04)}
+.oqx .oqni.on{background:linear-gradient(180deg,color-mix(in srgb,var(--a) 30%,transparent),color-mix(in srgb,var(--a) 14%,transparent));border-color:color-mix(in srgb,var(--a) 40%,rgba(255,255,255,.1));box-shadow:0 6px 22px color-mix(in srgb,var(--a) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.12);color:#fff}
+.oqx .oqni.on svg{color:color-mix(in srgb,var(--a) 70%,#fff);opacity:1}
+.oqx .oqni em{font-style:normal;font-size:11px;font-weight:700;background:var(--c3);color:#fff;border-radius:9px;padding:2px 7px}
+.oqx .oqsp2{height:12px}.oqx .oqfill{flex:1}
+.oqx .oqme{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.oqx .oqme b{display:block;font-size:13px}.oqx .oqme small{display:block;font-size:11px;color:var(--mu)}.oqx .oqme .oqon{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr)}
+.oqx .oqav{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:radial-gradient(circle at 35% 30%,hsl(var(--h) 70% 66%),hsl(calc(var(--h) + 40) 55% 34%));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+/* 頁首 */
+.oqx .oqhd{position:absolute;left:240px;right:18px;top:56px;height:60px;display:flex;align-items:flex-start;z-index:4}
+.oqx .oqtt{transition:opacity .16s,transform .16s}.oqx .oqhd.sw .oqtt{opacity:0;transform:translateY(-4px)}
+.oqx .oqtt h1{display:flex;align-items:center;gap:10px;font-size:27px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.oqx .oqsun{display:none;color:#f7b84b}.oqx .oqsun svg{width:24px;height:24px}.oqx .oqhd.sun .oqsun{display:block}
+.oqx .oqtt p{font-size:13.5px;color:var(--mu);margin-top:5px}
+.oqx .oqtools{margin-left:auto;display:flex;align-items:center;gap:10px;padding-top:2px}
+.oqx .oqpill{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:12px;font-size:13.5px;font-weight:500}.oqx .oqpill svg{width:15px;height:15px}.oqx .oqpill svg:last-child{width:13px;height:13px;opacity:.7}
+.oqx .oqsq{position:relative;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center}.oqx .oqsq svg{width:17px;height:17px}.oqx .oqsq i{position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--c3);box-shadow:0 0 0 2px #1a1a22}
+.oqx .oqexp{height:38px;padding:0 18px;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--a) 90%,#fff),var(--a));color:#fff;font-weight:600;font-size:13.5px;box-shadow:0 8px 26px color-mix(in srgb,var(--a) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,opacity .3s,width .3s}
+.oqx .oqexp.ok{transform:scale(.95)}.oqx .oqhd.noexp .oqexp{display:none}
+.oqx .oqthb{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,var(--b1),var(--a));box-shadow:0 6px 20px color-mix(in srgb,var(--a) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}.oqx .oqthb svg{width:18px;height:18px}
+.oqx .oqmenu{position:absolute;top:46px;border-radius:14px;padding:6px;min-width:170px;opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:opacity .2s,transform .2s;background:rgba(22,22,32,.82);z-index:9}
+.oqx .oqmenu.on{opacity:1;transform:none;pointer-events:auto}
+.oqx .oqmenu p{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dm);padding:6px 10px 4px}
+.oqx .oqmenu button{display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 10px;border-radius:9px;font-size:13px;color:rgba(255,255,255,.85)}.oqx .oqmenu button:hover{background:rgba(255,255,255,.06)}
+.oqx .oqmenu button svg{width:14px;height:14px;margin-left:auto;opacity:0;color:var(--a)}.oqx .oqmenu button.on svg{opacity:1}.oqx .oqmenu button.on{background:rgba(255,255,255,.07);color:#fff}
+.oqx .oqmenu button i{width:18px;height:18px;border-radius:6px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.oqx .oqdm{right:180px}.oqx .oqhd.noexp .oqdm{right:96px}.oqx .oqtm{right:0}
+/* 面板 */
+.oqx .oqmain{position:absolute;left:240px;top:124px;width:1182px;height:762px}
+.oqx .oqp{position:absolute;border-radius:20px;transition:left .64s cubic-bezier(.65,0,.2,1),top .64s cubic-bezier(.65,0,.2,1),width .64s cubic-bezier(.65,0,.2,1),height .64s cubic-bezier(.65,0,.2,1),opacity .5s;overflow:hidden}
+.oqx .oqp.hid{opacity:0;pointer-events:none}
+.oqx .oqc{position:absolute;inset:0;padding:16px 18px;transition:opacity .15s}
+.oqx .oqc.out{opacity:0}
+.oqx .oqc:not(.go):not(.out){opacity:0;transform:translateY(8px)}
+.oqx .oqc.go{opacity:1;transform:none;transition:opacity .5s ease var(--dl,0s),transform .6s cubic-bezier(.2,.8,.2,1) var(--dl,0s)}
+.oqx .oqc0{display:flex;flex-direction:column;height:100%}
+.oqx .oqph{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.oqx .oqph h3{font-size:15px;font-weight:650;letter-spacing:-.01em}.oqx .oqph p{font-size:12px;color:var(--dm);margin-top:4px}
+.oqx .oqph>*:last-child:not(:first-child){margin-left:auto}
+.oqx .oqhv{font-size:15px;font-weight:700;white-space:nowrap}
+.oqx .oqn{font-variant-numeric:tabular-nums;font-weight:650}
+.oqx .oqn.big{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.oqx .oqn.hd{font-size:16px;font-weight:700}
+/* 進場動畫（依 .go） */
+.oqx .oqdl{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1) calc(var(--dl,0s) + .12s)}
+.oqx .go .oqdl{stroke-dashoffset:0}
+.oqx .oqar,.oqx .oqed{opacity:0;transition:opacity .7s ease calc(var(--dl,0s) + .8s)}.oqx .go .oqar,.oqx .go .oqed{opacity:1}
+.oqx .oqbr,.oqx .oqsb{transform:scaleY(0);transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--dl,0s) + .15s + var(--bd,0s))}
+.oqx .go .oqbr,.oqx .go .oqsb{transform:none}
+.oqx .oqhb{position:relative;height:6px;border-radius:4px;background:rgba(255,255,255,.07)}
+.oqx .oqhb i,.oqx .oqstk i{display:block;height:100%;width:0;border-radius:4px;transition:width 1s cubic-bezier(.2,.8,.2,1) calc(var(--dl,0s) + .15s + var(--bd,0s))}
+.oqx .go .oqhb i,.oqx .go .oqstk i{width:var(--w)}
+.oqx .oqcc{opacity:0;transition:opacity .45s ease calc(var(--dl,0s) + .2s + var(--cd,0s))}.oqx .go .oqcc{opacity:1}
+.oqx .oqor{opacity:0;transform:translateX(-6px);transition:opacity .45s calc(var(--dl,0s) + .15s + var(--bd,0s)),transform .5s calc(var(--dl,0s) + .15s + var(--bd,0s))}.oqx .go .oqor{opacity:1;transform:none}
+/* KPI */
+.oqx .oqkp{position:relative;height:100%}
+.oqx .oqkh{display:flex;align-items:center;gap:10px}.oqx .oqkh span{font-size:13.5px;font-weight:550;color:rgba(240,240,248,.8)}
+.oqx .oqic{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--k);background:color-mix(in srgb,var(--k) 18%,transparent);border:1px solid color-mix(in srgb,var(--k) 25%,transparent)}.oqx .oqic svg{width:16px;height:16px}
+.oqx .oqchip{margin-left:auto;font-size:11.5px;font-weight:650;color:var(--gr);background:color-mix(in srgb,var(--gr) 14%,transparent);border:1px solid color-mix(in srgb,var(--gr) 18%,transparent);padding:3px 8px;border-radius:8px;white-space:nowrap}
+.oqx .oqchip.bad{color:var(--rd);background:color-mix(in srgb,var(--rd) 14%,transparent);border-color:color-mix(in srgb,var(--rd) 20%,transparent)}
+.oqx .oqkp .oqn.big{display:block;margin-top:12px}.oqx .oqkp small{display:block;font-size:12px;color:var(--dm);margin-top:6px}
+.oqx .oqks{position:absolute;right:-2px;bottom:-4px}
+.oqx .oqfk{position:relative;height:100%;display:flex;flex-direction:column}.oqx .oqfl{font-size:13.5px;font-weight:600;margin-top:14px;color:rgba(240,240,248,.88)}
+.oqx .oqfk .oqn.big{font-size:27px;margin-top:2px}.oqx .oqfk small{font-size:12px;color:var(--dm);margin-top:4px}
+.oqx .oqfs{margin-top:auto}.oqx .oqfs svg{width:100%}
+/* 線圖 */
+.oqx .oqlw{flex:1;min-height:0}
+.oqx .oqlc{display:grid;grid-template-columns:48px auto;grid-template-rows:auto auto}
+.oqx .oqyx{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--dm);padding-right:8px;margin:-6px 0}
+.oqx .oqlc .oqyx{height:calc(100% + 12px)}
+.oqx .oqplot{position:relative;cursor:crosshair;touch-action:pan-y}
+.oqx .oqxx{grid-column:2;display:flex;justify-content:space-between;font-size:11px;color:var(--dm);margin-top:8px}
+.oqx .oqtag{position:absolute;transform:translateX(-50%);font-size:11.5px;font-weight:600;white-space:nowrap;padding:4px 9px;border-radius:8px;background:rgba(20,20,28,.8);border:1px solid rgba(255,255,255,.14);pointer-events:none}
+.oqx .oqhov{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .15s}.oqx .oqhov.on{opacity:1}
+.oqx .oqhov i{position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:rgba(255,255,255,.35)}
+.oqx .oqhov b,.oqx .oqhov span{position:absolute;left:var(--x);transform:translateX(-50%);white-space:nowrap;font-size:11.5px;padding:4px 9px;border-radius:8px;background:rgba(16,16,24,.9);border:1px solid rgba(255,255,255,.14)}
+.oqx .oqhov b{top:-8px;font-weight:600}.oqx .oqhov span{top:20px;color:rgba(255,255,255,.85)}.oqx .oqhov em{font-style:normal;color:var(--gr);font-weight:650}.oqx .oqhov em.bad{color:var(--rd)}
+.oqx .oqseg{display:flex;padding:3px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.oqx .oqseg button{height:28px;padding:0 13px;border-radius:8px;font-size:12.5px;color:var(--dm);font-weight:550;transition:background .25s,color .25s}.oqx .oqseg button.on{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.oqx .oqleg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin:-2px 0 10px}.oqx .oqleg span{display:flex;align-items:center;gap:6px}.oqx .oqleg i{width:8px;height:8px;border-radius:50%}
+.oqx .oqleg.ln{position:absolute;right:18px;top:62px;margin:0}.oqx .oqleg.ln span:nth-child(-n+2) i{width:14px;height:3px;border-radius:2px}.oqx .oqleg.ln span:nth-child(n+3) i{border-radius:3px;width:10px;height:10px}
+/* Today */
+.oqx .oqlive{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--gr);background:color-mix(in srgb,var(--gr) 13%,transparent);padding:4px 9px;border-radius:8px}.oqx .oqlive i{width:7px;height:7px;border-radius:50%;background:var(--gr);animation:oqPulse 1.6s infinite}
+@keyframes oqPulse{50%{opacity:.35}}
+.oqx .oqtd{display:flex;align-items:center;gap:26px;margin:2px 0 12px}
+.oqx .oqrg{position:relative;flex:none}.oqx .oqrg svg{position:absolute;inset:0}.oqx .oqrc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.oqx .oqrc .oqn{font-size:22px;font-weight:700}.oqx .oqrc small{font-size:11px;color:var(--dm);margin-top:2px}
+.oqx .oqtl{flex:1;display:flex;flex-direction:column;gap:11px}.oqx .oqtl div{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu)}.oqx .oqtl i{width:7px;height:7px;border-radius:50%}
+.oqx .oqtl .oqn,.oqx .oqtl b{margin-left:auto;color:#fff;font-weight:650}.oqx .oqtl.sm{gap:12px}
+.oqx .oqrh{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dm);margin-bottom:8px}
+.oqx .oqhr{flex:1;display:flex;align-items:flex-end;gap:4px;min-height:40px}.oqx .oqhr i{flex:1;border-radius:4px;background:linear-gradient(180deg,var(--c1),color-mix(in srgb,var(--c1) 45%,transparent))}.oqx .oqhr i.fu{height:4px;background:rgba(255,255,255,.08)}
+/* 訂單 */
+.oqx .oqlink{font-size:13px;font-weight:600;color:color-mix(in srgb,var(--a) 75%,#fff)}
+.oqx .oqol{display:flex;flex-direction:column}
+.oqx .oqor{display:grid;grid-template-columns:36px 1.2fr 1.2fr 56px 72px 46px;align-items:center;gap:10px;height:42px;border-top:1px solid rgba(255,255,255,.05)}.oqx .oqor:first-child{border-top:0}
+.oqx .oqth{display:block;width:32px;height:32px;border-radius:8px;overflow:hidden}.oqx .oqth svg,.oqx .oqim svg{width:100%;height:100%}
+.oqx .oqon b{display:block;font-size:13px;font-weight:600}.oqx .oqon small{display:block;font-size:11px;color:var(--dm)}
+.oqx .oqoc{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(240,240,248,.78)}.oqx .oqoc .oqav{width:24px;height:24px;font-size:9px}
+.oqx .oqoa{text-align:right;font-size:13px}.oqx .oqot{font-size:11.5px;color:var(--dm);text-align:right}
+.oqx .oqsts{justify-self:end;font-size:11.5px;font-weight:650;padding:3px 8px;border-radius:7px;color:#8fd9a8;background:rgba(52,211,153,.13)}
+.oqx .oqsts.shipped{color:#7cc8ff;background:rgba(80,170,255,.15)}.oqx .oqsts.refunded{color:#ff7b93;background:rgba(242,85,122,.14)}
+/* 地區、比例條 */
+.oqx .oqrl{display:flex;flex-direction:column;gap:12px}.oqx .oqrl.sm{gap:11px}
+.oqx .oqrr{display:flex;justify-content:space-between;font-size:13px;color:rgba(240,240,248,.82);margin-bottom:6px}.oqx .oqrr .oqn,.oqx .oqrr b{color:#fff;font-weight:650}.oqx .oqrr b.bad{color:var(--rd)}
+.oqx .oqmini{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--c3);background:color-mix(in srgb,var(--c3) 16%,transparent)}.oqx .oqmini svg{width:15px;height:15px}
+.oqx .oqai{display:flex;align-items:baseline;gap:8px;margin:-2px 0 12px}.oqx .oqai span{font-size:13px;color:var(--mu)}
+.oqx .oqas{display:flex;gap:22px;margin-bottom:auto}.oqx .oqas small{display:block;font-size:11.5px;color:var(--dm)}.oqx .oqas .oqn{font-size:15px}
+.oqx .oqstk{display:flex;gap:4px;height:9px;margin:12px 0 10px}.oqx .oqstk i{border-radius:5px}
+.oqx .oqal{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px}.oqx .oqal div{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mu)}.oqx .oqal i{width:7px;height:7px;border-radius:50%}.oqx .oqal b{margin-left:auto;color:#fff;font-weight:650}
+/* 地圖 */
+.oqx .oqscale{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dm)}.oqx .oqscale i{width:90px;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--c1),#f0609c,#ffb15a)}
+.oqx .oqmap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.oqx .oqmap canvas{width:760px;height:260px}
+.oqx .oqct{display:flex;flex-direction:column;gap:9px}
+.oqx .oqcr{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:6px}.oqx .oqcr em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--mu);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:2px 5px}
+.oqx .oqcr span{flex:1;font-weight:550}.oqx .oqcr small{width:44px;text-align:right;color:var(--dm);font-size:12px}
+/* 長條圖 */
+.oqx .oqbc{flex:1;min-height:0;display:grid;grid-template-columns:36px 1fr;padding-bottom:18px}
+.oqx .oqbc .oqyx{margin:-6px 0 -6px}
+.oqx .oqbars{position:relative;display:flex;align-items:stretch;gap:10px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 1px,transparent 1px calc(33.333% - .34px));background-size:100% calc(100% + 1px)}
+.oqx .oqbars>div{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center}
+.oqx .oqbars small{position:absolute;bottom:-19px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--dm);white-space:nowrap}
+.oqx .oqbars .oqbr{width:100%;max-width:26px;border-radius:6px 6px 3px 3px;box-shadow:0 0 14px color-mix(in srgb,var(--c2) 30%,transparent)}
+.oqx .oqsb{width:100%;max-width:30px;display:flex;flex-direction:column;gap:2px}.oqx .oqsb i{border-radius:4px;min-height:2px}.oqx .oqsb.thin{max-width:36px}
+.oqx .oqbc.st .oqbars{gap:14px}
+/* 裝置、支出環圈 */
+.oqx .oqdv{display:flex;align-items:center;gap:22px;flex:1}
+.oqx .oqmg{display:flex;align-items:center;gap:16px;flex:1}.oqx .oqmg .oqrc .oqn{font-size:22px}
+.oqx .oqml{flex:1;display:flex;flex-direction:column;gap:8px}.oqx .oqml div{display:grid;grid-template-columns:7px 1fr 40px 26px;align-items:center;gap:6px;font-size:12.5px;color:var(--mu)}.oqx .oqml i{width:7px;height:7px;border-radius:50%}
+.oqx .oqml b{color:#fff;font-weight:650;text-align:right}.oqx .oqml small{text-align:right;color:var(--dm)}
+/* 留存 */
+.oqx .oqch{display:grid;grid-template-columns:56px repeat(6,1fr);gap:4px;align-items:center;font-size:11.5px}
+.oqx .oqch .h{text-align:center;color:var(--dm)}.oqx .oqch .l{color:var(--mu)}
+.oqx .oqch i{height:24px;border-radius:6px;font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:11.5px;background:color-mix(in srgb,var(--c1) calc(var(--o) * 100%),transparent);color:rgba(255,255,255,calc(.45 + var(--o) * .55))}
+.oqx .oqch i.em{background:transparent}
+/* 營收 vs 支出 */
+.oqx .oqpl{display:flex;align-items:center;gap:10px;margin-top:6px}.oqx .oqpl .oqn.hd{font-size:22px;color:#fff}.oqx .oqpl>span{font-size:13px;color:var(--mu)}
+.oqx .oqpl em{font-style:normal;font-size:12px;font-weight:650;color:var(--gr);background:color-mix(in srgb,var(--gr) 14%,transparent);border:1px solid color-mix(in srgb,var(--gr) 20%,transparent);padding:4px 9px;border-radius:8px}
+.oqx .oqpnl{grid-template-columns:56px auto}
+/* 單位經濟 */
+.oqx .oqstk.ue{height:10px;margin:0 0 10px}
+.oqx .oqtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.oqx .oqtiles div{padding:8px 11px;border-radius:11px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06)}
+.oqx .oqtiles small{display:block;font-size:11.5px;color:var(--dm)}.oqx .oqtiles .oqn{font-size:15px}
+/* 產品卡 */
+.oqx .oqpc{display:flex;flex-direction:column;height:100%}
+.oqx .oqim{position:relative;height:138px;border-radius:13px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.oqx .oqim em{position:absolute;left:10px;top:10px;font-style:normal;font-size:11.5px;font-weight:650;color:#fff;background:rgba(40,40,46,.75);padding:4px 9px;border-radius:8px}
+.oqx .oqpr{display:flex;align-items:baseline;justify-content:space-between;margin-top:14px}.oqx .oqpr small{font-size:11px;letter-spacing:.12em;color:var(--dm);font-weight:600}.oqx .oqpr b{font-size:17px;font-weight:700}
+.oqx .oqpc h4{font-size:17px;font-weight:700;letter-spacing:-.015em;margin-top:2px}
+.oqx .oqrt{display:flex;align-items:center;gap:7px;margin:6px 0 12px;font-size:13px}.oqx .oqrt small{color:var(--dm)}
+.oqx .oqst{display:flex;gap:1px;font-size:12px;color:rgba(255,255,255,.18)}.oqx .oqst i{font-style:normal}.oqx .oqst i.f{color:#f7b84b}.oqx .oqst i.h{background:linear-gradient(90deg,#f7b84b 55%,rgba(255,255,255,.18) 55%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.oqx .oqsk{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(240,240,248,.75);margin-bottom:7px}.oqx .oqsk span:last-child{color:var(--dm)}.oqx .oqsk span.low{color:var(--rd);font-weight:600}
+.oqx .oqsd{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto}.oqx .oqsd small{display:block;font-size:12px;color:var(--dm)}.oqx .oqsd .oqn{font-size:20px;font-weight:700}
+.oqx .oqbc.tall{padding-top:4px}
+/* 庫存 */
+.oqx .oqiv{display:flex;flex-direction:column;gap:13px}
+.oqx .oqir{display:flex;align-items:center;gap:10px;margin-bottom:7px}.oqx .oqir b{display:block;font-size:13px}.oqx .oqir small{display:block;font-size:11.5px;color:var(--dm)}.oqx .oqir .oqsts{margin-left:auto}
+.oqx .oqhb.mk u{position:absolute;top:-3px;width:2px;height:12px;border-radius:1px;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.6)}
+.oqx .oqrv{display:flex;align-items:center;gap:12px;margin:2px 0 10px}.oqx .oqrv small{display:block;font-size:11.5px;color:var(--dm);margin-top:2px}
+.oqx .oqrlab{font-size:12px;color:var(--dm);margin:4px 0 10px}
+/* 提示、游標、控制列 */
+.oqx .oqtoast{position:absolute;left:50%;bottom:26px;transform:translate(-50%,12px);padding:10px 16px;border-radius:12px;background:rgba(20,20,28,.88);border:1px solid rgba(255,255,255,.12);font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;white-space:nowrap}
+.oqx .oqtoast.on{opacity:1;transform:translate(-50%,0)}
+.oqx .oqcur{position:absolute;left:0;top:0;width:24px;height:24px;margin:-3px 0 0 -4px;z-index:90;pointer-events:none;opacity:0;transition:transform .7s cubic-bezier(.45,.05,.2,1),opacity .3s}
+.oqx .oqcur.on{opacity:1}.oqx .oqcur svg{width:24px;height:24px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.oqx .oqcur i{position:absolute;left:0;top:0;width:44px;height:44px;margin:-19px 0 0 -18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.18);opacity:0}
+.oqx .oqcur.tap i{animation:oqTap .55s ease-out}@keyframes oqTap{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.25)}}
+.oqx .oqbar2{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#101016;color:#c9c9d0;font:500 12px/1.3 var(--font-mono)}
+.oqx .oqbar2 b{font-weight:500;color:#fff;margin-right:auto}.oqx .oqbar2 button{min-height:34px;padding:0 11px;border-radius:7px;background:#25252d;color:#ededf1}.oqx .oqbar2 button.on{background:#7b6bff;color:#fff}
+.oqx .oqhint{margin:0;padding:0 10px 10px;background:#101016;color:#8c8c95;font:400 11px/1.45 var(--font-mono)}
+.oqx.thumb{pointer-events:none;border-radius:0}.oqx.thumb .oqbar2,.oqx.thumb .oqhint,.oqx.thumb .oqcur{display:none}
