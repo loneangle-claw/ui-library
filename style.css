@@ -7096,3 +7096,77 @@ html.au-lock,html.au-lock body{overflow:hidden}
 .wqx .wqbar2 b{font-weight:500;color:#fff;margin-right:auto}.wqx .wqbar2 button{min-height:34px;padding:0 11px;border-radius:7px;background:#22303a;color:#ededf1}.wqx .wqbar2 button.on{background:#2fb7e0;color:#04202c}
 .wqx .wqhint{margin:0;padding:0 10px 10px;background:#0d1419;color:#8c8c95;font:400 11px/1.45 var(--font-mono)}
 .wqx.thumb{pointer-events:none;border-radius:0}.wqx.thumb .wqbar2,.wqx.thumb .wqhint,.wqx.thumb .wqcur{display:none}
+
+
+/* DR-01 UI 底層規則 13 條（dr01.js）：預設是「沒套用」的樣子，每個 .r-xx 類別把對應的變數改成套用後的值 */
+.rux{display:block;text-align:left;border-radius:10px;overflow:hidden;background:#101116;
+  --nav:#8a8a8a;--base:#d6d6d6;--item:#6f6f6f;--card:#eadcc8;--ink:#17181d;--ink2:#6a6a6a;--sub:transparent;--tip:var(--card);
+  --edge:#777;--cardbd:1px solid #777;--rowbd:1px solid #777;--rin:20px;--sh:0 6px 14px #0007;
+  --acc:#2855ff;--acct:#2146d6;--accs:#e1e8ff;--red:#c81e2c;--reds:#fdeaea;--soft:#e2e5ef}
+.rux.rudark{--nav:#1d1d1d;--base:#101010;--item:#4a4a4a;--card:#2b241a;--ink:#f3f4f8;--ink2:#a8a8a8;--edge:#6a6a6a;--cardbd:1px solid #6a6a6a;--rowbd:1px solid #6a6a6a;--sh:0 6px 14px #000;
+  --acc:#3d66ea;--acct:#a9bcff;--accs:#222c4f;--red:#ff8f8a;--reds:#43201f;--soft:#2c2f3a}
+.rux *{box-sizing:border-box}
+.rux .ruapp{display:grid;grid-template-columns:44px 1fr;background:var(--base);color:var(--ink);font:400 13px/1.4 var(--font-body);transition:background-color .45s}
+.rux .ruapp *{transition:background-color .45s,color .45s,border-color .45s,border-radius .45s,box-shadow .45s,padding .45s,margin .45s,gap .45s}
+.rux i,.rux em{font-style:normal}
+.rux .ruapp small{display:block;font-size:12px;color:var(--ink2)}
+.rux .runav{background:var(--nav);padding:12px 8px;display:flex;flex-direction:column;gap:8px}
+.rux .runav i{height:12px;border-radius:4px;background:var(--item)}
+.rux .runav .rulogo{height:28px;border-radius:8px;margin-bottom:8px}
+.rux .rumain{display:flex;flex-direction:column;padding:13px;min-width:0}
+.rux .rutwo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:19px;margin-bottom:9px}
+.rux .rucard{position:relative;background:var(--card);border:var(--cardbd);border-radius:20px;padding:12px;box-shadow:var(--sh);min-width:0}
+.rux .ruchart{margin-bottom:19px}.rux .rualert{margin-bottom:7px}
+.rux .runum{display:block;font:700 24px/1.25 var(--font-display);font-variant-numeric:tabular-nums}
+.rux .rua{color:#0f8a3c}.rux .rub{color:#0a7fd0}
+.rux .ruup,.rux .runew{display:inline-block;padding:0 8px;border-radius:99px;font-size:12px;font-weight:700;line-height:20px;color:#fff;background:#15803d}
+.rux .runew{background:#d21f2f;margin-left:8px}
+.rux .rubtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rux .rubtns span,.rux .rudel{padding:4px 12px;border-radius:8px;font-size:12px;font-weight:700;line-height:20px;white-space:nowrap;color:#fff}
+.rux .rubtns span{padding:4px 8px}
+.rux .rupri{background:#2855ff}.rux .rusec{background:#c2410c}.rux .rudel{background:#d21f2f;margin-left:auto}
+.rux .rubars{display:flex;align-items:flex-end;gap:8px;height:84px;margin-top:12px}
+.rux .rubars i{flex:1;border-radius:4px}
+.rux .rub1{background:#e02f2f}.rux .rub2{background:#eab308}.rux .rub3{background:#22c55e}.rux .rub4{background:#a21caf}.rux .rub5{background:#ec4899}.rux .rub6{background:#14b8a6}
+.rux .rutip{position:absolute;right:12px;top:8px;padding:4px 8px;border-radius:8px;font-size:12px;line-height:16px;background:var(--tip)}
+.rux .rualert{display:flex;align-items:center;gap:12px;background:#d21f2f;color:#fff}
+.rux .rualert small{color:#fff}.rux .rualert b{font-size:14px}
+.rux .ruic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;background:#fff;color:#d21f2f}
+.rux .rurows{display:grid;gap:3px}
+.rux .rurow{display:flex;align-items:center;min-height:40px;padding:4px 4px 4px 12px;border-radius:var(--rin);background:var(--sub);border-bottom:var(--rowbd)}
+/* 套用後 */
+.rux.r-s1{--rin:8px}
+.rux.r-s2 .rumain{padding:12px}.rux.r-s2 .rutwo{gap:12px;margin-bottom:12px}.rux.r-s2 .ruchart,.rux.r-s2 .rualert{margin-bottom:12px}.rux.r-s2 .rurows{gap:4px}
+.rux.r-s3{--sh:0 8px 24px -12px #1b256033,0 1px 2px #1b256018,inset 0 1px 0 #fff}
+.rux.rudark.r-s3{--sh:0 24px 48px -12px #00000073,0 2px 4px #00000099,inset 0 1px 0 #ffffff14}
+.rux.r-s4{--sub:#0000000d;--tip:#f7f0e4}
+.rux.rudark.r-s4{--sub:#ffffff12;--tip:#4a4132}
+.rux.r-s4 .rutip{box-shadow:0 8px 16px -8px #1b256040,0 1px 3px #1b256030,inset 0 1px 0 #ffffff80}
+.rux.rudark.r-s4 .rutip{box-shadow:0 12px 24px -8px #00000073,0 2px 4px #00000099,inset 0 1px 0 #ffffff14}
+.rux.r-s5 .runum{color:var(--ink)}.rux.r-s5 .ruup{background:var(--soft);color:var(--ink)}
+.rux.r-c1{--nav:#dfe3f0;--base:#e9ecf6;--item:#c3cadb;--ink2:#566079;--ink:#171c2b}
+.rux.rudark.r-c1{--nav:#11131a;--base:#0a0b10;--item:#363b4b;--ink2:#a7aec2;--ink:#f1f3fb}
+.rux.r-c2{--card:#fdfdff}.rux.rudark.r-c2{--card:#181a21}
+.rux.r-c2.r-s4{--sub:#eff1f8;--tip:#fff}.rux.rudark.r-c2.r-s4{--sub:#262933;--tip:#3b3f4d}
+.rux.r-c3{--cardbd:1px solid transparent;--rowbd:0 solid transparent}
+.rux.r-c4 .rusec{background:var(--soft);color:var(--ink)}.rux.r-c4 .rudel{background:var(--reds);color:var(--red)}.rux.r-c4 .rupri{background:var(--acc)}
+.rux.r-c5 .rualert{background:var(--card);color:var(--ink)}.rux.r-c5 .rualert small{color:var(--ink2)}
+.rux.r-c5 .ruic{background:#c81e2c;color:#fff}
+.rux.r-c6 .rulogo,.rux.r-c6 .ruon{background:var(--acc)}
+.rux.r-c7 .runew{background:var(--accs);color:var(--acct)}
+.rux.r-c8 .rub1{background:#1e3a8a}.rux.r-c8 .rub2{background:#2855ff}.rux.r-c8 .rub3{background:#5b7cf7}.rux.r-c8 .rub4{background:#f5852a}.rux.r-c8 .rub5{background:#8ea4fb}.rux.r-c8 .rub6{background:#b4c2fd}
+.rux.rudark.r-c8 .rub1{background:#3450b8}
+/* 控制列 */
+.rux .rubar{padding:12px;display:grid;gap:12px;background:#16171d;color:#eceef6}
+.rux .rucap{margin:0;min-height:60px;font:400 13px/20px var(--font-body);color:#b3b7c6}
+.rux .rucap b{display:block;font-size:15px;color:#f3f4fa}
+.rux .ruacts,.rux .ruchips{display:flex;flex-wrap:wrap;gap:8px}
+.rux .rubar button{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:#262934;color:#d5d8e4;font:500 13px/1.2 var(--font-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rux .rubar button i{margin-right:8px;font:500 12px/1 var(--font-mono);color:#9298ab}
+.rux .ruchips button[aria-pressed="true"],.rux .ruacts button[aria-pressed="true"]{background:#2b3a6e;color:#f3f5ff}
+.rux .ruchips button[aria-pressed="true"] i{color:#b9c8ff}
+.rux .ruchips .cur{box-shadow:0 0 0 2px #8ea4fb}
+.rux.thumb{pointer-events:none;border-radius:0}.rux.thumb .ruacts,.rux.thumb .ruchips{display:none}
+@media (hover:hover) and (pointer:fine){.rux .rubar button{min-height:32px;padding:0 8px}.rux .rucap{min-height:40px}}
+@media (prefers-reduced-motion:reduce){.rux .ruapp,.rux .ruapp *{transition:none}}
+.dpv:has(.rux){position:static}   /* 示範比視窗高，固定住會蓋到上一款／下一款 */
