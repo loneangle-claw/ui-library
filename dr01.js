@@ -1,4 +1,4 @@
-/* DR-01 UI 底層規則 13 條：同一個小儀表板，13 條規則各有一顆開關，逐條套用就能看到每條改了什麼。
+/* DR-01 UI 底層規則 13 條：上方分頁切換「原片逐條講解」（dr01v.js，照原片的 36 秒五段特寫）與「13 條開關」。開關模式是同一個小儀表板，13 條規則各有一顆開關，逐條套用就能看到每條改了什麼。
    狀態只有一組：x._S.on（已套用的規則 id），ruSync 把它寫成 .rux 上的 r-s1 … r-c8 類別；外觀差異全部在 style.css 的 .rux（用變數覆寫）。
    沒人操作時自動示範：從全關開始，每 1.5 秒套一條，全開後停 5 秒再重來；點過之後停 9 秒再接手。
    規則的正本在 ui-foundation-rules 技能，這裡只是給人看的示範，改規則時先改技能。
@@ -22,7 +22,9 @@ let ruIO = null;
 
 function ruHTML(name){
   const row = (t, tag) => `<div class="rurow"><span>${t}</span>${tag ? '<em class="runew">新</em>' : ''}<span class="rudel">刪除</span></div>`;
-  return `<div class="rux" role="group" aria-label="${name}">
+  return `<div class="rux rv-on" role="group" aria-label="${name}">
+    <div class="rutabs"><button type="button" data-tab="rv" class="on">原片逐條講解</button><button type="button" data-tab="ru">13 條開關</button></div>
+    ${rvHTML()}
     <div class="ruapp" role="img" aria-label="品質總覽示範畫面，外觀隨下方規則開關改變">
       <div class="runav"><i class="rulogo"></i><i class="ruon"></i><i></i><i></i><i></i></div>
       <div class="rumain">
@@ -48,6 +50,7 @@ function initRus(){
   document.querySelectorAll('.rux:not([data-on])').forEach(x => {
     x.dataset.on = '1'; x._vis = !ruIO; x.classList.toggle('thumb', !!x.closest('.card'));
     if (ruIO) ruIO.observe(x);
+    if (x.classList.contains('thumb')) x.classList.remove('rv-on'); else if (typeof rvInit === 'function') rvInit(x);
     const S = x._S = {on: new Set(), cur: null, auto: !matchMedia('(prefers-reduced-motion: reduce)').matches, at: performance.now(), wait: 1200};
     if (!S.auto) RU.forEach(r => S.on.add(r[0]));
     const sync = () => {
@@ -59,7 +62,8 @@ function initRus(){
       x.querySelector('[data-ru="auto"]').setAttribute('aria-pressed', S.auto);
     };
     x.addEventListener('click', ev => {
-      const b = ev.target.closest('button'); if (!b || x.classList.contains('thumb')) return;
+      const b = ev.target.closest('button'); if (!b || x.classList.contains('thumb') || b.closest('.rvx')) return;
+      if (b.dataset.tab) { x.classList.toggle('rv-on', b.dataset.tab === 'rv'); x.querySelectorAll('.rutabs button').forEach(z => z.classList.toggle('on', z === b)); return; }
       S.at = performance.now(); S.wait = 9000;
       if (b.dataset.rule) { const k = b.dataset.rule; S.on.has(k) ? S.on.delete(k) : S.on.add(k); S.cur = k; }
       else if (b.dataset.ru === 'all') { RU.forEach(r => S.on.add(r[0])); S.cur = null; }
