@@ -395,7 +395,7 @@ function initOqs(){
     /* 圖表滑過讀數 */
     function bindHover(){
       qa('.oqplot').forEach(pl => { if (pl._h) return; pl._h = 1; const hv = pl.querySelector('.oqhov'), lc = pl.closest('.oqlc');
-        const show = e => { const r = pl.getBoundingClientRect(), W = r.width / S.scale, xx = (e.clientX - r.left) / S.scale; const ch = lc.dataset.ch;
+        const show = e => { const r = pl.getBoundingClientRect(); if (!r.width) return; const W = r.width / S.scale, xx = (e.clientX - r.left) / S.scale; const ch = lc.dataset.ch;
           let vals, lab, txt, yv; if (ch === 'rev') { const D = OQ_REV[lc.dataset.mode]; vals = D.v; const i = Math.round(Math.max(0, Math.min(1, xx / W)) * (vals.length - 1)); const d = new Date(2026, 10, 20 + i);
             lab = d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); txt = D.f(vals[i]); yv = [vals[i] / D.mx]; hv.style.setProperty('--x', (i / (vals.length - 1) * W) + 'px'); }
           else { const n = {m6: 6, y1: 12, all: 18}[lc.dataset.r], rv = OQ_FIN.rev.slice(-n), ex = OQ_FIN.exp.slice(-n), lb = OQ_FIN.lab.slice(-n); const i = Math.round(Math.max(0, Math.min(1, xx / W)) * (n - 1));
@@ -429,7 +429,7 @@ function initOqs(){
     function manual(){ S.idle = now(); if (S.auto && !thumb) { S.tok++; cur.classList.remove('on'); S.autoWas = 1; } }
     pg.addEventListener('touchstart', () => manual(), {passive: true});
     /* ---- 自動示範（假游標點側欄） ---- */
-    const sleep = (ms, tk) => new Promise(r => setTimeout(() => r(tk === S.tok), ms));
+    const sleep = (ms, tk) => new Promise(r => setTimeout(() => r(tk === S.tok && x.isConnected), ms)); /* 離開頁面後示範就停，不在已移除的節點上空跑 */
     function curXY(px, py, tk){ cur.classList.add('on'); cur.style.transform = `translate(${px}px,${py}px)`; return sleep(720, tk); }
     function curTo(el, tk){ const r = el.getBoundingClientRect(), p = pg.getBoundingClientRect(); return curXY((r.left + r.width * .45 - p.left) / S.scale, (r.top + r.height * .6 - p.top) / S.scale, tk); }
     async function tap(sel, tk){ const el = typeof sel === 'string' ? q(sel) : sel; if (!el || tk !== S.tok) return false; if (!(await curTo(el, tk))) return false; cur.classList.remove('tap'); void cur.offsetWidth; cur.classList.add('tap'); act(el.dataset.a, el); return sleep(240, tk); }
