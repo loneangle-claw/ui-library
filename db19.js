@@ -35,6 +35,9 @@ const EZ_P = {
   ben: {n: 'Ben Ortiz', bg: 'park', c: '#a9bf97', sk: '#a8714a', hr: '#17120f', hs: 'short', sh: '#e8c44a'}
 };
 function ezPt(k, vb){
+  return `<img src="db19/${k}${vb ? '_s' : ''}.jpg" alt="" draggable="false" loading="lazy" style="background:${EZ_P[k].c}">`;
+}
+function ezPtSvg(k, vb){
   const p = EZ_P[k]; let bg = `<rect width="200" height="200" fill="${p.c}"/>`;
   if (p.bg === 'brick') bg += `<g stroke="rgba(0,0,0,.13)" stroke-width="1.5">${[20, 40, 60, 80, 100, 120, 140, 160, 180].map(y => `<path d="M0 ${y}H200"/>`).join('')}</g><rect x="128" width="72" height="200" fill="#d9d3c7"/><g fill="rgba(40,50,60,.55)"><rect x="140" y="20" width="24" height="34"/><rect x="170" y="20" width="24" height="34"/><rect x="140" y="64" width="24" height="34"/><rect x="170" y="64" width="24" height="34"/></g><path d="M0 200V150l62-44v94z" fill="rgba(0,0,0,.28)"/><circle cx="150" cy="6" r="34" fill="#55784a" opacity=".85"/>`;
   if (p.bg === 'shelf') bg += `<g>${['#3a5a4c', '#c9a23a', '#7c3b3b', '#2d4a6b', '#d7d0c2', '#8a4f7a', '#3f6f5f', '#b8553a', '#324a63', '#c8b06a'].map((c, i) => `<rect x="${i * 20 + 1}" y="${6 + (i % 3) * 4}" width="17" height="${70 - (i % 3) * 4}" fill="${c}"/><rect x="${i * 20 + 1}" y="92" width="17" height="66" fill="${c}" opacity=".8"/>`).join('')}</g><rect y="78" width="200" height="8" fill="#8c7a63"/><rect y="160" width="200" height="8" fill="#8c7a63"/>`;
