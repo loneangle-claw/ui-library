@@ -86,7 +86,7 @@ function ezHTML(name){
 </div><div class="eztoast"></div>
 <div class="ezcur"><svg viewBox="0 0 24 24"><path d="M5 2.5v17.2l4.4-4.1 2.9 6.6 3-1.3-2.8-6.4h6z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><i></i></div>
 </div></div>
-<div class="ezbar2"><b>Tessera · AI 考試系統</b><button type="button" data-ez="zoom">放大</button><button type="button" data-ez="auto" class="on">自動示範</button></div>
+<div class="eztabs"><button type="button" data-ezp="overview" class="on">① 總覽排版</button><button type="button" data-ezp="create">② AI 出題核可</button><button type="button" data-ezp="live">③ 線上監考</button></div><div class="ezbar2"><b>Tessera · AI 考試系統</b><button type="button" data-ez="zoom">放大</button><button type="button" data-ez="auto" class="on">自動示範</button></div>
 <p class="ezhint">Overview：按住任何小工具拖曳（手機長按 0.2 秒），其他會讓位並吸附；右下角小弧線可拉大小；左側 Widgets 點一下或拖進來，再點一次收回；Save layout／Reset｜Create exam：點選項改正解、Approve 核可、↻ 重出、✎ 放大逐題檢查｜Live exams：點學生看 AI 注意到的事，再決定提醒或放行</p></div>`;
 }
 
@@ -222,7 +222,7 @@ ${S.file ? `<div class="ezfile">${ezI('doc')}<b>Chapter 4.pdf<small>24 pages</sm
 
     function sideX(){ sx.innerHTML = S.page === 'overview' ? `<small>Widgets</small><div class="ezpal">${Object.keys(EZ_WD).filter(k => EZ_WD[k].pal).map(k => `<button data-id="${k}">${ezI(EZ_WD[k].pal[1])}<b>${EZ_WD[k].pal[0]}<small>${EZ_WD[k].w} × ${EZ_WD[k].h} cells</small></b></button>`).join('')}</div>`
       : `<small>My classes</small><div class="ezcls">${EZ_CLS.map(c => `<p><i style="background:${c[2]}"></i>${c[0]}<b>${c[1]}</b></p>`).join('')}</div>`; }
-    function go(p){ if (S.drag) dragEnd(); S.page = p; S.focus = -1; qa('.eznav button').forEach(b => b.classList.toggle('on', b.dataset.p === p)); x.dataset.page = p;
+    function go(p){ if (S.drag) dragEnd(); S.page = p; S.focus = -1; qa('.eznav button').forEach(b => b.classList.toggle('on', b.dataset.p === p)); x.dataset.page = p; qa('.eztabs button').forEach(b => b.classList.toggle('on', b.dataset.ezp === p));
       pages.classList.remove('in'); void pages.offsetWidth; pages.innerHTML = p === 'overview' ? pOverview() : p === 'create' ? pCreate() : p === 'live' ? pLive() : pList(p); pages.classList.add('in'); sideX(); if (p === 'overview') boardInit(); }
     function act(a, b){
       if (a === 'go') return go(b.dataset.p);
@@ -278,6 +278,7 @@ ${S.file ? `<div class="ezfile">${ezI('doc')}<b>Chapter 4.pdf<small>24 pages</sm
     pg.addEventListener('contextmenu', e => { if (e.target.closest('.ezw,.ezpal')) e.preventDefault(); });
     x.addEventListener('click', e => {
       if (e.target.closest('input')) return;
+      const tb = e.target.closest('[data-ezp]'); if (tb) { manual(); go(tb.dataset.ezp); return; }
       const zb = e.target.closest('[data-ez]');
       if (zb) { if (zb.dataset.ez === 'zoom') { S.zoom = !S.zoom; zb.textContent = S.zoom ? '縮回' : '放大'; fit(); } else { S.auto = !S.auto; zb.classList.toggle('on', S.auto); if (S.auto) { S.autoWas = 0; demo(); } else { S.tok++; cur.classList.remove('on'); } } return; }
       if (now() - noClick < .35) return; if (e.isTrusted) manual();
