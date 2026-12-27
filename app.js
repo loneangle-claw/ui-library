@@ -486,6 +486,7 @@ function previewHTML(e){
   if (e.preview === 'db-22') return vlHTML(esc(e.name));
   if (e.preview === 'dr-01') return ruHTML(esc(e.name));
   if (e.preview === 'dr-02') return svHTML(esc(e.name));
+  if (e.preview === 'dr-03') return lxHTML(esc(e.name));
   if (e.preview === 'ls-01') return rzHTML(esc(e.name));
   if (e.preview === 'ty-01') return pxHTML(esc(e.name));
   if (e.preview === 'mo-17') return vcHTML(esc(e.name), 'wave');
@@ -788,6 +789,7 @@ function mixText(){
     `用途：${mix.goal.trim() || '（未填）'}${d ? `（${d}）` : ''}`,
     '底層規則：全畫面先套用 DR-01 UI 底層規則的 13 條（同心圓角、4 點間距、三層陰影、表面層級、60:30:10，以及 C1–C8 配色規則；規則正本是 ui-foundation-rules 技能，以技能為準），再套樣式基底；只有樣式基底本身明確違反的那幾條可以放掉。',
     '版面規則：清單加明細的畫面照 DR-02，明細用右側側滑面板開（不加遮罩、清單可繼續點、有上一筆／下一筆、固定標題、獨立捲動、動作集中一區），只有內容真的需要整個寬度才開整頁。',
+    '陰影規則：照 DR-03，整個畫面只有一個從正上方來的光源（陰影 x 位移一律 0），模糊固定是位移的兩倍，每個高度只用一組數字：卡片 0 4px 8px、選單與下拉 0 12px 24px、對話框 0 24px 48px，不另外發明其他陰影。',
     base ? `樣式基底：${base.code} ${base.name}。整個畫面的色票、字體、圓角、陰影、動效都照這一款；其他元件只取結構與互動，改用這套樣式，不要混搭。` : '',
     '元件：', ...rows,
     '先讀 ui-library-data 的 entries.json 裡這些條目的 spec 與 parts，規劃版面（哪個元件放哪裡、彼此怎麼連動、資料怎麼共用），再完整實作，不要簡化。'
@@ -921,7 +923,7 @@ function render(){
   const isMix = route === 'mix', e = !isMix && route && entries.find(x => x.id === route);
   document.body.classList.toggle('in-detail', !!e || isMix);
   if (isMix) renderMix(); else if (e) renderDetail(e); else renderGrid();
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs(); initPxs(); initOqs(); initPqs(); initWqs(); initEzs(); initSvs(); initKqs(); initTbds(); initVls(); initRus();
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs(); initPxs(); initOqs(); initPqs(); initWqs(); initEzs(); initSvs(); initLxs(); initKqs(); initTbds(); initVls(); initRus();
 }
 function copyCmd(e){
   const text = `用 UI 靈感庫的 ${e.code} ${e.name} 樣式來做`;
