@@ -8019,3 +8019,23 @@ html.au-lock,html.au-lock body{overflow:hidden}
 .lxx .lxbar button{min-height:34px;padding:0 11px;border:0;border-radius:7px;background:#2a2a2a;color:#ededf1;font:inherit;cursor:pointer}.lxx .lxbar button.on{background:#2fc4b0;color:#0e2b28}
 .lxx .lxhint{margin:0;padding:0 10px 10px;background:#141414;color:#8c8c95;font:400 11px/1.45 var(--font-mono)}
 .lxx.thumb{pointer-events:none;border-radius:0}.lxx.thumb :is(.lxbar,.lxhint,.lxmodes,.lxzh){display:none}
+
+/* MO-18 十六個網頁動效工具展間（原片 bydpau1〈這 16 個系統〉）：three.js 3D 環形展間 */
+.rgx{display:block;position:relative;text-align:left;border-radius:10px;overflow:hidden;background:#141414}
+.rgx .rgst{position:relative;aspect-ratio:8/7;max-height:78vh;width:100%;overflow:hidden;background:#737f96;touch-action:pan-y}
+.rgx .rgst canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rgx .rgload{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;color:#e8ecf4;font:500 13px/1 var(--font-mono)}
+.rgx .rgov{position:absolute;inset:0;pointer-events:none;color:#fff;font-family:"Inter Tight",Inter,-apple-system,sans-serif;background:linear-gradient(180deg,transparent 45%,rgba(40,46,60,.55))}
+.rgx .rgtop{position:absolute;left:4%;right:4%;top:4%;margin:0;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500;text-shadow:0 1px 6px rgba(30,36,50,.6)}
+.rgx .rgct{padding:5px 11px;border-radius:14px;background:rgba(40,44,54,.72);font-weight:500;font-variant-numeric:tabular-nums}
+.rgx .rgcap{position:absolute;left:5%;right:5%;bottom:7%}
+.rgx .rgh{margin:0 0 14px;font-family:"Xingkai TC","Kaiti TC","BiauKai","DFKai-SB","KaiTi",cursive;font-size:clamp(20px,5.6vw,34px);line-height:1.35;letter-spacing:.04em;text-shadow:0 2px 10px rgba(30,36,50,.55)}
+.rgx .rgcap h4{margin:0;font-size:clamp(24px,6.4vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.1;text-shadow:0 2px 10px rgba(30,36,50,.5)}
+.rgx .rgcap small{display:block;margin-top:6px;min-height:14px;font:500 11.5px/1.2 "JetBrains Mono",ui-monospace,monospace;color:#e3e8f2}
+.rgx .rgchips{display:flex;gap:6px;padding:10px 10px 0;overflow-x:auto;scrollbar-width:none;background:#141414}.rgx .rgchips::-webkit-scrollbar{display:none}
+.rgx .rgchips button{flex:none;min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#242424;color:#c9c9d0;font:500 12px/1 var(--font-mono);cursor:pointer;white-space:nowrap}.rgx .rgchips button.on{background:#1f5ad0;color:#fff}
+.rgx .rgzh{margin:0;padding:10px 12px 2px;min-height:54px;background:#141414;color:#e4e4e8;font-size:13px;line-height:1.55}
+.rgx .rgbar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#141414;color:#c9c9d0;font:500 12px/1.3 var(--font-mono)}.rgx .rgbar b{font-weight:500;color:#fff;margin-right:auto}
+.rgx .rgbar button{min-width:38px;min-height:34px;padding:0 11px;border:0;border-radius:7px;background:#2a2a2a;color:#ededf1;font:inherit;cursor:pointer}.rgx .rgbar button.on{background:#1f5ad0;color:#fff}
+.rgx .rghint{margin:0;padding:0 10px 10px;background:#141414;color:#8c8c95;font:400 11px/1.45 var(--font-mono)}
+.rgx.thumb{pointer-events:none;border-radius:0}.rgx.thumb :is(.rgbar,.rghint,.rgchips,.rgzh,.rgtop){display:none}.rgx.thumb .rgh{font-size:13px;margin-bottom:5px}.rgx.thumb .rgcap h4{font-size:15px}.rgx.thumb .rgcap small{font-size:8px;margin-top:2px}

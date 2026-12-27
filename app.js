@@ -503,6 +503,7 @@ function previewHTML(e){
   const hk = {'db-04': 'pipe', 'db-05': 'deb', 'db-06': 'int', 'db-07': 'off'}[e.preview];
   if (hk) return hkHTML(hk, esc(e.name));
   if (e.preview === 'mo-16') return ogHTML(esc(e.name));
+  if (e.preview === 'mo-18') return rgHTML(esc(e.name));
   if (e.preview === 'fm-02') return fuHTML(esc(e.name));
   const fk = /^mo-(\d\d)$/.exec(e.preview || '');
   if (fk && +fk[1] >= 2 && +fk[1] <= 15) return cdFxHTML(+fk[1] - 2);
@@ -923,7 +924,7 @@ function render(){
   const isMix = route === 'mix', e = !isMix && route && entries.find(x => x.id === route);
   document.body.classList.toggle('in-detail', !!e || isMix);
   if (isMix) renderMix(); else if (e) renderDetail(e); else renderGrid();
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs(); initPxs(); initOqs(); initPqs(); initWqs(); initEzs(); initSvs(); initLxs(); initKqs(); initTbds(); initVls(); initRus();
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs(); initPxs(); initOqs(); initPqs(); initWqs(); initEzs(); initSvs(); initRgs(); initLxs(); initKqs(); initTbds(); initVls(); initRus();
 }
 function copyCmd(e){
   const text = `用 UI 靈感庫的 ${e.code} ${e.name} 樣式來做`;
