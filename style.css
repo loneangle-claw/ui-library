@@ -8155,7 +8155,7 @@ body.has-tray .shell{padding-bottom:80px}
 .aqx .aqsubon .aqsub{opacity:1;transform:none;transition-delay:var(--d)}
 .aqx .aqsubp{fill:#2a2a2d;stroke:#f4f4f5;stroke-width:3;transition:fill .16s}.aqx .aqsubr{fill:none;stroke:var(--c);stroke-width:2.6}
 .aqx .aqsub.aqon .aqsubp{fill:var(--c);filter:drop-shadow(0 6px 12px var(--c))}.aqx .aqsub.aqon{color:#fff}
-.aqx .aqsubon .aqsvg{transform:scale(.86) translateY(-22px);}.aqx .aqsvg{transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
+.aqx .aqsvg{transform:scale(1.2);transition:transform .45s cubic-bezier(.3,1.2,.5,1)}.aqx .aqsubon .aqsvg{transform:scale(1) translateY(-14px)}
 .aqx .aqscal{display:none}
 /* Liquid Glass */
 .aqx .aqs-glass .aqsvg{--aqk:#fff}.aqx .aqs-glass .aqsvg text{font-family:"Inter Tight",Inter,sans-serif;font-size:9px}

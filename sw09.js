@@ -114,7 +114,7 @@ ${labs}
     function pop(){ W.classList.remove('aqpop'); void W.offsetWidth; W.classList.add('aqpop'); }
     function setMenu(n){ if (n === S.menu) return; S.menu = n; S.style = AQ_M[n].st; S.sel = -1; S.sub = false; S.subSel = -1; draw(); pop(); dockSync(); }
     function dockHTML(){
-      if (S.step === 2) return `<div class="aqpanel"><p>Five styles.</p><div class="aqrow">${AQ_ST.map(a => `<button class="aqsty" data-sty="${a[0]}" aria-label="${a[1]}"><i class="aqdot aqd-${a[0]}"></i></button>`).join('')}</div><p>Shortcut color.</p><div class="aqrow">${AQ_COL.map(c => `<button class="aqsw" data-col="${c}" style="--c:${c}" aria-label="顏色"></button>`).join('')}</div><p>Any size.</p><div class="aqrow aqseg3">${['Small', 'Medium', 'Large'].map((t, i) => `<button data-size="${[.8, 1, 1.18][i]}">${t}</button>`).join('')}</div></div>`;
+      if (S.step === 2) return `<div class="aqpanel"><p>Five styles.</p><div class="aqrow">${AQ_ST.map(a => `<button class="aqsty" data-sty="${a[0]}" aria-label="${a[1]}"><i class="aqdot aqd-${a[0]}"></i></button>`).join('')}</div><p>Any color.</p><div class="aqrow">${AQ_COL.map(c => `<button class="aqsw" data-col="${c}" style="--c:${c}" aria-label="顏色"></button>`).join('')}</div><p>Any size.</p><div class="aqrow aqseg3">${['Small', 'Medium', 'Large'].map((t, i) => `<button data-size="${[.8, 1, 1.1][i]}">${t}</button>`).join('')}</div></div>`;
       if (S.step === 3) return `<div class="aqsw4"><div class="aqpill">${AQ_M.map((m, i) => `<button data-menu="${i}" style="--c:${m.c}" aria-label="${m.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="--aqk:#161618">${AQ_I[m.ic]}</svg></button>`).join('')}</div><kbd class="aqk1"></kbd><kbd class="aqk2"></kbd></div>`;
       if (S.step === 4) return `<div class="aqways">${[['key', '⌃ Space'], ['corner', 'Hot Corner'], ['shake', 'Shake to Open'], ['num', 'Press 1 to 8']].map((w, i) => `<button data-way="${w[0]}" style="--d:${i * 90}ms">${w[1]}</button>`).join('')}</div>`;
       return `<p class="aqtip">${S.step === 1 ? '點最下面的 Dev' : '點或滑過任一格'}</p>`;
@@ -161,7 +161,7 @@ ${labs}
         go(2); if (!(await w(900 * K))) return;
         for (const s of ['glass', 'doodle', 'sakura', 'pixel', 'classic']) { A(`[data-sty="${s}"]`); if (!(await w(1150 * K))) return; }
         for (const c of [AQ_COL[5], AQ_COL[3], AQ_COL[0]]) { A(`[data-col="${c}"]`); if (!(await w(560 * K))) return; }
-        for (const z of ['0.8', '1.18', '1']) { A(`[data-size="${z}"]`); if (!(await w(760 * K))) return; }
+        for (const z of ['0.8', '1.1', '1']) { A(`[data-size="${z}"]`); if (!(await w(760 * K))) return; }
         go(3); if (!(await w(900 * K))) return;
         for (const n of [1, 2, 3, 0]) { A(`[data-menu="${n}"]`); if (!(await w(620 * K))) return; pick([1, 1, 0, 3][n]); if (!(await w(760 * K))) return; }
         go(4); if (!(await w(1000 * K))) return;
