@@ -36,7 +36,11 @@ const AQ_M = [
   {n: 'Media', st: 'sakura', key: ['⌃', 'M'], ic: 'rec', c: '#ee5a8a', items: [['Music', 'music', '#ee5a8a'], ['Photos', 'photo', '#f0a03c'], ['Video', 'play', '#7d6af2'], ['Podcasts', 'mic', '#a678f2'], ['Books', 'book', '#ef8a3c'], ['TV', 'tv', '#3a8df4'], ['Record', 'rec', '#ef5148'], ['Volume', 'vol', '#30b5a8']]}
 ];
 const AQ_SUB = [['Format JSON', 'braces', '#e7b23a'], ['Search GitHub', 'search', '#7a6cf4'], ['Xcode', 'hammer', '#3f8fe8'], ['Terminal', 'term', '#7fd84a']];
-const AQ_ST = [['classic', 'Classic'], ['glass', 'Liquid Glass'], ['doodle', 'Doodle'], ['sakura', 'Sakura'], ['pixel', 'Pixie Dot']];
+const AQ_ST = [['glass', 'Liquid Glass', 'Glass', '<circle cx="12" cy="12" r="8" stroke-dasharray=".1 3.14"/>'],
+  ['classic', 'Game', 'Game', '<path d="M7.5 7.500h9a4 4 0 014 3.600l.700 5.200a2 2 0 01-3.500 1.600L15.500 15.500h-7L6.300 17.900a2 2 0 01-3.500-1.600l.700-5.200a4 4 0 014-3.600z"/><path d="M8 10.200v2.800M6.600 11.600h2.800"/><circle cx="15" cy="10.500" r=".6" fill="currentColor"/><circle cx="17" cy="12.500" r=".6" fill="currentColor"/>'],
+  ['doodle', 'Doodle', 'Doodle', '<path d="M4.500 16.500c1.500-6 4.500-10.500 6.200-9.500s-3.200 8.500-1.600 9.300 3.800-5.300 5.400-4.500-1.200 4.300.300 4.800 2.700-1.100 4.200-2.600" stroke-width="2.200"/>'],
+  ['sakura', 'Sakura', 'Sakura', '<path d="M12 12.500c-3 0-4.500-2.200-4.500-6.500l2.500 2 2-3 2 3 2.500-2c0 4.300-1.500 6.500-4.500 6.500z" fill="currentColor"/><path d="M12 12.500v7.500M12 19.500c-.8-2.600-2.800-3.800-5.500-3.800M12 19.500c.8-2.600 2.800-3.800 5.500-3.800"/>'],
+  ['pixel', 'Pixie Dot', 'Pixie', '<g stroke-width="1.300"><circle cx="7" cy="7" r="1.500"/><circle cx="12" cy="7" r="1.500"/><circle cx="17" cy="7" r="1.500"/><circle cx="7" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="17" cy="12" r="1.500"/><circle cx="7" cy="17" r="1.500"/><circle cx="12" cy="17" r="1.500"/><circle cx="17" cy="17" r="1.500"/></g>']];
 const AQ_COL = ['#6fd13c', '#e7b23a', '#ef8a3c', '#8f78f2', '#35c1c9', '#ef5148'];
 const AQ_STEP = [
   ['Everything', 'you use.', '常用的東西排成一圈：八格，每格一個圖示、一個名字、一個自己的顏色。指到哪一格，那格亮起來，正中央顯示它的名字。'],
@@ -114,7 +118,7 @@ ${labs}
     function pop(){ W.classList.remove('aqpop'); void W.offsetWidth; W.classList.add('aqpop'); }
     function setMenu(n){ if (n === S.menu) return; S.menu = n; S.style = AQ_M[n].st; S.sel = -1; S.sub = false; S.subSel = -1; draw(); pop(); dockSync(); }
     function dockHTML(){
-      if (S.step === 2) return `<div class="aqpanel"><p>Five styles.</p><div class="aqrow">${AQ_ST.map(a => `<button class="aqsty" data-sty="${a[0]}" aria-label="${a[1]}"><i class="aqdot aqd-${a[0]}"></i></button>`).join('')}</div><p>Any color.</p><div class="aqrow">${AQ_COL.map(c => `<button class="aqsw" data-col="${c}" style="--c:${c}" aria-label="顏色"></button>`).join('')}</div><p>Any size.</p><div class="aqrow aqseg3">${['Small', 'Medium', 'Large'].map((t, i) => `<button data-size="${[.8, 1, 1.1][i]}">${t}</button>`).join('')}</div></div>`;
+      if (S.step === 2) return `<div class="aqpanel"><p>Five styles.</p><div class="aqrow">${AQ_ST.map(a => `<button class="aqsty" data-sty="${a[0]}" aria-label="${a[1]}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round">${a[3]}</svg></i><span>${a[2]}</span></button>`).join('')}</div><p>Any color.</p><div class="aqrow">${AQ_COL.map(c => `<button class="aqsw" data-col="${c}" style="--c:${c}" aria-label="顏色"></button>`).join('')}</div><p>Any size.</p><div class="aqrow aqseg3">${['Small', 'Medium', 'Large'].map((t, i) => `<button data-size="${[.8, 1, 1.1][i]}">${t}</button>`).join('')}</div></div>`;
       if (S.step === 3) return `<div class="aqsw4"><div class="aqpill">${AQ_M.map((m, i) => `<button data-menu="${i}" style="--c:${m.c}" aria-label="${m.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="--aqk:#161618">${AQ_I[m.ic]}</svg></button>`).join('')}</div><kbd class="aqk1"></kbd><kbd class="aqk2"></kbd></div>`;
       if (S.step === 4) return `<div class="aqways">${[['key', '⌃ Space'], ['corner', 'Hot Corner'], ['shake', 'Shake to Open'], ['num', 'Press 1 to 8']].map((w, i) => `<button data-way="${w[0]}" style="--d:${i * 90}ms">${w[1]}</button>`).join('')}</div>`;
       return `<p class="aqtip">${S.step === 1 ? '點最下面的 Dev' : '點或滑過任一格'}</p>`;
@@ -125,7 +129,7 @@ ${labs}
       dock.querySelectorAll('[data-menu]').forEach(b => b.classList.toggle('aqon', +b.dataset.menu === S.menu));
       const k1 = dock.querySelector('.aqk1'); if (k1) { k1.textContent = AQ_M[S.menu].key[0]; dock.querySelector('.aqk2').textContent = AQ_M[S.menu].key[1]; } }
     function go(n){ S.step = n; S.sel = -1; S.sub = false; S.subSel = -1; S._k = S._v = null; S.size = 1; S.col = null; S.open = n !== 4; S.menu = 0; S.style = 'classic';
-      if (n === 2) { S.sel = 1; S.col = AQ_COL[0]; S._k = 'MENU STYLE'; S._v = 'Classic'; }
+      if (n === 2) { S.sel = 1; S.col = AQ_COL[0]; S._k = 'MENU STYLE'; S._v = 'Game'; }
       pg.dataset.step = n; head(); draw(); pop(); dock.innerHTML = dockHTML(); dockSync();
       q('.aqzh').textContent = AQ_STEP[n][2];
       qa('.aqchips button').forEach(b => { const on = +b.dataset.n === n; b.classList.toggle('aqon', on); if (on && !thumb) { const p = b.parentNode; p.scrollTo({left: b.offsetLeft - p.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth'}); } }); }
