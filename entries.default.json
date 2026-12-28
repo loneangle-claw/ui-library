@@ -3918,7 +3918,10 @@
       "source": "Instagram Reel：cs2pm_ghost（產品經理的背後靈）；原作 X：@diegohaz〈Stop making your sidebar toggle jump around〉",
       "preview": "sd-01",
       "hue": 38,
-      "addedAt": "2026-11-24"
+      "addedAt": "2026-11-24",
+      "refs": [
+        "20261228-m7e1"
+      ]
     },
     {
       "id": "sd-02",
@@ -5532,7 +5535,10 @@
       "status": "收藏",
       "star": false,
       "note": "",
-      "preview": "sd-03"
+      "preview": "sd-03",
+      "refs": [
+        "20261228-m7e1"
+      ]
     },
     {
       "id": "cd-03",
@@ -5964,7 +5970,10 @@
       "status": "收藏",
       "star": false,
       "note": "",
-      "preview": "ui-15"
+      "preview": "ui-15",
+      "refs": [
+        "20261228-m7e1"
+      ]
     },
     {
       "id": "db-10",
@@ -6198,6 +6207,9 @@
             }
           ]
         }
+      ],
+      "refs": [
+        "20261228-m7e1"
       ]
     },
     {
@@ -7107,7 +7119,10 @@
       "status": "收藏",
       "star": false,
       "note": "",
-      "preview": "ls-01"
+      "preview": "ls-01",
+      "refs": [
+        "20261228-m7e1"
+      ]
     },
     {
       "id": "ty-01",
@@ -9338,6 +9353,9 @@
             }
           ]
         }
+      ],
+      "refs": [
+        "20261228-m7e1"
       ]
     },
     {
@@ -9700,6 +9718,9 @@
             }
           ]
         }
+      ],
+      "refs": [
+        "20261228-m7e1"
       ]
     }
   ],

@@ -12,6 +12,7 @@
 - 條目與分類表由 Claude 直接寫進資料 repo，網頁上沒有新增功能，只能標星號、改狀態、寫備註、編輯、刪除
 - 分類兩層：大類（導覽／頁面／內容／輸入／回饋／風格）› 類別（底部選單、儀表板…），定義在資料檔的 `categories`
 - 同步採合併：分類表與條目內容以遠端為準，裝置端改過的星號、狀態、備註、資料夾會保留，不會蓋掉 Claude 新加的條目
+- 參照（`use.js`）：卡片與示範頁的「參照」把代號放進這一批、複製成一句給 Claude 的話並記一次；30 分鐘沒動作或按「換下一批」就另起一批。次數存成單號清單 `refs`，同步取聯集。「成效」頁（`#use`）依 `refs` 與 Claude 寫的 `log` 分成好用、要修、還在試、可以淘汰、已淘汰；規則見 ui-library-data 的 README「參照紀錄」
 - 可加到手機主畫面（manifest ＋ apple-touch-icon）；沒有 service worker，不會有舊版快取問題
 - 儲存：localStorage ＋ GitHub Contents API 同步（「同步設定」填 owner / repo / 分支 / 路徑 / token）
 - Token：Fine-grained PAT，只勾 private repo `ui-library-data`、Contents: Read and write；只存在裝置瀏覽器，不進 repo
