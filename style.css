@@ -8118,3 +8118,94 @@ body.has-tray .shell{padding-bottom:80px}
 .ulog b{font-size:14px}
 .ulog p{margin:0;font-size:14px;color:var(--muted)}
 @media (max-width:899px){.usel li{flex-wrap:wrap;gap:8px}.usel a{flex-basis:100%}.useb{min-height:44px}.card .cbs{top:2px}.card .info a>.mono{padding-right:176px}#usetray .btn{padding:0 12px}}
+
+/* SW-09 環形快捷選單（原片：Mac 環形選單 App 介紹片）：五種外觀、子動作外環、尺寸、多組選單、開啟方式 */
+@property --aqa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.aqx{display:block;position:relative;text-align:left;border-radius:10px;overflow:hidden;background:#141414}
+.aqx .aqst{position:relative;overflow:hidden;background:linear-gradient(#fbfbfc,#eeeef0)}
+.aqx .aqpg{position:absolute;left:50%;top:0;width:400px;height:620px;margin-left:-200px;transform-origin:50% 0;transform:scale(var(--s,1));font-family:"Inter Tight",Inter,-apple-system,sans-serif}
+.aqx .aqpg *{box-sizing:border-box}
+.aqx .aqh{position:absolute;left:0;right:0;top:26px;margin:0;text-align:center;font-size:35px;line-height:1.12;font-weight:700;letter-spacing:-.035em;color:#151517}
+.aqx .aqh b{display:block;font-weight:700}.aqx .aqh span{display:inline-block;color:#8b8b90;position:relative}
+.aqx .aqh.aqy-classic span{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;letter-spacing:0;color:#151517}.aqx .aqh.aqy-classic span::after{content:"";display:inline-block;width:.5em;height:.95em;margin-left:.12em;vertical-align:-.12em;background:#f0b429;animation:aqblink 1s steps(2) infinite}
+.aqx .aqh.aqy-glass span{color:#f0623a}
+.aqx .aqh.aqy-doodle span{font-family:Caveat,"Bradley Hand",cursive;font-weight:600;font-size:1.3em;line-height:.9;letter-spacing:0;color:#151517}.aqx .aqh.aqy-doodle span::after{content:"";position:absolute;left:-4%;right:-4%;bottom:.02em;height:3px;border-radius:2px;background:#e5483f;transform:rotate(-1.5deg)}
+.aqx .aqh.aqy-sakura span{font-family:"Instrument Serif","Playfair Display",serif;font-style:italic;font-weight:400;font-size:1.15em;line-height:1;letter-spacing:-.01em;color:#c9336e}
+.aqx .aqh.aqy-pixel span{font-family:VT323,ui-monospace,monospace;font-weight:400;font-size:1.25em;line-height:.95;letter-spacing:.14em;text-transform:uppercase;color:#f0562e}
+@keyframes aqblink{50%{opacity:0}}
+.aqx .aqwrap{position:absolute;left:0;top:104px;width:400px;height:400px}
+.aqx .aqw{position:absolute;inset:0;transform:scale(var(--z,1));transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s,filter .25s;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.aqx .aqw.aqshut{opacity:0;transform:scale(.6);filter:blur(8px);pointer-events:none}
+.aqx .aqw.aqpop{animation:aqpop .5s cubic-bezier(.3,1.4,.5,1)}@keyframes aqpop{0%{opacity:0;transform:scale(.72);filter:blur(8px)}60%{filter:blur(0)}}
+.aqx .aqw.aqcorner{animation:aqcorner .6s cubic-bezier(.25,1.2,.4,1)}@keyframes aqcorner{0%{opacity:0;transform:translate(-190px,-230px) scale(.2)}}
+.aqx .aqw.aqshake{animation:aqshake .7s ease-out}@keyframes aqshake{0%{opacity:0;transform:scale(.8) translateX(0)}20%{transform:translateX(-16px) rotate(-5deg)}40%{transform:translateX(14px) rotate(4deg)}60%{transform:translateX(-9px) rotate(-2deg)}80%{transform:translateX(5px)}}
+.aqx .aqghost{pointer-events:none;z-index:2;-webkit-mask:conic-gradient(from 0deg,transparent var(--aqa),#000 0);mask:conic-gradient(from 0deg,transparent var(--aqa),#000 0);animation:aqwipe .7s cubic-bezier(.5,0,.3,1) forwards}@keyframes aqwipe{to{--aqa:360deg}}
+.aqx .aqsvg{display:block;width:100%;height:100%;overflow:visible;--aqk:#1c1c1f}
+.aqx .aqsvg text{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8.6px;font-weight:500;fill:currentColor;pointer-events:none}
+.aqx .aqdisc{fill:#111113;filter:drop-shadow(0 14px 22px rgba(0,0,0,.42))}.aqx .aqdisc2{display:none;fill:none}
+.aqx .aqseg{fill:#1e1e21;stroke:none}.aqx .aqsep{stroke:#0b0b0c;stroke-width:1.6;fill:none}
+.aqx .aqhl{fill:var(--c);opacity:0;transition:opacity .16s}.aqx .aqhl.aqon{opacity:.72}
+.aqx .aqglow{fill:none;stroke:var(--c);stroke-width:9;opacity:0;transition:opacity .2s}.aqx .aqglow.aqon{opacity:.85}
+.aqx .aqtex{pointer-events:none}
+.aqx .aqrim{fill:none;stroke:var(--c);stroke-width:2.6;opacity:.5;transition:opacity .16s}.aqx .aqrim.aqon{opacity:1}
+.aqx .aqhub{fill:#111113}.aqx .aqhub2{fill:#060607}
+.aqx .aqlab{color:var(--c);pointer-events:none;transition:color .16s}.aqx .aqlab.aqon{color:#fff}.aqx .aqlab.aqon text{font-weight:700}
+.aqx .aqk{font-size:6.4px!important;letter-spacing:.22em;fill:#77777d!important}.aqx .aqnm{font-size:12.5px!important;font-weight:700!important;fill:#fff!important}
+.aqx .aqsub{color:var(--c);opacity:0;transform:scale(.82);transform-origin:0 0;transition:opacity .22s,transform .38s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.aqx .aqsubon .aqsub{opacity:1;transform:none;transition-delay:var(--d)}
+.aqx .aqsubp{fill:#2a2a2d;stroke:#f4f4f5;stroke-width:3;transition:fill .16s}.aqx .aqsubr{fill:none;stroke:var(--c);stroke-width:2.6}
+.aqx .aqsub.aqon .aqsubp{fill:var(--c);filter:drop-shadow(0 6px 12px var(--c))}.aqx .aqsub.aqon{color:#fff}
+.aqx .aqsubon .aqsvg{transform:scale(.86) translateY(-22px);}.aqx .aqsvg{transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
+.aqx .aqscal{display:none}
+/* Liquid Glass */
+.aqx .aqs-glass .aqsvg{--aqk:#fff}.aqx .aqs-glass .aqsvg text{font-family:"Inter Tight",Inter,sans-serif;font-size:9px}
+.aqx .aqs-glass .aqdisc{fill:#fff;filter:drop-shadow(0 16px 26px rgba(40,40,60,.2))}.aqx .aqs-glass .aqdisc2{display:block;stroke:rgba(255,255,255,.9);stroke-width:1}
+.aqx .aqs-glass .aqseg{fill:#f0f0f3}.aqx .aqs-glass .aqsep{stroke:#fff;stroke-width:2.2}.aqx .aqs-glass :is(.aqrim,.aqtex){display:none}
+.aqx .aqs-glass .aqhl.aqon{opacity:1}.aqx .aqs-glass .aqglow.aqon{opacity:.5}
+.aqx .aqs-glass .aqhub{fill:#fff}.aqx .aqs-glass .aqhub2{fill:#f7f7f9}.aqx .aqs-glass .aqlab{color:#1f1f22}.aqx .aqs-glass .aqlab.aqon{color:#fff}
+.aqx .aqs-glass .aqnm{fill:#151517!important}.aqx .aqs-glass .aqk{fill:#8b8b90!important}
+/* Doodle */
+.aqx .aqs-doodle .aqsvg{--aqk:#fbf7ea}.aqx .aqs-doodle .aqsvg text{font-family:Caveat,"Bradley Hand",cursive;font-size:12px;font-weight:600}
+.aqx .aqs-doodle .aqdisc{fill:#fbf7ea;stroke:#16161a;stroke-width:2.4;filter:none}.aqx .aqs-doodle .aqdisc2{display:block;stroke:#16161a;stroke-width:1.3;stroke-dasharray:14 5}
+.aqx .aqs-doodle .aqseg{fill:#fbf7ea}.aqx .aqs-doodle .aqsep{stroke:#16161a;stroke-width:2.2}.aqx .aqs-doodle :is(.aqrim,.aqtex,.aqglow){display:none}
+.aqx .aqs-doodle .aqhl{stroke:#16161a;stroke-width:2.2}.aqx .aqs-doodle .aqhl.aqon{opacity:1}
+.aqx .aqs-doodle .aqhub{fill:#fbf7ea;stroke:#16161a;stroke-width:2.4}.aqx .aqs-doodle .aqhub2{fill:none;stroke:#16161a;stroke-width:1.2}
+.aqx .aqs-doodle .aqlab.aqon{color:#16161a}.aqx .aqs-doodle .aqlab text{fill:#16161a}
+.aqx .aqs-doodle .aqnm{fill:#16161a!important;font-size:17px!important}.aqx .aqs-doodle .aqk{fill:#55555b!important;font-size:8px!important;letter-spacing:.08em}
+/* Sakura */
+.aqx .aqs-sakura .aqsvg{--aqk:#fdeaf1}.aqx .aqs-sakura .aqsvg text{font-family:"Inter Tight",Inter,sans-serif;font-size:9px}
+.aqx .aqs-sakura .aqscal{display:block;fill:#f9d3e1;filter:drop-shadow(0 12px 20px rgba(220,110,150,.28))}
+.aqx .aqs-sakura .aqdisc{fill:#fbdde8;filter:none}.aqx .aqs-sakura .aqseg{fill:#fdeaf1}.aqx .aqs-sakura .aqsep{stroke:#fff;stroke-width:2}.aqx .aqs-sakura :is(.aqrim,.aqtex){display:none}
+.aqx .aqs-sakura .aqhl.aqon{opacity:.85}.aqx .aqs-sakura .aqglow.aqon{opacity:.55}
+.aqx .aqs-sakura .aqhub{fill:#fff}.aqx .aqs-sakura .aqhub2{fill:#fdeef4}.aqx .aqs-sakura .aqlab text{fill:#7b6d75}.aqx .aqs-sakura .aqlab.aqon text{fill:#fff}
+.aqx .aqs-sakura .aqnm{fill:#c9336e!important}.aqx .aqs-sakura .aqk{fill:#b08a9a!important}
+/* Pixie Dot */
+.aqx .aqs-pixel .aqsvg text{font-family:VT323,"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase}
+.aqx .aqs-pixel .aqdisc{fill:#0b0b0d}.aqx .aqs-pixel .aqdisc2{display:block;r:134px;stroke:#3a3a40;stroke-width:1.6;stroke-dasharray:.1 5;stroke-linecap:round}
+.aqx .aqs-pixel .aqseg{fill:#0b0b0d}.aqx .aqs-pixel .aqsep{stroke:#2e2e33;stroke-width:1.4;stroke-dasharray:.1 5;stroke-linecap:round}.aqx .aqs-pixel :is(.aqrim,.aqtex,.aqglow){display:none}
+.aqx .aqs-pixel .aqhl.aqon{opacity:1}.aqx .aqs-pixel .aqhub{fill:#0b0b0d;stroke:#3a3a40;stroke-width:1.4;stroke-dasharray:.1 4.5;stroke-linecap:round}.aqx .aqs-pixel .aqhub2{fill:none}
+.aqx .aqs-pixel .aqlab text{fill:#8d8d94}.aqx .aqs-pixel .aqlab.aqon text{fill:#fff}.aqx .aqs-pixel .aqnm{font-size:15px!important;font-weight:400!important}
+/* dock */
+.aqx .aqdock{position:absolute;left:0;right:0;top:500px;height:118px;display:flex;align-items:flex-start;justify-content:center}
+.aqx .aqtip{margin:22px 0 0;padding:7px 14px;border-radius:99px;background:rgba(20,20,22,.07);color:#6b6b72;font-size:12.5px;font-weight:500}
+.aqx .aqpanel{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px 12px;padding:9px 12px;border-radius:14px;background:#19191b;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.aqx .aqpanel p{margin:0;color:#fff;font-size:11px;font-weight:600;white-space:nowrap}.aqx .aqrow{display:flex;gap:5px}
+.aqx .aqdock button{-webkit-appearance:none;appearance:none;border:0;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .15s}.aqx .aqdock button.aqtap{transform:scale(.88)}
+.aqx .aqsty{width:30px;height:28px;padding:0;border-radius:8px;background:#2a2a2e;display:grid;place-items:center}.aqx .aqsty.aqon{background:#fff}
+.aqx .aqdot{width:15px;height:15px;border-radius:50%;display:block}.aqx .aqd-classic{background:conic-gradient(#e7b23a,#35c1c9,#a678f2,#7fd84a,#ef5148,#e7b23a);box-shadow:inset 0 0 0 4px #1e1e21}.aqx .aqd-glass{background:#fff;box-shadow:inset 0 0 0 1.5px #c9c9d2}.aqx .aqd-doodle{background:#fbf7ea;border:2px solid #16161a;border-radius:46% 54% 50% 50%}.aqx .aqd-sakura{background:#f6a9c5}.aqx .aqd-pixel{background:radial-gradient(#fff 34%,transparent 38%) 0 0/5px 5px #0b0b0d;box-shadow:inset 0 0 0 1px #555}
+.aqx .aqsw{width:22px;height:22px;padding:0;border-radius:50%;background:var(--c)}.aqx .aqsw.aqon{box-shadow:0 0 0 2px #19191b,0 0 0 4px #fff}
+.aqx .aqseg3{padding:2px;border-radius:9px;background:#2a2a2e;gap:0}.aqx .aqseg3 button{height:24px;padding:0 10px;border-radius:7px;background:none;color:#c9c9d0;font-size:11px;font-weight:600}.aqx .aqseg3 button.aqon{background:#fff;color:#151517}
+.aqx .aqsw4{display:flex;align-items:center;gap:8px;margin-top:20px}.aqx .aqpill{display:flex;gap:2px;padding:4px;border-radius:99px;background:#19191b;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.aqx .aqpill button{width:38px;height:32px;padding:0;border-radius:99px;background:none;color:var(--c);opacity:.5;display:grid;place-items:center}.aqx .aqpill button.aqon{opacity:1;background:#2e2e33}.aqx .aqpill svg{width:17px;height:17px}
+.aqx .aqsw4 kbd{height:30px;min-width:30px;padding:0 9px;border-radius:8px;background:#19191b;color:#fff;font:600 13px/30px "Inter Tight",sans-serif;text-align:center}
+.aqx .aqways{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.aqx .aqways button{height:38px;padding:0 16px;border-radius:99px;background:#19191b;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;animation:aqway .45s cubic-bezier(.3,1.4,.5,1) var(--d) both}.aqx .aqways button.aqon{background:#f0623a}
+@keyframes aqway{0%{opacity:0;transform:translateY(10px) scale(.9);filter:blur(4px)}}
+/* 外層 */
+.aqx .aqchips{display:flex;gap:6px;padding:10px 10px 0;overflow-x:auto;scrollbar-width:none;background:#141414}.aqx .aqchips::-webkit-scrollbar{display:none}
+.aqx .aqchips button{flex:none;min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#242424;color:#c9c9d0;font:500 12px/1 var(--font-mono);cursor:pointer;white-space:nowrap}.aqx .aqchips button.aqon{background:#f2f2f4;color:#141414}
+.aqx .aqzh{margin:0;padding:10px 12px 2px;min-height:72px;background:#141414;color:#e4e4e8;font-size:13px;line-height:1.55}
+.aqx .aqbar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#141414;color:#c9c9d0;font:500 12px/1.3 var(--font-mono)}.aqx .aqbar b{font-weight:500;color:#fff;margin-right:auto}
+.aqx .aqbar button{min-height:34px;padding:0 11px;border:0;border-radius:7px;background:#2a2a2a;color:#ededf1;font:inherit;cursor:pointer}.aqx .aqbar button.aqon{background:#f2f2f4;color:#141414}
+.aqx .aqhint{margin:0;padding:0 10px 10px;background:#141414;color:#8c8c95;font:400 11px/1.45 var(--font-mono)}
+.aqx.thumb{pointer-events:none;border-radius:0}.aqx.thumb :is(.aqbar,.aqhint,.aqchips,.aqzh){display:none}
