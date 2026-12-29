@@ -1731,7 +1731,10 @@
       "source": "component.gallery 元件定義；示範為自繪",
       "preview": "gl-stepper",
       "hue": 356,
-      "addedAt": "2026-11-14"
+      "addedAt": "2026-11-14",
+      "refs": [
+        "20261229-p4sb"
+      ]
     },
     {
       "id": "gl-27",
@@ -3457,7 +3460,10 @@
       "source": "Reel：Claude Taiwan〈36 個會動的小圖示〉（純 SVG＋CSS、零依賴、MIT 開源）",
       "preview": "ic-04",
       "hue": 185,
-      "addedAt": "2026-11-18"
+      "addedAt": "2026-11-18",
+      "refs": [
+        "20261229-p4sb"
+      ]
     },
     {
       "id": "ic-05",
@@ -3548,7 +3554,10 @@
       "source": "X 貼文影片：wluha（@cryptowluha）〈Line M · Motion — 11 stops〉",
       "preview": "lp-01",
       "hue": 250,
-      "addedAt": "2026-11-18"
+      "addedAt": "2026-11-18",
+      "refs": [
+        "20261229-p4sb"
+      ]
     },
     {
       "id": "lp-02",
@@ -4524,7 +4533,8 @@
       "hue": 140,
       "addedAt": "2026-12-04",
       "refs": [
-        "20261229-9m2q"
+        "20261229-9m2q",
+        "20261229-p4sb"
       ]
     },
     {
@@ -5375,7 +5385,8 @@
       "hue": 240,
       "addedAt": "2026-12-05",
       "refs": [
-        "20261229-ij7j"
+        "20261229-ij7j",
+        "20261229-t7dn"
       ]
     },
     {
@@ -6456,7 +6467,10 @@
       "status": "收藏",
       "star": false,
       "note": "",
-      "preview": "ui-16"
+      "preview": "ui-16",
+      "refs": [
+        "20261229-t7dn"
+      ]
     },
     {
       "id": "cd-04",
@@ -10036,7 +10050,8 @@
         }
       ],
       "refs": [
-        "20261229-nl65"
+        "20261229-nl65",
+        "20261229-t7dn"
       ]
     }
   ],
