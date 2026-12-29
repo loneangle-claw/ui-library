@@ -4522,7 +4522,10 @@
       "source": "Instagram Reel：code.xr〈Upload Animation V2〉",
       "preview": "bt-01",
       "hue": 140,
-      "addedAt": "2026-12-04"
+      "addedAt": "2026-12-04",
+      "refs": [
+        "20261229-9m2q"
+      ]
     },
     {
       "id": "ln-02",
@@ -5370,7 +5373,10 @@
       "source": "Reel：Harshil Designer〈Wait for the Fire〉（uipeak.io 首頁「Interfaces you can feel.」）",
       "preview": "sw-08",
       "hue": 240,
-      "addedAt": "2026-12-05"
+      "addedAt": "2026-12-05",
+      "refs": [
+        "20261229-ij7j"
+      ]
     },
     {
       "id": "bt-02",
@@ -9992,6 +9998,9 @@
             }
           ]
         }
+      ],
+      "refs": [
+        "20261229-nl65"
       ]
     }
   ],
