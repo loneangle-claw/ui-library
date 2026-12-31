@@ -8398,3 +8398,6 @@ body.has-tray .shell{padding-bottom:80px}
 .cqx .cqbar button{min-height:34px;padding:0 11px;border:0;border-radius:7px;background:#2a2a2a;color:#ededf1;font:inherit;cursor:pointer}.cqx .cqbar button.cqon{background:#f2f2f4;color:#141414}
 .cqx .cqhint{margin:0;padding:0 10px 10px;background:#141414;color:#8c8c95;font:400 11px/1.45 var(--font-mono)}
 .cqx.thumb{pointer-events:none;border-radius:0}.cqx.thumb :is(.cqbar,.cqhint,.cqchips,.cqzh){display:none}
+
+/* 卡片示範延後建立時的佔位 */
+.pv.pvlazy{min-height:230px}

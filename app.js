@@ -673,7 +673,7 @@ function renderNav(){
 /* 卡片牆 */
 function cardHTML(e, i){
   return `<article class="card" data-id="${esc(e.id)}" style="--h:${hueOf(e)};--i:${Math.min(i, 12)}">
-    <div class="pv">${previewHTML(e)}</div>
+    <div class="pv pvlazy" data-lz="${esc(e.id)}"></div>
     <div class="info">
       <a href="#${encodeURIComponent(e.id)}"><span class="mono">${esc(e.code)}<i>/</i>${esc(e.category)}</span><b>${esc(e.name)}</b><em>${esc(e.en)}</em></a>
       <span class="cbs">${useBtnHTML(e)}
@@ -931,13 +931,26 @@ function renderDetail(e){
   </article>`;
 }
 
+/* 卡片牆的示範改成捲到附近才建立：一次建 190 多個示範會讓舊手機卡十幾秒 */
+function initAll(){
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs(); initPxs(); initOqs(); initPqs(); initWqs(); initEzs(); initSvs(); initRgs(); initNvs(); initAqs(); initUqs(); initCqs(); initLxs(); initKqs(); initTbds(); initVls(); initRus();
+}
+let lazyIO = null, lazyQ = [], lazyT = 0;
+function lazyFlush(){ lazyT = 0; const batch = lazyQ.splice(0, 4); batch.forEach(pv => { if (!pv.isConnected || !pv.dataset.lz) return; const e = entries.find(x => x.id === pv.dataset.lz); delete pv.dataset.lz; pv.classList.remove('pvlazy'); if (e) pv.innerHTML = previewHTML(e); });
+  if (batch.length) initAll(); if (lazyQ.length) lazyT = requestAnimationFrame(lazyFlush); }
+function lazyCards(){ const els = document.querySelectorAll('.pv[data-lz]'); if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { lazyQ.push(...els); if (!lazyT) lazyT = requestAnimationFrame(lazyFlush); return; }
+  if (lazyIO) lazyIO.disconnect(); lazyQ = [];
+  lazyIO = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { lazyIO.unobserve(en.target); lazyQ.push(en.target); } }); if (lazyQ.length && !lazyT) lazyT = requestAnimationFrame(lazyFlush); }, {rootMargin: '700px 0px'});
+  els.forEach(el => lazyIO.observe(el)); }
+
 function render(){
   renderNav();
   const isMix = route === 'mix', isUse = route === 'use', e = !isMix && !isUse && route && entries.find(x => x.id === route);
   document.body.classList.toggle('in-detail', !!e || isMix || isUse);
   renderTray();
   if (isMix) renderMix(); else if (isUse) renderUse(); else if (e) renderDetail(e); else renderGrid();
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs(); initPxs(); initOqs(); initPqs(); initWqs(); initEzs(); initSvs(); initRgs(); initNvs(); initAqs(); initUqs(); initCqs(); initLxs(); initKqs(); initTbds(); initVls(); initRus();
+  initAll(); lazyCards();
 }
 function readRoute(){ try { return decodeURIComponent(location.hash.slice(1)); } catch (_) { return ''; } }
 window.addEventListener('hashchange', () => {
