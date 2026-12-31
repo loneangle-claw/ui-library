@@ -8209,3 +8209,131 @@ body.has-tray .shell{padding-bottom:80px}
 .aqx .aqbar button{min-height:34px;padding:0 11px;border:0;border-radius:7px;background:#2a2a2a;color:#ededf1;font:inherit;cursor:pointer}.aqx .aqbar button.aqon{background:#f2f2f4;color:#141414}
 .aqx .aqhint{margin:0;padding:0 10px 10px;background:#141414;color:#8c8c95;font:400 11px/1.45 var(--font-mono)}
 .aqx.thumb{pointer-events:none;border-radius:0}.aqx.thumb :is(.aqbar,.aqhint,.aqchips,.aqzh){display:none}
+
+/* DR-04 十四個 UI 細節，全靠 CSS（原片 aron1tw）：每條一個可操作元件加量測圖 */
+.uqx{display:block;position:relative;text-align:left;border-radius:10px;overflow:hidden;background:#141414}
+.uqx .uqst{position:relative;overflow:hidden;background:#111214}
+.uqx .uqpg{position:absolute;left:50%;top:0;width:400px;height:520px;margin-left:-200px;transform-origin:50% 0;transform:scale(var(--s,1));font-family:"Inter Tight","Noto Sans TC",-apple-system,sans-serif;background:var(--uq-bg);color:var(--uq-fg);transition:background .3s,color .3s}
+.uqx .uqpg *{box-sizing:border-box}
+.uqx .uqpg[data-th=dark],.uqx .uqthd{--uq-bg:#111214;--uq-fg:#f1f1f3;--uq-mut:#8f9198;--uq-ac:#9db4f5;--uq-pgc:#111214;--uq-l0:#0c0c0e;--uq-l1:#1b1c20;--uq-l2:#24252a;--uq-line:rgba(255,255,255,.16);--uq-r:#f0564e;--uq-g:#4ecf6c;--uq-bd:transparent;--uq-knob:#fff;--uq-pill:#2a2b31}
+.uqx .uqpg[data-th=light],.uqx .uqthl{--uq-bg:#f7f7f9;--uq-fg:#151517;--uq-mut:#7a7c85;--uq-ac:#2f55b5;--uq-pgc:#f7f7f9;--uq-l0:#eeeef1;--uq-l1:#fdfdfe;--uq-l2:#fff;--uq-line:rgba(10,20,40,.2);--uq-r:#c0262d;--uq-g:#17803d;--uq-bd:rgba(10,20,40,.07);--uq-knob:#fff;--uq-pill:#fff}
+.uqx .uqpg[data-th=dark] .uqflat{--uq-pgc:#000;--uq-l0:#000;--uq-l1:#000;--uq-l2:#000;--uq-bd:rgba(255,255,255,.14)}
+.uqx .uqpg[data-th=light] .uqflat{--uq-pgc:#fff;--uq-l0:#fff;--uq-l1:#fff;--uq-l2:#fff;--uq-bd:rgba(10,20,40,.14)}
+.uqx .uqt{position:absolute;left:16px;top:12px;right:10px;margin:0;font-size:22px;line-height:1.2;font-weight:400;letter-spacing:.01em}
+.uqx .uqsub{position:absolute;left:16px;top:44px;margin:0;font:400 11px/1 "JetBrains Mono","Noto Sans TC",monospace;color:var(--uq-mut)}.uqx .uqsub b{font-weight:400;color:var(--uq-ac);margin-right:12px}
+.uqx .uqbox{position:absolute;left:16px;top:76px;width:368px;height:320px}
+.uqx .uqpg[data-n="14"] .uqt{font-size:26px;line-height:1.12}.uqx .uqpg[data-n="14"] .uqbox{top:82px;height:420px}.uqx .uqpg[data-n="14"] .uqprog{display:none}
+.uqx .uqcss{position:absolute;left:16px;right:8px;top:410px;margin:0;display:flex;align-items:center;gap:9px;font:400 11.5px/1.2 "JetBrains Mono",ui-monospace,monospace;color:var(--uq-mut);white-space:nowrap}
+.uqx .uqcss em,.uqx .uqtg em{font-style:normal;font-weight:700;font-size:15px;line-height:1}.uqx .uqno{color:var(--uq-r,#f0564e)}.uqx .uqyes{color:var(--uq-g,#4ecf6c)}
+.uqx .uqcss code{font:inherit;color:inherit;background:none;padding:0}.uqx .uqcss i{font-style:normal;color:var(--uq-r)}.uqx .uqcss b{font-weight:400;color:var(--uq-g)}
+.uqx .uqprog{position:absolute;left:16px;right:16px;top:452px;display:flex;align-items:center;gap:4px}.uqx .uqprog i{width:14px;height:14px;position:relative;cursor:pointer}.uqx .uqprog i::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--uq-line)}.uqx .uqprog i.uqon::after{background:var(--uq-ac)}
+.uqx .uqprog span{margin-left:auto;font:400 10.5px/1 "JetBrains Mono",monospace;color:var(--uq-mut)}
+.uqx .uqsv{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;color:var(--uq-ac)}
+.uqx .uqln{fill:none;stroke:var(--uq-ac);stroke-width:1.2}.uqx .uqln[fill]{fill:revert-layer}.uqx .uqw{stroke:var(--uq-fg)}.uqx .uqbold{stroke-width:2}.uqx .uqthin{stroke-width:.7;opacity:.7}.uqx .uqdash{stroke-dasharray:3 3;stroke-width:.8;opacity:.75}
+.uqx .uqtx{font:400 12px/1 "JetBrains Mono","Noto Sans TC",monospace;fill:var(--uq-fg)}.uqx .uqtx.uqbig{font-size:17px}.uqx .uqtx.uqw2{fill:var(--uq-mut)}.uqx .uqtx.uqa,.uqx .uqa{fill:var(--uq-ac);color:var(--uq-ac)}
+.uqx .uqr{fill:var(--uq-r);color:var(--uq-r)}.uqx .uqg{fill:var(--uq-g);color:var(--uq-g)}.uqx .uqrd{fill:var(--uq-r)}.uqx .uqpt{fill:var(--uq-ac);stroke:var(--uq-bg);stroke-width:2}.uqx .uqpt2{fill:var(--uq-ac)}
+/* 小面板 */
+.uqx .uqsurf{position:relative;background:var(--uq-pgc);color:var(--uq-fg);padding:14px 16px}
+.uqx .uqfp{font-size:10px;line-height:1.2;display:flex;flex-direction:column;gap:6px}
+.uqx .uqrow{display:flex;gap:6px}.uqx .uqcard{position:relative;flex:1;padding:10px;border-radius:12px;background:var(--uq-l1);border:1px solid var(--uq-bd)}.uqx .uqside{flex:0 0 96px}
+.uqx .uqhd{display:flex;align-items:center;gap:5px;height:22px;margin-bottom:8px}.uqx .uqhd b{font-weight:600;font-size:10.5px}.uqx .uqhd small{font-size:9px;color:var(--uq-mut)}
+.uqx .uqsel{margin-left:auto;padding:4px 7px;border-radius:6px;background:var(--uq-l2);border:1px solid var(--uq-bd);font-size:9.5px;white-space:nowrap}
+.uqx .uqsg{display:flex;padding:2px;border-radius:7px;background:var(--uq-l0)}.uqx .uqsg span{flex:1;text-align:center;padding:5px 0;border-radius:5px;color:var(--uq-mut)}.uqx .uqsg .uqcur{background:var(--uq-l2);color:var(--uq-fg)}
+.uqx .uqlb{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--uq-mut)}.uqx .uqlb span:first-child{color:var(--uq-fg)}
+.uqx .uqsl{position:relative;height:4px;margin-top:8px;border-radius:2px;background:var(--uq-l0)}.uqx .uqsl i{position:absolute;left:0;top:0;bottom:0;width:64%;border-radius:2px;background:var(--uq-fg)}.uqx .uqsl b{position:absolute;left:64%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.uqx .uqsw u{width:26px;height:15px;border-radius:9px;background:var(--uq-fg);position:relative}.uqx .uqsw u::after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:var(--uq-l1)}
+.uqx .uqmenu{padding:4px;border-radius:9px;background:var(--uq-l2);border:1px solid var(--uq-bd);font-size:10px;width:122px}
+.uqx .uqcard>.uqmenu{position:absolute;left:84px;top:36px;z-index:2;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.uqx .uqmi{display:flex;align-items:center;gap:6px;height:24px;padding:0 7px;border-radius:5px;position:relative;white-space:nowrap}.uqx .uqmi svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.8}
+.uqx .uqmi.uqcur{background:color-mix(in srgb,var(--uq-fg) 8%,transparent)}.uqx .uqmi.uqcur::before{content:"";position:absolute;left:1px;top:6px;bottom:6px;width:1.5px;background:var(--uq-fg)}
+.uqx .uqpk{padding:3px;border-radius:8px;background:var(--uq-l0);display:flex;flex-direction:column;gap:1px;text-align:center}.uqx .uqpk span{padding:5px 0;border-radius:5px;color:var(--uq-mut);opacity:.6}.uqx .uqpk span:first-child,.uqx .uqpk span:last-child{opacity:.25}.uqx .uqpk .uqcur{background:var(--uq-l2);color:var(--uq-fg);opacity:1}
+.uqx .uqtoast{display:flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 9px;border-radius:9px;background:var(--uq-l2);border:1px solid var(--uq-bd);margin:0 34px}.uqx .uqtoast svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.600}.uqx .uqtoast span{margin-right:auto}
+.uqx .uqfp em{font-style:normal;padding:4px 7px;border-radius:5px;background:var(--uq-l1);border:1px solid var(--uq-bd);font-size:9.5px}.uqx .uqtoast .uqx{background:none;border:0;padding:4px 3px}
+.uqx .uqrst{display:flex;align-items:center;justify-content:space-between;flex:none}.uqx .uqrst b{display:block;font-weight:500}.uqx .uqrst small{color:var(--uq-mut);font-size:9px}.uqx .uqrst em{background:var(--uq-l2);padding:6px 9px}
+.uqx .uqtray{align-self:center;display:flex;align-items:center;gap:5px;padding:5px;border-radius:11px;background:var(--uq-l0);border:1px solid var(--uq-bd)}.uqx .uqtray s{width:1px;height:18px;background:var(--uq-line)}
+.uqx .uqpic{display:block;width:28px;height:28px;border-radius:7px;background-size:cover}.uqx .uqdi{width:28px;height:28px;border-radius:7px;background:var(--uq-l2);display:grid;place-items:center;font-style:normal;font-size:13px}
+.uqx .uqp0{background:linear-gradient(#c9cdd3 55%,#7d828b 55% 62%,#a9adb4 62%)}.uqx .uqp1{background:linear-gradient(160deg,#eadfce 40%,#cdb89c 40% 70%,#b79e80 70%)}.uqx .uqp2{background:repeating-linear-gradient(90deg,#8b9199 0 3px,#c6cad0 3px 6px) bottom/100% 55% no-repeat,#d9dce1}.uqx .uqp3{background:linear-gradient(#e3e5e9 60%,#6d7178 60%),#e3e5e9;position:relative}.uqx .uqp3::after{content:"";position:absolute;left:58%;top:22%;width:3px;height:42%;background:#fff;box-shadow:0 0 0 1px #9a9ea6}
+.uqx .uqlv{position:absolute;left:0;right:0;top:196px;height:34px;font:400 10px/1.3 "Noto Sans TC",sans-serif}.uqx .uqlv span{position:absolute;text-align:center}.uqx .uqlv b{display:block;font:400 12px/1 "JetBrains Mono",monospace}
+.uqx .uqb0 .uqsurf,.uqx .uqb7 .uqsurf{height:190px;margin:0 -16px;padding:10px 40px}
+/* 4 滾輪 */
+.uqx .uqwheel{position:absolute;left:0;top:14px;width:190px;height:230px;border-radius:14px;background:var(--uq-l0);overflow:hidden}
+.uqx .uqwl{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}.uqx .uqwl::-webkit-scrollbar{display:none}
+.uqx .uqwr{height:46px;display:grid;place-items:center;scroll-snap-align:center}.uqx .uqwr span{display:grid;place-items:center;width:160px;height:40px;font-size:17px;color:var(--uq-fg);will-change:transform}
+.uqx .uqwheel.uqflat .uqwr:not(.uqe) span{outline:1px solid var(--uq-line)}.uqx .uqwsel{position:absolute;left:8px;right:8px;top:92px;height:46px;border-radius:11px;background:var(--uq-l2);pointer-events:none;z-index:-0}.uqx .uqwl{position:relative;z-index:1}
+.uqx .uqside2{left:212px;top:14px;width:150px;height:240px}
+/* 5 滑桿 */
+.uqx .uqlb.uqL{margin:6px 0 0;font-size:13px}
+.uqx .uqslider{position:relative;height:36px;margin-top:6px;touch-action:none;cursor:pointer}.uqx .uqslider::before{content:"";position:absolute;left:0;right:0;top:16px;height:5px;border-radius:3px;background:var(--uq-l0);box-shadow:inset 0 0 0 1px var(--uq-line)}
+.uqx .uqslider i{position:absolute;left:0;top:16px;height:5px;width:var(--f);border-radius:3px;background:#f1f1f3}.uqx .uqslider b{position:absolute;left:calc(8px + (100% - 16px) * var(--v) / 100%);top:18px;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.uqx .uqslider b{left:var(--v)}
+/* 6 開關 */
+.uqx .uqbsw{position:absolute;left:84px;top:22px;width:200px;height:116px;border:0;padding:0;border-radius:58px;background:#3f4046;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;transition:background .25s;-webkit-tap-highlight-color:transparent}
+.uqx .uqbsw.uqflat{background:#0b0b0d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}.uqx .uqbsw.uqswon{background:#f1f1f3}
+.uqx .uqbsw i{position:absolute;left:14px;top:14px;width:88px;height:88px;border-radius:50%;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.4);transition:transform .3s cubic-bezier(.3,1.3,.5,1),background .25s}.uqx .uqbsw.uqswon i{transform:translateX(84px);background:#1b1c20}
+.uqx .uqb5{background:var(--uq-l1);border-radius:14px}
+/* 7 分段 */
+.uqx .uqseg{position:relative;display:flex;width:344px;height:52px;margin:34px 12px 0;padding:4px;border-radius:14px;background:var(--uq-l0);box-shadow:inset 0 0 0 1px var(--uq-line)}
+.uqx .uqseg button{flex:1;position:relative;z-index:1;border:0;background:none;color:var(--uq-mut);font:500 16px/1 "Noto Sans TC",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}.uqx .uqseg button.uqcur{color:var(--uq-fg)}
+.uqx .uqpill{position:absolute;top:4px;bottom:4px;border-radius:10px;background:var(--uq-l2);box-shadow:0 1px 3px rgba(0,0,0,.3)}.uqx .uqb6 .uqsv{left:12px;width:344px}
+/* 9 陰影 */
+.uqx .uqshm{position:absolute;left:0;top:96px}.uqx .uqshm .uqmenu{width:140px;border-radius:11px}.uqx .uqshm .uqmi{height:30px;font-size:11.5px}
+.uqx .uqsh1 .uqmenu{box-shadow:0 24px 48px -24px rgba(15,25,60,.6)}.uqx .uqsh6 .uqmenu{box-shadow:0 1px 2px -1px rgba(15,25,60,.14),0 3px 6px -3px rgba(15,25,60,.14),0 6px 12px -6px rgba(15,25,60,.14),0 12px 24px -12px rgba(15,25,60,.14),0 24px 48px -24px rgba(15,25,60,.14),0 48px 96px -48px rgba(15,25,60,.14)}
+.uqx .uqcnt{position:absolute;left:0;top:0;margin:0;font:400 13px/1 "JetBrains Mono","Noto Sans TC",monospace}.uqx .uqlay{fill:var(--uq-ac);stroke:var(--uq-ac);stroke-width:1}.uqx .uqtopc{fill:#fff;stroke:rgba(10,20,40,.2);stroke-width:1}
+/* 10 選單翻轉 */
+.uqx .uqvp{position:relative;height:300px;overflow:hidden;margin:0 -16px}.uqx .uqvp .uqsel{position:absolute;left:186px;margin:0;font-size:11px;padding:6px 9px;z-index:2}
+.uqx .uqvm{position:absolute;left:150px;z-index:1}.uqx .uqvm .uqmenu{width:150px;height:148px;border-radius:11px;box-shadow:0 12px 24px -12px rgba(15,25,60,.25),0 3px 6px -3px rgba(15,25,60,.2);display:flex;flex-direction:column;justify-content:space-between}.uqx .uqvm .uqmi{height:33px;font-size:11.5px}
+.uqx .uqover{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(-45deg,rgba(192,38,45,.35) 0 2px,rgba(192,38,45,.12) 2px 5px);border:1px dashed var(--uq-r);border-radius:0 0 11px 11px}
+.uqx .uqedge{position:absolute;left:0;right:0;top:280px;bottom:0;border-top:1.5px solid var(--uq-ac);background:repeating-linear-gradient(-45deg,var(--uq-line) 0 1px,transparent 1px 5px);z-index:3;background-color:color-mix(in srgb,var(--uq-bg) 70%,transparent)}
+.uqx .uqvl{position:absolute;right:20px;top:262px;font:normal 10px/1 "Noto Sans TC",sans-serif;color:var(--uq-mut)}
+.uqx .uqdim{position:absolute;left:90px;width:54px;border-top:1px solid var(--uq-fg);border-bottom:1px solid var(--uq-fg);border-right:1px solid var(--uq-fg);display:flex;flex-direction:column;justify-content:center;font:400 10px/1.2 "Noto Sans TC",sans-serif;color:var(--uq-fg);padding-right:8px;text-align:right;overflow:hidden}.uqx .uqdim b{font:400 17px/1 "JetBrains Mono",monospace}
+.uqx .uqdim.uqrt{left:306px;width:60px;border-right:0;border-left:1px solid currentColor;border-color:currentColor;padding:0 0 0 8px;text-align:left}.uqx .uqdim.uqrt.uqr{color:var(--uq-r)}.uqx .uqdim.uqrt.uqg{color:var(--uq-g)}
+.uqx .uqrng{position:absolute;left:0;right:0;bottom:-8px;display:flex;align-items:center;gap:10px;font:400 11px/1 "Noto Sans TC",sans-serif;color:var(--uq-ac)}.uqx .uqrng input{flex:1;height:28px;margin:0;accent-color:var(--uq-ac);font-size:16px}
+/* 11 Dock */
+.uqx .uqdock{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:6px;padding:7px;height:56px;border-radius:14px;background:var(--uq-l2);box-shadow:0 0 0 1px var(--uq-bd),0 6px 14px -6px rgba(15,25,60,.25);touch-action:none}
+.uqx .uqdock>span{width:var(--z,40px);height:var(--z,40px);flex:none;border-radius:10px;overflow:hidden;transition:width .18s cubic-bezier(.3,1.2,.5,1),height .18s cubic-bezier(.3,1.2,.5,1);cursor:pointer}.uqx .uqdock .uqpic{width:100%;height:100%;border-radius:0}
+.uqx .uqdock s{width:1px;height:26px;margin:0 2px 7px;background:var(--uq-line)}.uqx .uqdbt{display:grid;place-items:center;background:var(--uq-l1);box-shadow:inset 0 0 0 1px var(--uq-line)}.uqx .uqdbt svg{width:46%;height:46%;fill:none;stroke:var(--uq-fg);stroke-width:1.800;stroke-linecap:round}
+.uqx .uqtip{position:absolute;bottom:74px;left:0;padding:5px 8px;border-radius:7px;background:#1b1c20;color:#fff;font:500 11px/1 "Noto Sans TC",sans-serif;white-space:nowrap;transition:opacity .15s;pointer-events:none}
+.uqx .uqnums{position:absolute;left:0;right:0;bottom:14px;height:18px;font:400 14px/1 "JetBrains Mono",monospace;color:var(--uq-fg)}.uqx .uqnums span{position:absolute;transform:translateX(-50%)}
+/* 12 觸控範圍 */
+.uqx .uqhit{position:relative;height:250px;margin:0 -16px;touch-action:manipulation;cursor:pointer;overflow:hidden}
+.uqx .uqbigtoast{position:absolute;left:-30px;right:20px;top:72px;height:106px;border-radius:0 34px 34px 0;background:var(--uq-l2);box-shadow:0 0 0 1px var(--uq-line),0 10px 24px -10px rgba(15,25,60,.25);display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-right:20px}
+.uqx .uqbigtoast button{position:relative;z-index:1;width:108px;height:68px;border-radius:16px;border:1.5px solid var(--uq-fg);background:var(--uq-l2);color:var(--uq-fg);font:500 26px/1 "Noto Sans TC",sans-serif;pointer-events:none;transition:transform .12s,background .12s}.uqx .uqbigtoast button.uqpress{transform:scale(.94);background:#dfe5f6}
+.uqx .uqbigtoast em{width:68px;height:68px;border-radius:16px;border:1.5px solid var(--uq-fg);display:grid;place-items:center;font-style:normal;font-size:30px;font-weight:300}
+.uqx .uqarea{position:absolute;right:98px;top:0;width:108px;height:106px;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--uq-ac) 45%,transparent) 0 1px,color-mix(in srgb,var(--uq-ac) 10%,transparent) 1px 5px);outline:1px solid var(--uq-ac)}.uqx .uqarea.uqsmall{top:19px;height:68px;border-radius:16px;opacity:.5}
+.uqx .uqh28,.uqx .uqh44{position:absolute;top:91px;height:68px;left:118px;width:30px;border-left:1px solid var(--uq-fg);display:flex;align-items:center;z-index:2;font:400 17px/1 "JetBrains Mono",monospace}.uqx .uqh28 b,.uqx .uqh44 b{font-weight:400;transform:translateX(-34px)}
+.uqx .uqh44{top:72px;height:106px;left:76px;border-color:var(--uq-ac);color:var(--uq-ac);border-top:1px solid;border-bottom:1px solid;width:80px}
+.uqx .uqfinger{position:absolute;width:76px;height:76px;margin:-38px;border-radius:50%;background:rgba(20,30,60,.16);opacity:0;pointer-events:none;z-index:3}.uqx .uqfinger::after{content:"";position:absolute;left:35px;top:35px;width:6px;height:6px;border-radius:50%;background:var(--uq-fg)}.uqx .uqfinger.uqgo{animation:uqfinger .8s ease-out}@keyframes uqfinger{0%{opacity:1;transform:scale(.6)}25%{transform:scale(1)}70%{opacity:1}100%{opacity:0}}
+.uqx .uqres{position:absolute;left:0;right:0;top:266px;margin:0;text-align:center;font:500 15px/1 "Noto Sans TC",sans-serif;min-height:16px}.uqx .uqres b{font-weight:500}
+/* 13 長按 */
+.uqx .uqhold{position:relative;display:block;width:368px;height:84px;border-radius:18px;border:1.5px solid var(--uq-line);background:var(--uq-l2);overflow:hidden;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;padding:0}
+.uqx .uqhold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(20,22,30,.18)}.uqx .uqhold span{position:relative;font:600 26px/1 "Noto Sans TC",sans-serif;color:var(--uq-fg);letter-spacing:.04em}.uqx .uqhold.uqdone i{background:var(--uq-g);opacity:.35}
+.uqx .uqpp{position:absolute;top:88px;left:16px;margin:0;transform:translateX(-50%);text-align:center;font:400 12px/1.15 "JetBrains Mono",monospace;color:var(--uq-ac)}.uqx .uqpp b{display:block;font-weight:400}
+/* 14 翻卡 */
+.uqx .uqang{position:absolute;right:0;top:-34px;margin:0;font:400 19px/1 "JetBrains Mono",monospace}
+.uqx .uqflip{position:absolute;left:14px;top:0;width:340px;height:220px;perspective:900px}.uqx .uqfc{position:absolute;inset:0;transform-style:preserve-3d}
+.uqx .uqfront,.uqx .uqback{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px}.uqx .uqfc.uqshow .uqfront,.uqx .uqfc.uqshow .uqback{backface-visibility:visible;-webkit-backface-visibility:visible}
+.uqx .uqfront{padding:8px;background:var(--uq-l0);box-shadow:0 10px 24px -10px rgba(15,25,60,.3)}
+.uqx .uqback{transform:rotateY(180deg);background:#17181c;color:#f1f1f3;padding:16px 20px;display:flex;flex-direction:column;gap:8px}.uqx .uqback b{font:300 44px/1 "Inter Tight",sans-serif}.uqx .uqback small{font:400 9.5px/1.3 "JetBrains Mono","Noto Sans TC",monospace;opacity:.7}
+.uqx .uqbarc{flex:1;border-radius:4px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 3px,#111 3px 4px,#fff 4px 7px,#111 7px 10px,#fff 10px 11px) #fff;border:8px solid #fff}
+.uqx .uqb13 .uqrng{bottom:0}
+/* 總覽 */
+.uqx .uqov{position:relative;width:368px;height:352px;transition:transform .7s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d}
+.uqx .uqov .uqsurf{position:absolute;inset:0;padding:12px 10px;border-radius:12px}.uqx .uqov .uqfp{font-size:10.5px}
+.uqx .uqdiv{position:absolute;top:-6px;bottom:-6px;width:28px;margin-left:-14px;cursor:ew-resize;touch-action:none;z-index:5}.uqx .uqdiv::after{content:"";position:absolute;left:13px;top:0;bottom:0;width:1.5px;background:#6d8fe8}
+.uqx .uqtag{position:absolute;z-index:6;width:22px;height:22px;margin:-11px;border:0;border-radius:50%;background:#3f66d6;color:#fff;font:500 10px/22px "JetBrains Mono",monospace;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.uqx .uqlvl{display:none}.uqx .uqexb{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:34px;padding:0 16px;border:0;border-radius:17px;background:#2a2b31;color:#f1f1f3;font:500 12.5px/1 "Noto Sans TC",sans-serif;cursor:pointer}
+.uqx .uqov.uqex{transform:translateY(34px) rotateX(56deg) rotateZ(-38deg) scale(.72)}.uqx .uqov.uqex .uqthl,.uqx .uqov.uqex .uqdiv,.uqx .uqov.uqex .uqtag{display:none}
+.uqx .uqov.uqex .uqsurf{background:var(--uq-pgc);outline:1px dashed rgba(157,180,245,.5);transform-style:preserve-3d}.uqx .uqov .uqfp,.uqx .uqov .uqrow,.uqx .uqov .uqcard{transform-style:preserve-3d}
+.uqx .uqov :is(.uqL0,.uqL1,.uqL3,.uqcard>*){transition:transform .7s cubic-bezier(.3,.9,.3,1),box-shadow .7s}
+.uqx .uqov.uqex .uqL0{transform:translateZ(26px);box-shadow:0 0 0 1px rgba(157,180,245,.4)}.uqx .uqov.uqex .uqL1{transform:translateZ(62px);box-shadow:0 0 0 1px rgba(157,180,245,.4)}.uqx .uqov.uqex .uqL3{transform:translateZ(130px);box-shadow:0 0 0 1px rgba(157,180,245,.4)}
+.uqx .uqov.uqex~.uqlvl{display:flex;flex-direction:column;gap:30px;position:absolute;right:0;top:36px;text-align:right;font:400 13px/1 "Noto Sans TC",sans-serif;color:#9db4f5}
+/* 外層 */
+.uqx .uqtg{display:flex;gap:6px;padding:10px 10px 0;background:#141414}.uqx .uqtg button{flex:1;min-height:38px;border:0;border-radius:8px;background:#242424;color:#c9c9d0;font:500 13px/1 "Noto Sans TC",sans-serif;cursor:pointer}.uqx .uqtg button.uqon{background:#f2f2f4;color:#141414}.uqx .uqtg.uqoff{opacity:.35;pointer-events:none}
+.uqx .uqtg .uqno{color:#f0564e}.uqx .uqtg .uqyes{color:#2fae55}
+.uqx .uqchips{display:flex;gap:6px;padding:8px 10px 0;overflow-x:auto;scrollbar-width:none;background:#141414}.uqx .uqchips::-webkit-scrollbar{display:none}
+.uqx .uqchips button{flex:none;min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#242424;color:#c9c9d0;font:500 12px/1 var(--font-mono);cursor:pointer;white-space:nowrap}.uqx .uqchips button.uqon{background:#f2f2f4;color:#141414}
+.uqx .uqzh{margin:0;padding:10px 12px 2px;min-height:92px;background:#141414;color:#e4e4e8;font-size:13px;line-height:1.55}
+.uqx .uqbar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#141414;color:#c9c9d0;font:500 12px/1.3 var(--font-mono)}.uqx .uqbar b{font-weight:500;color:#fff;margin-right:auto}
+.uqx .uqbar button{min-height:34px;padding:0 11px;border:0;border-radius:7px;background:#2a2a2a;color:#ededf1;font:inherit;cursor:pointer}.uqx .uqbar button.uqon{background:#f2f2f4;color:#141414}
+.uqx .uqhint{margin:0;padding:0 10px 10px;background:#141414;color:#8c8c95;font:400 11px/1.45 var(--font-mono)}
+.uqx.thumb{pointer-events:none;border-radius:0}.uqx.thumb :is(.uqbar,.uqhint,.uqchips,.uqzh,.uqtg){display:none}
