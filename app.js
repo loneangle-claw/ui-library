@@ -508,6 +508,8 @@ function previewHTML(e){
   if (e.preview === 'sd-04') return nvHTML(esc(e.name));
   if (e.preview === 'sw-09') return aqHTML(esc(e.name));
   if (e.preview === 'dr-04') return drHTML4(esc(e.name));
+  if (e.preview === 'dr-05') return cqHTML(esc(e.name), 'bulk');
+  if (e.preview === 'dr-06') return cqHTML(esc(e.name), 'panel');
   if (e.preview === 'fm-02') return fuHTML(esc(e.name));
   const fk = /^mo-(\d\d)$/.exec(e.preview || '');
   if (fk && +fk[1] >= 2 && +fk[1] <= 15) return cdFxHTML(+fk[1] - 2);
@@ -934,7 +936,7 @@ function render(){
   document.body.classList.toggle('in-detail', !!e || isMix || isUse);
   renderTray();
   if (isMix) renderMix(); else if (isUse) renderUse(); else if (e) renderDetail(e); else renderGrid();
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs(); initPxs(); initOqs(); initPqs(); initWqs(); initEzs(); initSvs(); initRgs(); initNvs(); initAqs(); initUqs(); initLxs(); initKqs(); initTbds(); initVls(); initRus();
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs(); initPxs(); initOqs(); initPqs(); initWqs(); initEzs(); initSvs(); initRgs(); initNvs(); initAqs(); initUqs(); initCqs(); initLxs(); initKqs(); initTbds(); initVls(); initRus();
 }
 function readRoute(){ try { return decodeURIComponent(location.hash.slice(1)); } catch (_) { return ''; } }
 window.addEventListener('hashchange', () => {
