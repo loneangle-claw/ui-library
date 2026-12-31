@@ -21,7 +21,7 @@ const UQ_PK = ['10 分鐘', '15 分鐘', '20 分鐘', '30 分鐘', '45 分鐘', 
 const uqMenu = () => `<div class="uqmenu">${UQ_MI.map((m, i) => `<div class="uqmi${i === 1 ? ' uqcur' : ''}">${m[1]}<span>${m[0]}</span></div>`).join('')}</div>`;
 const uqDockPic = k => `<i class="uqpic uqp${k}"></i>`;
 function uqPanel(o){ o = o || {};
-  return `<div class="uqfp">${o.toast ? `<div class="uqtoast uqL3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><span>傍晚模式已儲存</span><em>復原</em><em class="uqx">×</em></div>` : ''}
+  return `<div class="uqfp">${o.toast ? `<div class="uqtoast uqL3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><span>傍晚模式已儲存</span><em>復原</em><em class="uqtx2">×</em></div>` : ''}
 <div class="uqrow"><div class="uqcard uqL1"><div class="uqhd"><b>顯示器</b><small>ⓘ</small><span class="uqsel">傍晚模式 ⌄</span></div>
 <div class="uqsg"><span>深色</span><span class="uqcur">淺色</span><span>自動</span></div>
 <div class="uqlb"><span>亮度</span><span>64%</span></div><div class="uqsl"><i></i><b></b></div>

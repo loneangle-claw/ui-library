@@ -935,12 +935,26 @@ function renderDetail(e){
 function initAll(){
   placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs(); initPxs(); initOqs(); initPqs(); initWqs(); initEzs(); initSvs(); initRgs(); initNvs(); initAqs(); initUqs(); initCqs(); initLxs(); initKqs(); initTbds(); initVls(); initRus();
 }
+/* 每張卡片的示範有自己的「擁有者」：建立期間排的 rAF、setTimeout、setInterval（以及它們再排出來的）都記在它名下，
+   卡片被拆掉時 dead = true，這些回呼就不再執行，背景不會留下空轉的動畫迴圈。詳細頁不經過這裡（owner 為 null），行為不變。 */
+let lzOwner = null;
+(() => { const R = window.requestAnimationFrame.bind(window), T = window.setTimeout.bind(window), I = window.setInterval.bind(window);
+  const wrap = (f, o, a) => function(){ if (o.dead) return; const p = lzOwner; lzOwner = o; try { return f.apply(this, a && a.length ? a : arguments); } finally { queueMicrotask(() => { if (lzOwner === o) lzOwner = p; }); } };
+  window.requestAnimationFrame = f => lzOwner && typeof f === 'function' ? R(wrap(f, lzOwner)) : R(f);
+  window.setTimeout = (f, ms, ...a) => lzOwner && typeof f === 'function' ? T(wrap(f, lzOwner, a), ms) : T(f, ms, ...a);
+  window.setInterval = (f, ms, ...a) => { if (!lzOwner || typeof f !== 'function') return I(f, ms, ...a); const o = lzOwner, id = I(wrap(f, o, a), ms); o.iv.push(id); return id; };
+})();
 let lazyIO = null, lazyQ = [], lazyT = 0;
-function lazyFlush(){ lazyT = 0; const batch = lazyQ.splice(0, 4); batch.forEach(pv => { if (!pv.isConnected || !pv.dataset.lz) return; const e = entries.find(x => x.id === pv.dataset.lz); delete pv.dataset.lz; pv.classList.remove('pvlazy'); if (e) pv.innerHTML = previewHTML(e); });
-  if (batch.length) initAll(); if (lazyQ.length) lazyT = requestAnimationFrame(lazyFlush); }
+/* 捲遠了（上下各約四個畫面以外）就把示範拆掉、留住高度，捲回來再重建，整面捲完也不會越來越重 */
+let farIO = null;
+function lazyDrop(pv){ if (!pv.isConnected || pv.dataset.lz || !pv._lz) return; pv.style.minHeight = pv.offsetHeight + 'px'; if (pv._own) { pv._own.dead = true; pv._own.iv.forEach(clearInterval); pv._own = null; } pv.innerHTML = ''; pv.dataset.lz = pv._lz; pv.classList.add('pvlazy'); farIO.unobserve(pv); if (lazyIO) lazyIO.observe(pv); }
+function lazyFlush(){ lazyT = 0; const batch = lazyQ.splice(0, 3); batch.forEach(pv => { if (!pv.isConnected || !pv.dataset.lz) return; const e = entries.find(x => x.id === pv.dataset.lz); pv._lz = pv.dataset.lz; delete pv.dataset.lz; pv.classList.remove('pvlazy');
+    const prev = lzOwner; lzOwner = pv._own = {dead: false, iv: []}; try { if (e) pv.innerHTML = previewHTML(e); pv.style.minHeight = ''; initAll(); } finally { lzOwner = prev; } if (farIO) farIO.observe(pv); });
+  if (lazyQ.length) lazyT = requestAnimationFrame(lazyFlush); }
 function lazyCards(){ const els = document.querySelectorAll('.pv[data-lz]'); if (!els.length) return;
   if (!('IntersectionObserver' in window)) { lazyQ.push(...els); if (!lazyT) lazyT = requestAnimationFrame(lazyFlush); return; }
   if (lazyIO) lazyIO.disconnect(); lazyQ = [];
+  if (farIO) farIO.disconnect(); farIO = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) lazyDrop(en.target); }), {rootMargin: '3200px 0px'});
   lazyIO = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { lazyIO.unobserve(en.target); lazyQ.push(en.target); } }); if (lazyQ.length && !lazyT) lazyT = requestAnimationFrame(lazyFlush); }, {rootMargin: '700px 0px'});
   els.forEach(el => lazyIO.observe(el)); }
 
