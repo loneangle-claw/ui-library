@@ -512,6 +512,7 @@ function previewHTML(e){
   if (e.preview === 'dr-06') return cqHTML(esc(e.name), 'panel');
   if (e.preview === 'sd-05') return yqHTML(esc(e.name));
   if (e.preview === 'db-23') return zqHTML(esc(e.name));
+  if (e.preview === 'mo-19') return vqHTML(esc(e.name));
   if (e.preview === 'fm-02') return fuHTML(esc(e.name));
   const fk = /^mo-(\d\d)$/.exec(e.preview || '');
   if (fk && +fk[1] >= 2 && +fk[1] <= 15) return cdFxHTML(+fk[1] - 2);
@@ -935,7 +936,7 @@ function renderDetail(e){
 
 /* 卡片牆的示範改成捲到附近才建立：一次建 190 多個示範會讓舊手機卡十幾秒 */
 function initAll(){
-  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs(); initPxs(); initOqs(); initPqs(); initWqs(); initEzs(); initSvs(); initRgs(); initNvs(); initAqs(); initUqs(); initCqs(); initYqs(); initZqs(); initLxs(); initKqs(); initTbds(); initVls(); initRus();
+  placeAll(); initBgs(); initNts(); initSws(); initCds(); initCdFx(); initLps(); initSds(); initSgs(); initFms(); initLns(); initLqs(); initChs(); initCes(); initDts(); initBts(); initLms(); initRms(); initHks(); initAus(); initGss(); initFks(); initGqs(); initA2s(); initOgs(); initFus(); initSjs(); initCns(); initTms(); initDks(); initSls(); initHws(); initZgs(); initKss(); initNqs(); initMqs(); initHqs(); initMxs(); initIvs(); initKns(); initVcs(); initMzs(); initAws(); initRzs(); initPxs(); initOqs(); initPqs(); initWqs(); initEzs(); initSvs(); initRgs(); initNvs(); initAqs(); initUqs(); initCqs(); initYqs(); initZqs(); initVqs(); initLxs(); initKqs(); initTbds(); initVls(); initRus();
 }
 /* 每張卡片的示範有自己的「擁有者」：建立期間排的 rAF、setTimeout、setInterval（以及它們再排出來的）都記在它名下，
    卡片被拆掉時 dead = true，這些回呼就不再執行，背景不會留下空轉的動畫迴圈。詳細頁不經過這裡（owner 為 null），行為不變。 */
