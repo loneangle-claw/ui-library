@@ -8589,7 +8589,16 @@ body.has-tray .shell{padding-bottom:80px}
 .vqx .vqout{margin:0;padding:12px;border-radius:10px;background:#0a0f18;color:#dfe3ea;font:400 12.5px/1.7 var(--font-mono);white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text}
 .vqx .vqcopy{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:11px;background:#f28c4a;color:#141a26;font-size:15px;font-weight:800}
 .vqx .vqtoast{position:absolute;left:50%;bottom:90px;transform:translate(-50%,10px);padding:12px 20px;border-radius:14px;background:#f3efe8;color:#141a26;font-size:15px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}.vqx .vqtoast.vqshow{opacity:1;transform:translate(-50%,0)}
-.vqx.thumb{pointer-events:none;border-radius:0;padding:10px}.vqx.thumb :is(.vqhd,.vqq,.vqacts,.vqgrid,.vqmake,.vqtoast,.vqinfo p){display:none}.vqx.thumb .vqinfo{padding-top:8px}.vqx.thumb .vqinfo h5{font-size:15px}
+.vqx .vqwipe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;pointer-events:none}.vqx .vqline{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px 2px rgba(255,255,255,.75);display:none;pointer-events:none}
+.vqx.vqwp0 .vqwipe,.vqx.vqwp .vqwipe{display:block;clip-path:inset(0 0 0 0)}.vqx.vqwp0 .vqline,.vqx.vqwp .vqline{display:block}
+.vqx.vqwp .vqwipe{animation:vqwipe 1.1s cubic-bezier(.6,0,.3,1) forwards}.vqx.vqwp .vqline{animation:vqline 1.1s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes vqwipe{to{clip-path:inset(0 0 0 100%)}}@keyframes vqline{0%{left:0;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.vqx.vqhm .vqseg,.vqx.vqhm .vqacts{display:none}.vqx.vqhm .vqinfo{padding-bottom:14px}
+.vqx .vqhero{margin:0 0 16px;padding:12px;border-radius:12px;background:#0d131e;box-shadow:0 0 0 1px #263246}.vqx .vqhero p{margin:0 0 10px;font-size:13px;color:#aab3c4}
+.vqx .vqhero div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.vqx .vqhero button{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;min-height:44px;padding:0 6px;border-radius:10px;border:1px solid #33415a;background:none;color:#c9cfdb;font-size:12px;font-weight:700;white-space:nowrap}
+.vqx .vqhero button i{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#263246;color:#aab3c4;font:700 11px/1 var(--font-mono);font-style:normal}
+.vqx .vqhero .vqcur{border-color:#f3efe8;color:#fff}.vqx .vqhero .vqcur i,.vqx .vqhero .vqdone i{background:#f28c4a;color:#141a26}.vqx .vqhero .vqdone{border-color:#6b4a30;color:#f6c79a}
+.vqx.thumb{pointer-events:none;border-radius:0;padding:10px}.vqx.thumb :is(.vqhd,.vqq,.vqacts,.vqgrid,.vqmake,.vqtoast,.vqhero){display:none}.vqx.thumb .vqinfo p{font-size:11.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vqx.thumb .vqinfo{padding-bottom:0}.vqx.thumb .vqinfo{padding-top:8px}.vqx.thumb .vqinfo h5{font-size:15px}
 
 /* SD-06 六款產品側邊欄（jq） */
 .jqx{border-radius:10px;overflow:hidden;background:#141414;text-align:left;outline:0}
