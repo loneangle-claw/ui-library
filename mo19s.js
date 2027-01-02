@@ -14,7 +14,7 @@ function vqScenes(K){
   const lakeP = {zen: '#8f9ba3', hor: '#e8e2d6', low: '#cfcac0', sunCol: '#fff0d6', fogC: '#d6d3cc', fog: .024, deep: '#1c2b30', sh: '#5c6e70', light: 0xfff0dc, amb: [0xe6ecf0, 0x5a6058, 1.5], li: 1.3, leaf: [0x4f5c3a, 0x5f6c44, 0x3e4a2e], trunk: 0x3a342c, hill: 0x6a7662, dr: 0x4a5662};
   return [
     /* 0 漣漪和尾流：霧濛濛的湖，空拍機貼著水面 */
-    on => K.lake(0, {f: {pbr: 1, fres: 1, rip: on, aer: 1, back: 0}, P: lakeP, sun: V(.12, .3, -1), glow: .9, spec: 1.3, cam: [0, 1.25, 9], droneY: 1.15, droneScale: 1.5, lookY: 1.2, fov: 40, birds: 3, leafN: .6, trees: [[-13, -16, 7, 13, .06], [14, -22, 7, 14, -.1], [-26, -40, 7, 17, .1], [25, -42, 7, 16, 0]]}),
+    on => K.lake(0, {f: {pbr: 1, fres: 1, rip: on, aer: 1, back: 0}, P: lakeP, sun: V(.12, .3, -1), glow: .9, spec: 1.3, cam: [0, 1.25, 9], droneY: 1.15, droneScale: 2.1, lookY: 1.2, fov: 40, birds: 3, leafN: .6, trees: [[-13, -16, 7, 13, .06], [14, -22, 7, 14, -.1], [-26, -40, 7, 17, .1], [25, -42, 7, 16, 0]]}),
     /* 1 菲涅耳反射：秋天的樹、淺水卵石 */
     on => { const aut = [0xd9652a, 0xe09a2b, 0xb6432a, 0xe6b43c, 0x8f3b22, 0xc9832a]; return K.lake(0, {f: {pbr: 1, fres: on, rip: 0, aer: 0, back: 0}, keepWater: 1, alpha: .12, noDrone: 1, birds: 0, fov: 42, cam: [0, 1.5, 9], lookY: .2, bob: 1.0, hillZ: -60, tex: 'broad', leafN: .5,
       P: {deep: '#1f4a4c', sh: '#62a39a', leaf: aut, trunk: 0x3a2a1e}, trees: [[-15, -13, 6, 31, 0], [-9.5, -15, 6.6, 32, 0], [-4, -13.5, 5.8, 33, 0], [1.5, -15.5, 6.8, 34, 0], [7, -13.5, 6, 35, 0], [12.5, -15, 6.5, 36, 0], [18, -13.5, 6, 37, 0], [-20, -16, 6.4, 38, 0]],
